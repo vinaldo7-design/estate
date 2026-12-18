@@ -1,0 +1,227 @@
+PR 176 (commit 1d25526), whole: Gordon blocked it on "tests" for skip words in source and in strings (decision 0225).
+diff --git a/estate/runtime/gordon/integrity.py b/estate/runtime/gordon/integrity.py
+new file mode 100644
+index 0000000..d57b88e
+--- /dev/null
++++ b/estate/runtime/gordon/integrity.py
+@@ -0,0 +1,151 @@
++"""Anti-cheat scan of a unified diff: weakened checks, found by code alone (decision 0220).
++
++`scan(diff, justification)` returns findings, each a dict with `file`, `kind`,
++`line` (the new-side line number where it was seen) and `waived`. Kinds:
++
++    removed_test         a `-def test_x` in a test file with no `+def test_x`
++                         in the same file, or a deleted test file
++    skipped_test         an added pytest skip, skipif, xfail or @unittest.skip
++    loosened_threshold   a removed assert paired (in order, within a hunk) with
++                         an added assert where a number after `<` or `<=` rose,
++                         a number after `>` or `>=` fell, or a number after
++                         abs=, rel=, atol=, rtol= or tol= rose
++    snapshot             any change under snapshots/, golden/ or fixtures/, or
++                         to a *.snap file
++    ci                   any change under .github/, to a Makefile or
++                         conftest.py, or to pyproject.toml inside a
++                         [tool.pytest...] or [tool.ruff...] table
++
++A finding is waived when the justification text mentions its file path.
++`blocked(findings)` is true while any finding is not waived. No model, no
++subprocess. The idea comes from the pstack plugin in cursor/plugins (MIT).
++"""
++from __future__ import annotations
++
++import re
++from dataclasses import dataclass, field
++
++_HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)")
++_TEST_DEF = re.compile(r"^\s*(?:async\s+)?def (test_\w+)")
++_SKIP = re.compile(r"pytest\.mark\.(?:skip|skipif|xfail)\b|pytest\.(?:skip|xfail)\(|@unittest\.skip")
++_NUM = r"(-?\d+(?:\.\d+)?(?:e-?\d+)?)"
++_BOUND = re.compile(r"(<=|>=|<|>)\s*" + _NUM)
++_TOL = re.compile(r"\b(?:abs|rel|atol|rtol|tol)\s*=\s*" + _NUM)
++_TABLE = re.compile(r"^\s*\[(.+?)\]\s*$")
++_SNAP_DIRS = {"snapshots", "golden", "fixtures"}
++
++
++@dataclass
++class _File:
++    path: str
++    deleted: bool = False
++    removed: dict[str, int] = field(default_factory=dict)
++    added: set[str] = field(default_factory=set)
++    items: list[tuple[str, int]] = field(default_factory=list)   # (kind, line)
++    olds: list[tuple[str, int]] = field(default_factory=list)    # removed lines of the open hunk
++    news: list[tuple[str, int]] = field(default_factory=list)    # added lines of the open hunk
++    n: int = 0
++    table: str = ""
++
++
++def _name(path: str) -> str:
++    return path.rsplit("/", 1)[-1]
++
++
++def _is_test_file(path: str) -> bool:
++    return _name(path).startswith("test_") or _name(path).endswith("_test.py")
++
++
++def _is_snapshot(path: str) -> bool:
++    return path.endswith(".snap") or bool(_SNAP_DIRS & set(path.split("/")[:-1]))
++
++
++def _is_ci(path: str) -> bool:
++    return path.startswith(".github/") or _name(path) in ("Makefile", "conftest.py")
++
++
++def _looser(old: str, new: str) -> bool:
++    """True when a bound in `new` is easier than the same-position bound in `old`."""
++    for (op, a), (_, b) in zip(_BOUND.findall(old), _BOUND.findall(new)):
++        if (op.startswith("<") and float(b) > float(a)) or (op.startswith(">") and float(b) < float(a)):
++            return True
++    return any(float(b) > float(a) for a, b in zip(_TOL.findall(old), _TOL.findall(new)))
++
++
++def _flush(f: _File) -> None:
++    """Close a hunk: pair its removed and added asserts in order."""
++    olds = [o for o in f.olds if o[0].lstrip().startswith("assert")]
++    news = [n for n in f.news if n[0].lstrip().startswith("assert")]
++    f.items += [("loosened_threshold", n[1]) for o, n in zip(olds, news) if _looser(o[0], n[0])]
++    f.olds, f.news = [], []
++
++
++def _line(f: _File, raw: str) -> None:
++    sign, text = (raw[0], raw[1:]) if raw else (" ", "")
++    if _TABLE.match(text):
++        f.table = _TABLE.match(text).group(1)
++    n = f.n
++    if sign != "-":
++        f.n += 1
++    if sign == " ":
++        return
++    d = _TEST_DEF.match(text)
++    if sign == "-":
++        f.olds.append((text, n))
++        if d:
++            f.removed.setdefault(d.group(1), n)
++        return
++    f.news.append((text, n))
++    if d:
++        f.added.add(d.group(1))
++    if _SKIP.search(text):
++        f.items.append(("skipped_test", n))
++    if _name(f.path) == "pyproject.toml" and re.match(r"tool\.(pytest|ruff)", f.table):
++        f.items.append(("ci", n))
++
++
++def _parse(diff: str) -> list[_File]:
++    lines = diff.splitlines()
++    files: list[_File] = []
++    cur: _File | None = None
++    for i, raw in enumerate(lines):
++        if raw.startswith("--- ") and i + 1 < len(lines) and lines[i + 1].startswith("+++ "):
++            old, new = raw[4:], lines[i + 1][4:]
++            gone = new == "/dev/null"
++            path = (old if gone else new).removeprefix("a/" if gone else "b/")
++            cur = _File(path, deleted=gone)
++            files.append(cur)
++        elif raw.startswith("+++ ") or cur is None:
++            continue
++        elif (h := _HUNK.match(raw)):
++            _flush(cur)
++            cur.n = int(h.group(1))
++        elif raw[:1] in ("+", "-", " ", ""):
++            _line(cur, raw)
++    for f in files:
++        _flush(f)
++    return files
++
++
++def _kinds(f: _File) -> list[tuple[str, int]]:
++    kinds = list(f.items)
++    if _is_test_file(f.path):
++        kinds += [("removed_test", n) for name, n in f.removed.items() if name not in f.added]
++        if f.deleted and not any(k == "removed_test" for k, _ in kinds):
++            kinds.append(("removed_test", 1))
++    if _is_snapshot(f.path):
++        kinds.append(("snapshot", 1))
++    if _is_ci(f.path):
++        kinds.append(("ci", 1))
++    return list(dict.fromkeys(kinds))
++
++
++def scan(diff: str, justification: str = "") -> list[dict]:
++    """Findings in `diff`; each is waived when `justification` mentions its file."""
++    return [{"file": f.path, "kind": kind, "line": line, "waived": f.path in justification}
++            for f in _parse(diff) for kind, line in _kinds(f)]
++
++
++def blocked(findings: list[dict]) -> bool:
++    """True while any finding is not waived."""
++    return any(not f.get("waived") for f in findings)
+diff --git a/evals/deterministic/test_gordon_integrity.py b/evals/deterministic/test_gordon_integrity.py
+new file mode 100644
+index 0000000..4e5804f
+--- /dev/null
++++ b/evals/deterministic/test_gordon_integrity.py
+@@ -0,0 +1,63 @@
++"""Gordon's anti-cheat scan reads a unified diff and flags weakened checks (decision 0220)."""
++from estate.runtime.gordon import integrity
++
++
++def _diff(path: str, body: str) -> str:
++    return f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -1,4 +1,4 @@\n{body}"
++
++
++def _kinds(diff: str, justification: str = "") -> list[str]:
++    return [f["kind"] for f in integrity.scan(diff, justification)]
++
++
++def test_scan_blocks_a_removed_test_unless_justified():
++    d = _diff("evals/test_a.py", " x = 1\n-def test_one():\n-    pass\n+def test_two():\n+    pass\n")
++    found = integrity.scan(d)
++    assert [(f["file"], f["kind"]) for f in found] == [("evals/test_a.py", "removed_test")]
++    assert found[0]["line"] >= 1
++    assert integrity.blocked(found)
++    waived = integrity.scan(d, "Dropped test_one in evals/test_a.py, it duplicated test_two.")
++    assert waived and not integrity.blocked(waived)
++    assert integrity.scan(d, "something about other.py") and integrity.blocked(integrity.scan(d, "other.py"))
++
++
++def test_a_renamed_in_place_test_and_a_deleted_test_file():
++    kept = _diff("t/test_a.py", "-def test_one():\n+def test_one():\n+    assert 1\n")
++    assert _kinds(kept) == []
++    gone = ("diff --git a/t/test_b.py b/t/test_b.py\n--- a/t/test_b.py\n+++ /dev/null\n"
++            "@@ -1,2 +0,0 @@\n-def test_b():\n-    pass\n")
++    assert _kinds(gone) == ["removed_test"]
++
++
++def test_skips_are_found():
++    for line in ("+@pytest.mark.skip", "+    pytest.skip('x')", "+@pytest.mark.xfail", "+@unittest.skip('x')"):
++        assert _kinds(_diff("t/test_a.py", line + "\n")) == ["skipped_test"], line
++
++
++def test_loosened_thresholds():
++    up = _diff("t/test_a.py", "-    assert elapsed < 1.0\n+    assert elapsed < 5.0\n")
++    assert _kinds(up) == ["loosened_threshold"]
++    down = _diff("t/test_a.py", "-    assert score >= 0.9\n+    assert score >= 0.5\n")
++    assert _kinds(down) == ["loosened_threshold"]
++    tol = _diff("t/test_a.py", "-    assert x == approx(1, abs=0.01)\n+    assert x == approx(1, abs=0.1)\n")
++    assert _kinds(tol) == ["loosened_threshold"]
++    tighter = _diff("t/test_a.py", "-    assert elapsed < 5.0\n+    assert elapsed < 1.0\n")
++    assert _kinds(tighter) == []
++    stricter = _diff("t/test_a.py", "-    assert score > 0.5\n+    assert score > 0.9\n")
++    assert _kinds(stricter) == []
++
++
++def test_snapshots_and_ci():
++    assert _kinds(_diff("evals/snapshots/a.json", "-a\n+b\n")) == ["snapshot"]
++    assert _kinds(_diff("evals/golden/a.txt", "+b\n")) == ["snapshot"]
++    assert _kinds(_diff("x/out.snap", "+b\n")) == ["snapshot"]
++    assert _kinds(_diff(".github/workflows/ci.yml", "-a\n+b\n")) == ["ci"]
++    assert _kinds(_diff("Makefile", "+b\n")) == ["ci"]
++    assert _kinds(_diff("tests/conftest.py", "+b\n")) == ["ci"]
++    assert _kinds(_diff("pyproject.toml", " [tool.ruff]\n-line-length = 100\n+line-length = 200\n")) == ["ci"]
++    assert _kinds(_diff("pyproject.toml", " [project]\n-name = 'a'\n+name = 'b'\n")) == []
++
++
++def test_plain_change_is_clean():
++    assert integrity.scan(_diff("estate/a.py", "-x = 1\n+x = 2\n")) == []
++    assert not integrity.blocked([])

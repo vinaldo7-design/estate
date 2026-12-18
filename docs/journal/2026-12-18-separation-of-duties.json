@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-18",
+  "asked": "Keep Fox's cards and builds with him, not on Alfred's tab, so each agent's screen shows only his own duties. Fox and Gordon should describe each PR or issue so the owner can follow it easily, and the cards shown on Alfred and Donna should be clear too.",
+  "changed": "Decision 0273. Phone: the Approvals link, its count and the builds sheet show only on Fox's face, and the builds tab falls back to home anywhere else. Dashboard approvals: merge cards sit under a collapsed Fox fold. New estate/runtime/pr_block.py: every PR opens with a block addressed to the owner, in four parts (What changes for you, How to try it as numbered steps, What could go wrong, Undo). ship_open_pr refuses a PR without it and names the missing part. The block is stored on the merge card and the build sheet renders it, falling back to Fox's sentences when it is empty. FOX_SYSTEM asks for the block, and the describe-pr skill rides in the tool description. New estate/runtime/card_headline.py: Alfred's and Donna's cards get a headline built in code from who asked and what approving does. It names the contact, or says 'a number ending NNN', and never shows the full number. Under it come the agent's reason and the body, quoted exactly. New estate/runtime/agent_skills.py loads the skills explain-a-card (Alfred, with the first card in a turn), write-finding (in Donna's prompt) and describe-pr (Fox). After Gordon's review: every Fox card, waiting or decided, and pass_to_fox too, sits in the dashboard Fox fold; Alfred's in-depth cards and centre counts leave them out; phOwner and the headline fall back to the card's origin, so Donna's standing-brief card is hers and says Drafted by Donna; Gordon's face is titled PRs checked and shows each verdict's day; FOX_SYSTEM asks for the four headed parts; the PR body starts with the block and ends with the attribution; the describe-pr skill also rides in Fox's turn message; email headlines are ready for when a send tool exists.",
+  "outcome": "test_separation_of_duties.py grew to 23 tests. test_ship, test_gordon_first and the build-notes judge eval are updated for the block-first body, the skill in the turn message and the four headings. The changed-file evals pass; the full suite result is in the commit.",
+  "hard": "approvals.py reached the 800-line limit, so the headline and skill code moved to card_headline.py. The first label regex took a step starting 'Undo the...' as the Undo label, so a label now needs a stop, a colon or a closing bold marker. ship's leak check must run before the block refusal, or test_brief sees the wrong error. Gordon's point on email cards was partly wrong: no tool sends email, and Donna's texts already carried her signer; the real gap was her standing-brief card, which had no signer. Gordon's second check named a red remote run. Its log is out of reach here, and without Node 338 tests skip locally. Lint, the lock file, the env example and the skill files were each checked, and the local suite is green. Both new Node tests were read against the two scripts they load. Nothing wrong turned up, so the code stands and a fresh run was asked for.",
+  "relates_to": [
+    "docs/decisions/0273-separation-of-duties-and-plain-cards.md",
+    "estate/runtime/pr_block.py",
+    "estate/runtime/card_headline.py",
+    "estate/runtime/agent_skills.py",
+    "estate/runtime/ship.py",
+    "estate/runtime/review_gate.py",
+    "estate/runtime/build_notes.py",
+    "estate/ops/static/views/approvals.js",
+    "estate/ops/static/phone/gordon.js",
+    "evals/deterministic/test_separation_of_duties.py"
+  ],
+  "lessons": []
+}

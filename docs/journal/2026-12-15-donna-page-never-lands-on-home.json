@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-15",
+  "asked": "Donna's phone page showed the shared approval card and none of her research, with nothing to scroll.",
+  "changed": "phState turns a request for the home layer into the peer layer on Donna's and Gordon's faces, so a call ending or any other path to 'home' lands on their own page. Pinned in test_phone_donna.py. Fixed directly in the debug thread by Claude Code.",
+  "outcome": "Her page shows her research again. Fox's job 93 separately keeps each agent's approvals on that agent's own page.",
+  "hard": "phCallView(false) has always asked for 'home'. It only showed once the shared card grew tall enough to fill the screen.",
+  "relates_to": ["estate/ops/static/phone/phone.js", "evals/deterministic/test_phone_donna.py"],
+  "lessons": []
+}

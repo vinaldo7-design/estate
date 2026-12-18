@@ -1,0 +1,192 @@
+/* The Estate, step 4 of 7: the Builds page (decision 0090). views/buildboard.js
+   draws it; every class starts with bb-.
+
+   One colour family, from design/estate.css: pale ice on near-black, Fox the
+   darker blue. Nothing is marked by colour alone: every state is a word, and a
+   failed log row carries the word. Square panels with corner ticks. The board
+   is 1440 x 900: columns 380, flexible and 372 design pixels, and --estate-px
+   scales them down to a 13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, as views/logbook.css does, so the rules below keep to the
+   shared tokens (evals/deterministic/test_design_system.py) and still scale
+   with the board. evals/deterministic/test_buildboard_page.py pins this file. */
+
+.bb-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --bb-chrome:calc(96 * var(--estate-px));
+  --bb-tick:calc(10 * var(--estate-px));
+  --bb-c:var(--estate-ink);
+  display:grid;
+  grid-template-columns:minmax(calc(228 * var(--estate-px)),0.95fr) minmax(calc(280 * var(--estate-px)),1.6fr) minmax(calc(223 * var(--estate-px)),0.93fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--bb-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.bb-page [hidden]{display:none}
+
+/* who: Fox the darker blue */
+.bb-page [data-agent="fox"]{--bb-c:var(--estate-fox)}
+.bb-page [data-agent="alfred"]{--bb-c:var(--estate-alfred)}
+
+.bb-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the three columns, each scrolling on its own ------------------------- */
+.bb-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.bb-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.bb-mod::before,.bb-mod::after{content:"";position:absolute;width:var(--bb-tick);height:var(--bb-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.bb-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.bb-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+.bb-board{flex-shrink:1;min-height:calc(240 * var(--estate-px));overflow-y:auto;scrollbar-width:thin}
+
+.bb-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.bb-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--estate-ink)}
+.bb-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.bb-cap{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.bb-sub{color:var(--estate-dim);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bb-num{font-family:var(--face-display);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;
+  color:var(--estate-ink)}
+.bb-empty,.bb-note{margin:0;color:var(--estate-muted);font-size:var(--text-xs)}
+.bb-note{margin:var(--space-2) 0 0}
+.bb-who{font-family:var(--face-display);font-weight:var(--font-weight-medium);color:var(--bb-c);
+  letter-spacing:var(--tracking-display);font-size:var(--text-xs)}
+.bb-time{color:var(--estate-dim);font-variant-numeric:tabular-nums;font-size:var(--text-xs);white-space:nowrap}
+.bb-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--estate-ink)}
+.bb-room{color:var(--estate-muted);font-size:var(--text-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-name{margin:0;font-family:var(--face-display);font-size:var(--text-base);font-weight:var(--font-weight-medium);
+  color:var(--estate-ink);overflow-wrap:anywhere}
+.bb-reason{margin:var(--spacing) 0 0;color:var(--estate-muted);font-size:var(--text-xs);overflow-wrap:anywhere}
+
+/* a state word: a hairline box; a word that must stand out gets the fuller one */
+.bb-state{color:var(--estate-line);font-size:var(--text-2xs);letter-spacing:var(--tracking-display);
+  border:1px solid var(--estate-rule-soft);padding:0 calc(var(--spacing) * 1.5);line-height:var(--leading-snug);
+  white-space:nowrap;justify-self:end}
+.bb-tago{color:var(--estate-on-fill);background:var(--estate-highlight);font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;padding:0 calc(var(--spacing) * 1.5);line-height:var(--leading-snug)}
+
+/* ---- lists and rows ---------------------------------------------------------- */
+.bb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bb-grp{margin:var(--space-3) 0 var(--spacing);font-family:var(--face-display);font-size:var(--text-2xs);
+  font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--estate-muted)}
+.bb-mh+.bb-grp{margin-top:0}
+
+.bb-page button{border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);
+  color:var(--estate-ink);background:transparent;border:0;border-bottom:1px solid var(--estate-rule-soft)}
+.bb-row{display:grid;grid-template-columns:calc(36 * var(--estate-px)) minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2);
+  width:100%;padding:calc(var(--spacing) * 1.5) 0;text-align:left;cursor:pointer;
+  transition:background var(--motion-fast) var(--motion-ease)}
+.bb-row:hover{border-bottom-color:var(--estate-rule)}
+.bb-on{border-left:2px solid var(--estate-highlight);padding:calc(var(--spacing) * 1.5) var(--space-2);
+  background:var(--estate-sheen)}
+.bb-n{font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  color:var(--estate-line);font-variant-numeric:tabular-nums}
+
+/* a label-and-value row */
+.bb-ro{display:grid;grid-template-columns:calc(96 * var(--estate-px)) minmax(0,1fr);align-items:baseline;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.bb-k{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.bb-v{min-width:0;color:var(--estate-ink);overflow-wrap:anywhere}
+.bb-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+.bb-dw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2)}
+.bb-dw .bb-text{white-space:normal}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.bb-page button:focus-visible,.bb-row:focus-visible,.bb-bt:focus-visible,.bb-page :focus-visible{
+  outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* ---- the picked job ------------------------------------------------------- */
+.bb-jobhead{margin:0 0 var(--space-3)}
+.bb-big{margin:0;font-family:var(--face-display);font-size:var(--text-xl);font-weight:var(--font-weight-medium);
+  line-height:var(--leading-tight);color:var(--estate-ink);overflow-wrap:anywhere}
+.bb-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);margin:var(--space-2) 0 0}
+
+/* a step: name, room and model, minutes, state word */
+.bb-step{display:grid;grid-template-columns:minmax(0,1fr) calc(180 * var(--estate-px)) calc(64 * var(--estate-px)) calc(72 * var(--estate-px));
+  align-items:center;gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.bb-step .bb-sub{text-align:right}
+
+/* a workshop log line: time, label, room */
+.bb-logl{display:grid;grid-template-columns:calc(48 * var(--estate-px)) minmax(0,1fr) calc(140 * var(--estate-px));
+  align-items:baseline;gap:var(--space-2);padding:calc(var(--spacing) * 0.5) 0;border-bottom:1px solid var(--estate-rule-soft)}
+/* the workshop log and Gordon's check scroll inside their panel (decision 0247) */
+.bb-loglist{max-height:calc(240 * var(--estate-px));overflow-y:auto}
+.bb-file{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2);
+  padding:calc(var(--spacing) * 0.5) 0;border-bottom:1px solid var(--estate-rule-soft)}
+
+/* ---- figures ------------------------------------------------------------------ */
+.bb-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-2)}
+.bb-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5);min-width:0}
+.bb-stat .bb-num{font-size:var(--text-lg);line-height:1}
+.bb-report{margin:var(--space-2) 0 0;color:var(--estate-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* jobs per day: one bar each, relative to the largest day */
+.bb-bars{display:flex;align-items:stretch;gap:var(--space-2);height:calc(80 * var(--estate-px));margin:0 0 var(--space-2)}
+.bb-bl{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+.bb-colbar{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;border-bottom:1px solid var(--estate-rule)}
+.bb-colbar i{display:block;height:var(--h);background:var(--estate-line)}
+.bb-day{height:calc(12 * var(--estate-px));font-size:var(--text-2xs);color:var(--estate-dim);line-height:1;
+  text-align:center;white-space:nowrap}
+
+/* checks: tests passed out of passed and failed */
+.bb-segbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-2);margin:0 0 var(--space-2)}
+.bb-seg{display:block;height:calc(6 * var(--estate-px));background:var(--estate-rule-soft)}
+.bb-seg i{display:block;height:100%;width:var(--w);background:var(--estate-line)}
+
+/* the build tree: a slice per item */
+.bb-slice{padding:var(--spacing) 0 var(--space-2);border-bottom:1px solid var(--estate-rule-soft)}
+.bb-sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2)}
+.bb-slice .bb-line{margin:calc(var(--spacing) * 0.5) 0 0}
+
+/* the cost by room: one stacked bar, each room a step lighter, named in the legend */
+.bb-stack{display:flex;gap:calc(var(--spacing) * 0.5);height:calc(10 * var(--estate-px));margin:0 0 var(--space-2)}
+.bb-part{display:block;min-width:calc(2 * var(--estate-px));background:var(--estate-line)}
+.bb-part:nth-child(4n+2),.bb-leg:nth-child(4n+2) .bb-key{opacity:.7}
+.bb-part:nth-child(4n+3),.bb-leg:nth-child(4n+3) .bb-key{opacity:.5}
+.bb-part:nth-child(4n+4),.bb-leg:nth-child(4n+4) .bb-key{opacity:.3}
+.bb-leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-2);
+  padding:calc(var(--spacing) * 0.5) 0}
+.bb-key{display:block;width:calc(8 * var(--estate-px));height:calc(8 * var(--estate-px));background:var(--estate-line)}
+/* the job store's figures are a sentence, so it wraps in the narrow column */
+.bb-stored{white-space:normal;overflow-wrap:anywhere}
+
+/* Approve merge: the one filled button */
+.bb-page .bb-bt{margin:var(--space-3) 0 0;padding:var(--space-2) var(--space-4);cursor:pointer;
+  font-family:var(--face-display);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;
+  color:var(--estate-on-fill);background:var(--estate-highlight);border:1px solid var(--estate-highlight);
+  transition:opacity var(--motion-fast) var(--motion-ease)}
+.bb-page .bb-bt:disabled{cursor:not-allowed;color:var(--estate-dim);background:transparent;border-color:var(--estate-rule)}
+.bb-refusal{margin:var(--space-2) 0 0;color:var(--estate-ink);font-size:var(--text-xs);overflow-wrap:anywhere}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .bb-page,.bb-page *,.bb-page *::before,.bb-page *::after{animation:none !important;transition:none !important}
+}

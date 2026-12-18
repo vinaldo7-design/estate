@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for an approximate cost on each plan turn, worked out from its tokens at Anthropic list prices and labelled API-equivalent, est., on the receipt, the turn page, the overview's today tile and Workshop stats, without changing real spend.",
+  "changed": "pricing.py gains LIST_PRICES beside MODEL_PRICING, list_price, api_equivalent (input, output, cache reads and cache writes priced separately) and combine; daily_tokens lists each plan turn's estimate and sums them. The receipt gains api_equivalent, taking the plan route's cache reads and writes out of in once, with the split read from the episode (Episode.cache_tokens) because plan_route.py is protected. The chat receipt, the turn page, an API-eq. today tile and a Workshop stats column and today's total show it. Decision 0026, a status line and test_api_equivalent.py.",
+  "outcome": "Four commits on the branch, waiting for review. The reviewer found no bugs; one docstring nit was fixed.",
+  "hard": "The plan route folds cache reads and writes into in and drops the split before the receipt sees it, and the file that does it is protected, so the split had to come from the training record's raw SDK usage. The first full make eval failed because the new decision record lacked Chosen, Why and Second choice headings.",
+  "before": {"passed": 2589, "failed": 0},
+  "after": {"passed": 2610, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "ab39b9a",
+  "relates_to": [
+    "estate/ops/pricing.py",
+    "estate/ops/receipt.py",
+    "estate/ops/corpus.py",
+    "estate/ops/workshop_stats.py",
+    "evals/deterministic/test_api_equivalent.py",
+    "docs/decisions/0026-api-equivalent-estimate.md"
+  ],
+  "lessons": [
+    {"text": "A decision record needs Chosen, Why and Second choice headings; write it in that shape from the start, not as a Spec.",
+     "evidence": "The full make eval failed test_every_decision_in_the_repo_says_what_why_and_what_came_second on 0026 until the headings were added.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["docs/decisions/", "evals/deterministic/test_self_skills.py"]}
+  ]
+}

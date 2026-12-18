@@ -1,0 +1,41 @@
+[
+  {
+    "uuid": "conv-move",
+    "name": "Moving home",
+    "created_at": "2026-03-02T10:00:00.000000Z",
+    "updated_at": "2026-03-02T10:20:00.000000Z",
+    "chat_messages": [
+      {"uuid": "m1", "sender": "human", "created_at": "2026-03-02T10:00:00Z",
+       "text": "I am moving back to London in December and want a flat near Angel.",
+       "content": [{"type": "text", "text": "I am moving back to London in December and want a flat near Angel."}]},
+      {"uuid": "m2", "sender": "assistant", "created_at": "2026-03-02T10:00:05Z",
+       "text": "Since you live in Paris and love cycling, Angel is a good pick.",
+       "content": [{"type": "text", "text": "Since you live in Paris and love cycling, Angel is a good pick."}]},
+      {"uuid": "m3", "sender": "human", "created_at": "2026-03-02T10:05:00Z",
+       "text": "",
+       "content": [{"type": "text", "text": "My sister Priya will help me look."}]}
+    ]
+  },
+  {
+    "uuid": "conv-key",
+    "name": "Setting up the API",
+    "created_at": "2026-04-10T08:00:00.000000Z",
+    "chat_messages": [
+      {"uuid": "k1", "sender": "human", "created_at": "2026-04-10T08:00:00Z",
+       "text": "Here is my key sk-ant-api03-FIXTUREFIXTUREFIXTUREFIXTURE, why does it fail?"},
+      {"uuid": "k2", "sender": "assistant", "created_at": "2026-04-10T08:00:04Z",
+       "text": "Please never paste a key into a chat."},
+      {"uuid": "k3", "sender": "human", "created_at": "2026-04-10T08:02:00Z",
+       "text": "I prefer Python over JavaScript for small scripts."}
+    ]
+  },
+  {
+    "uuid": "conv-empty",
+    "name": "Untitled",
+    "created_at": "2026-05-01T09:00:00.000000Z",
+    "chat_messages": [
+      {"uuid": "e1", "sender": "assistant", "created_at": "2026-05-01T09:00:00Z",
+       "text": "Hello! How can I help?"}
+    ]
+  }
+]

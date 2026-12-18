@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "asked": "Gordon's check of the combined jobs 95 and 96 (job 98) failed on the skills-and-evals CI check; the owner asked for it fixed and the pull request reopened.",
+  "changed": "test_phone_round3::test_a_file_card_shortens_links_and_drops_the_page_marker looked for the build card's summary line inside phFileCard; job 98 moved that line into phFileLead, which phFileCard calls. The assertion now reads phFileLead and checks phFileCard calls it. No product code changed.",
+  "outcome": "make eval passes locally (5555 passed, 340 skipped); pushed for Gordon's next check.",
+  "hard": "Node is not installed on this machine, so that test skips before its last line locally and only failed in CI.",
+  "lesson": "When a change moves a line in phone.js, grep the evals for that line: node-gated tests skip locally and fail only in CI. Evidence: the skills-and-evals check failed on PR 234 while make eval passed.",
+  "branch": "claude/project-thread-yhmc9f-job-98",
+  "relates_to": ["evals/deterministic/test_phone_round3.py", "estate/ops/static/phone/phone.js"]
+}

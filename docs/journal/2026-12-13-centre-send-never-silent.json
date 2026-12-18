@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner reported that Enter or Send in a room's Message Alfred box sometimes did nothing in Safari, with no reason shown, and asked for every silent failure to be fixed in the room composer and the dock composer.",
+  "changed": "centre.js no longer disables Send while the box holds text, rechecks on input, keyup, change, compositionend, focus and paste, skips a composing Enter, and queues a press during a running turn with a visible note above Send and in the titles, sending it when the turn ends. render.js gives the dock composer the same composing guard and queue. centre.css styles aria-disabled. Decision 0223 and test_centre_send.py added.",
+  "outcome": "Committed on the branch and shipped as a draft pull request for review. The manual Safari check is still to be done by the owner; the stub-DOM tests skip without node in the workshop.",
+  "hard": "The workshop has no node and no browser, so the behaviour tests could only be written, not run, and static source checks stand in for them here.",
+  "before": {"passed": 5073, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-47",
+  "relates_to": [
+    "estate/ops/static/views/centre.js",
+    "estate/ops/static/views/centre.css",
+    "estate/ops/static/js/render.js",
+    "evals/deterministic/test_centre_send.py",
+    "docs/decisions/0223-centre-send-never-silent.md"
+  ],
+  "lessons": [
+    {"text": "A new setTimeout in dashboard js/*.js must be declared in test_dashboard_background_header.py, or the timer test fails; views/ is not scanned.",
+     "evidence": "test_every_timer_in_the_dashboard_is_declared failed on a new setTimeout in render.js until it was removed.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_dashboard_background_header.py"]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner could not approve a pull request because Gordon blocked it and the card did not say why. Gordon also repeated stale fails, miscounted, and called tests unrun that CI does run.",
+  "changed": "New estate/runtime/gate_card.py: a blocked merge card carries Gordon's plain reason and full verdict list (the phone shows both), and approving it asks 'Approve anyway?' and sends an explicit override that ship.merge honours only from the stored card and logs as an overrule row. Gordon himself: a test that skips only without node is no longer flagged, the diff he reads is 300,000 characters and a bigger one is fitted (file list, then the files each Done line points to), a PR the owner merged or overruled leaves the failing list, and the failing count is one function used by both 'what failed?' and his desk.",
+  "outcome": "Committed on the branch, waiting for the owner's review.",
+  "hard": "A refused verdict must not leave the override on a waiting card, or a later plain approve would bypass the block, so the flag is set only under the verdict lock and cleared on refusal.",
+  "branch": "claude/project-thread-soctk6-gordon-gate",
+  "relates_to": [
+    "estate/runtime/gate_card.py",
+    "estate/runtime/ship.py",
+    "estate/runtime/gordon/review.py",
+    "estate/runtime/peers.py",
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_gordon_gate.py",
+    "docs/decisions/0213-gordon-gate-reason-and-override.md"
+  ],
+  "lessons": [
+    {
+      "text": "Two readers of one record need one function: the desk read 60 rows and the failing list 1,000, so Gordon gave two different counts.",
+      "evidence": "gate_card.failing now feeds both, and test_one_failing_count_everywhere_even_past_sixty_rows pins it.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["estate/runtime/gate_card.py"]
+    },
+    {
+      "text": "An override flag must be read from the stored card and set under the verdict lock, so an edit or a refused verdict cannot leave a bypass behind.",
+      "evidence": "test_a_blocked_card_is_refused_without_the_flag_and_merges_with_it passes with an edited run_args carrying override.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["estate/runtime/ship.py"]
+    }
+  ]
+}

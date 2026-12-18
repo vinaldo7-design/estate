@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked to reapply two passed PRs on current trunk: PR 201 (close the old agent's database connection after a swap, with the fd-leak test) on top of PR 199, and PR 187 (the phone Approvals page for Fox's builds) fitted to PR 202's checking state.",
+  "changed": "Commit a2763f6 adds PR 201's close-after-swap and its fd-leak test on top of trunk's PR 199 code, with decision 0255. Commit 1e8aa98 reapplies decision 0232: build_notes.py, the jobs and verdicts note columns, the ship hook, the phone Approvals sheet and its evals. After Gordon's check of PR 207 failed, a fix commit adds the later_gordon hook to review_gate.review_card after 202's check returns, and unskips test_gordons_review_hook_is_wired.",
+  "outcome": "Committed on the branch; the deterministic suite was rerun after the fix. One PR replaces both PR 201 and PR 187, waiting for Gordon's next check.",
+  "hard": "PR 202 queues a job's card as checking, so the Approvals page only sees a card once Gordon releases it; the reapply had to read 202's code rather than 187's old ship and review_gate paths. The first pass dropped the review_gate hook and skipped its test, which Gordon rightly failed.",
+  "after": {"passed": 5307, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-79",
+  "commit": "1e8aa98",
+  "relates_to": [
+    "estate/runtime/build_notes.py",
+    "estate/runtime/review_gate.py",
+    "estate/runtime/ship.py",
+    "evals/deterministic/test_build_notes.py",
+    "docs/decisions/0232-approvals-page-for-fox-builds.md",
+    "docs/decisions/0255-reapply-prs-201-and-187.md"
+  ],
+  "lessons": []
+}

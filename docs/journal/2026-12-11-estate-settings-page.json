@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 7 of 7 of The Estate: the Settings page (models table, paid by, what they may do, voices, quiet hours, services, phone and the master switch), built as slices, every figure real or hidden, writes approved as today, old pages kept reachable.",
+  "changed": "Added estate/ops/switchboard.py with GET /api/switchboard (read-only) and the Settings page (views/switchboard.js, switchboard.css) at #switchboard, which the Settings tab now opens. Its three writes go through routes that already existed (the route switch, the ladder, the stop). One new store: settings-changes.jsonl in the home, a line per successful settings write from the dashboard, noted by a wrapper on four POST routes. Models, Connections and Behaviour keep their addresses on the rail. Quiet hours is not drawn: no setting exists.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The explorer subagent ran out of turns with no report, so the data sources were mapped by hand. The first wiring passed self.path to a helper, which the route-literal pin refuses; the four routes are wrapped where they are listed instead. The reviewer found that today's tokens were counted as in plus out where the limit is enforced on pricing's own used figure, that every 5 s poll walked whole folders for their size, and that noting a change could raise into a write that had already happened. The data slice needed one step up. The page has not been opened in a browser.",
+  "before": {"passed": 3720, "failed": 5},
+  "after": {"passed": 3762, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/switchboard.py", "estate/ops/static/views/switchboard.js", "estate/ops/static/views/switchboard.css", "estate/ops/dashboard.py", "evals/deterministic/test_switchboard_wiring.py", "docs/decisions/0093-estate-settings.md"],
+  "lessons": [
+    {"text": "Never pass self.path to a helper in dashboard.py: wrap the route's handler where the routes dict lists it, with the path as a literal, or test_every_dashboard_route_comparison_is_a_string_literal fails.",
+     "evidence": "make eval failed on test_every_dashboard_route_comparison_is_a_string_literal with note_setting(self.path, payload, out) in do_POST, and passed once the four routes were listed as noting(\"/api/...\", action).",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/dashboard.py", "evals/deterministic/test_dashboard_routes.py"]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Rank 3 of the owner's second-you list: the first interview. A Markdown skill that runs a friendly 20-minute interview by voice or text (people who matter, work, routines, likes, dislikes, opt-in health basics, things Alfred must never do, how to address the owner), one question at a time, each answer saved as a fact the owner said, with an offer to stop at any time. Pin its trigger both ways in test_skill_triggers.py, and add a /interview command only if it is the cleaner trigger.",
+  "changed": "New skills/first-interview/SKILL.md: a four-word trigger vocabulary (first, interview, onboarding, intake), labelled questions so later turns keep the pattern, save_note before each next question, a saved-or-queued branch on save_note's answer, update_soul only on a yes, health as a single opt-in with a Shared Memory warning first. Four should-load and seven should-not-load messages in test_skill_triggers.py, a new test_first_interview.py pinning the lint, the body's rules and topics, the queued wording the skill reads and save_note's confirmed provenance, and the skill-usage unused count raised by one. No command: voice and the phone cannot send one. Decision 0058.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["skills/first-interview/SKILL.md", "evals/deterministic/test_skill_triggers.py", "evals/deterministic/test_first_interview.py", "evals/deterministic/test_skill_usage.py", "docs/decisions/0058-first-interview.md"],
+  "hard": "Choosing description words: the loader needs two shared words, so each word had to be checked by hand against everyday messages, and common words pair too easily. The other limit is that a skill loads per message, so only the first turn of the interview carries its body.",
+  "retro": "The first trigger draft used getting and know, and the reviewer found everyday pairs that would load the interview, so recall was traded for precision. The reviewer also found that save_note and update_soul are writes the approval queue may hold, which the first draft reported as saved. A test elsewhere counted the repo's real skills and cost one extra run. Nothing ran against real data and no real interview was held.",
+  "lessons": [],
+  "before": {"passed": 2926, "failed": 0},
+  "after": {"passed": 2943, "failed": 0}
+}

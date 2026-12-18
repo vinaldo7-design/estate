@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner could not understand the merge requests in Waiting for you: they showed merge_pr followed by raw JSON, and PR and job numbers mean nothing to him. He asked that Fox write them in simple, clear terms, on the desktop and the phone, and that cards for changes he already merged stop showing.",
+  "changed": "New estate/runtime/merge_card.py: merge_sentence turns a merge card into plain words: 'Fox wants to put this live: <what it does>. If you approve, it goes into the Estate and the dashboard restarts. All checks pass. Not reviewed yet.' Failing checks read 'N check(s) failing', Gordon's block reads 'Gordon stopped it: <his note>', the reviewer's verdict reads 'The reviewer asked for changes' or 'approved it'. No PR or job number is in the sentence. ship_open_pr now requires a 'plain' argument: one everyday sentence for the owner on what he will notice once the change is live (stored on the card, at most 200 characters); older cards fall back to their title. approvals.summary uses merge_sentence when a card is queued and approvals.Store._row uses it whenever a card is read back, so older cards (whose stored summary is JSON cut at 160 characters) read the same on the Approvals page, the phone, the Command page and in Fox's own read-back. command.merge_line is gone. The PR number is shown as a small link to GitHub beside the card (apPrLink on the desktop Approvals page, phPrLink on the phone). ship.close_merged_cards closes a waiting merge card whose PR was already merged on GitHub (found in the live checkout's history, no network), at each settle; it is how the cards for PRs 121 to 138 left the list.",
+  "outcome": "On a new PR for the owner's ship, after PR 150 went live.",
+  "hard": "The stored summary is capped at SUMMARY_MAX, so fixing only the write path would have left every waiting card unreadable; the wording is rebuilt from the card's arguments when it is read. approvals.py sat at 794 lines of an 800 cap, so the sentence lives in its own module.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/runtime/merge_card.py",
+    "estate/runtime/approvals.py",
+    "estate/runtime/ship.py",
+    "estate/ops/command.py",
+    "estate/ops/static/views/approvals.js",
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_plain_merge_cards.py"
+  ],
+  "lessons": [
+    {
+      "text": "A summary column that is cut at a length cap is not the place to fix wording; rebuild the words from the full arguments when the row is read.",
+      "evidence": "Merge cards in approvals.db held 'merge_pr {\"head\": ...' cut mid-JSON.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": [
+        "estate/runtime/approvals.py"
+      ]
+    }
+  ]
+}

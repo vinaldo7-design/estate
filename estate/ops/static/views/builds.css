@@ -1,0 +1,8 @@
+/* The Builds page (views/builds.js, decision 0079). Every class starts with bd-.
+   Every value is a token from design/tokens.css. */
+.bd-id{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted)}
+.bd-brief{display:block;overflow-wrap:anywhere}
+.bd-why{display:block;font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-snug)}
+.bd-slices{display:block;margin-top:var(--space-2)}
+.bd-slice{display:block;font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.bd-audit{white-space:pre-wrap;font-family:var(--face-mono);font-size:var(--text-xs);line-height:var(--leading-snug)}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Audit cut 3 of 3: keep one voice, the Qwen3-TTS clone (ALFRED_TTS=mlx), and remove macOS say, Kokoro, the F5 path and any browser speechSynthesis fallback, with their settings, extras and docs. Where the clone fell back to another engine, show a plain text reply and a clear voice-is-off note instead. One commit.",
+  "changed": "voice.Mouth speaks only the clone: with ALFRED_TTS not mlx it prints one voice-is-off line, and a down server or a moved clip is said, never another engine; _best_say_voice and the Kokoro path are gone, and voice.voice_on is the one switch. speak_reply's 409 says 'Voice is off. Set ALFRED_TTS=mlx.'. phone.js lost phLocalSay and every speechSynthesis call; with the voice off the lines gather in the caption (phShowAsText) and the hint says 'Voice is off. The reply is shown as text.', a 409 keeps the mic open and no echo tail is waited. The voice-neural extra is removed from pyproject.toml. There was no F5 path in the code. Docs: integrations.md, README, status.md, PORT_LOG and decision 0053.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/gateway/voice.py", "estate/ops/dashboard.py", "estate/ops/phone.py", "estate/ops/static/phone/phone.js", "pyproject.toml", "scripts/voice_server.sh", "evals/deterministic/test_cloned_voice.py", "evals/deterministic/test_phone.py", "evals/deterministic/test_phone_handset.py", "docs/decisions/0053-one-voice.md", "docs/PORT_LOG.md", "docs/integrations.md", "docs/status.md", "README.md"],
+  "hard": "The workshop cannot edit .env.example or run uv lock, so the say and Kokoro block there and the lock refresh are left for the owner. A guard test first failed on the new docstring that names kokoro, and was narrowed to imports and calls. This entry was the 51st journal file, and test_every_journal_file_in_the_repo_imports read journal() at its default limit of 50, so it failed; the test now asks for every file.",
+  "retro": "The reviewer found that a reply shown as text still released the mic and waited the echo tail, so iOS could be asked to reopen the mic outside a tap; fixed and pinned before the commit. No browser test ran: node and Playwright are missing here.",
+  "lessons": [],
+  "before": {"passed": 2838, "failed": 0},
+  "after": {"passed": 2851, "failed": 0}
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner approved a job for Fox to learn a reusable recipe from each build that shipped and stayed live, offer the best match as guidance, and let each recipe earn or lose trust.",
+  "changed": "Added estate/runtime/recipes.py: rule-based induction at live, the offer in the first build message, the trust ladder, staleness, and the graph of a recipe's runs. The skills table gained a status and pitfalls, the job board gained recipe_id, followed and path, Fox gained a recipe tool, the audit lists stale recipes and detours, and the Self-memory page confirms or retires a recipe.",
+  "outcome": "Committed on the workshop branch with decision 0084 and evals/deterministic/test_recipes.py. Not pushed.",
+  "hard": "A job's finish time is overwritten at each close, so a time window could not join a job to its trace; the build turn now writes the job on its turn_start line instead. No model call was wired: the summary seam is there and unused.",
+  "before": {"passed": 3397, "failed": 5},
+  "after": {"passed": 3411, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/recipes.py", "estate/runtime/selfmem.py", "estate/runtime/jobs.py",
+                 "estate/runtime/brief.py", "estate/runtime/ship.py", "estate/runtime/audit.py",
+                 "evals/deterministic/test_recipes.py", "docs/decisions/0084-proven-recipes.md"],
+  "lessons": [
+    {"text": "A new Fox tool must be added to the tool lists pinned in test_health.py and test_fox.py in the same change.",
+     "evidence": "make eval-changed failed test_health.py on the tool list until recipe was added to it.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_health.py", "evals/deterministic/test_fox.py"]}
+  ]
+}

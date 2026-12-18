@@ -1,0 +1,53 @@
+/* The Wing's "How it works" (decision 0154): one job as a blueprint sheet.
+   Thin ruled lines, no corners; every colour is the room's own token. */
+
+/* The sheet takes the full row, so its slice cards have room at 1280. */
+.id-page[data-room="wing"] .id-sec[data-section="works"]{grid-column:span 12}
+
+.id-page[data-room="wing"] .idx-sheet{display:flex;flex-direction:column;gap:var(--space-6);min-width:0;padding:var(--space-4);background:var(--id-ground);color:var(--id-ink);border:var(--estate-px) solid var(--id-line);border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);line-height:var(--leading-snug);overflow-wrap:anywhere}
+
+.id-page[data-room="wing"] .idx-head{display:flex;flex-direction:column;gap:var(--space-2);padding:0 0 var(--space-3);border-bottom:var(--estate-px) solid var(--id-line)}
+.id-page[data-room="wing"] .idx-title{margin:0;font-family:var(--face-display);font-size:var(--text-lg);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--id-ink)}
+.id-page[data-room="wing"] .idx-brief{margin:0}
+
+.id-page[data-room="wing"] .idx-heading{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-accent)}
+.id-page[data-room="wing"] .idx-label{font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted)}
+.id-page[data-room="wing"] .idx-figure{font-family:var(--face-mono)}
+
+.id-page[data-room="wing"] .idx-block{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.id-page[data-room="wing"] .idx-field{display:flex;flex-direction:column;gap:var(--spacing);min-width:0}
+.id-page[data-room="wing"] .idx-facts{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+
+.id-page[data-room="wing"] .idx-slices{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.id-page[data-room="wing"] .idx-slice{display:flex;flex-direction:column;flex:1 1 16rem;gap:var(--space-3);min-width:0;padding:var(--space-3);border:var(--estate-px) solid var(--id-line);border-radius:0}
+.id-page[data-room="wing"] .idx-files{margin:0;padding:0;list-style:none;font-family:var(--face-mono);font-size:var(--text-xs)}
+
+/* Haiku comes first in the markup and stands at the foot of the ladder. */
+.id-page[data-room="wing"] .idx-ladder{display:flex;flex-direction:column-reverse;gap:var(--spacing);margin:0;padding:0;list-style:none}
+.id-page[data-room="wing"] .idx-rung{padding:var(--spacing) var(--space-2);border:var(--estate-px) dashed var(--id-line);font-family:var(--face-mono);font-size:var(--text-xs);text-transform:uppercase;color:var(--id-muted)}
+.id-page[data-room="wing"] .idx-rung.idx-climbed{border-style:solid;background:var(--id-fill);color:var(--id-ink)}
+.id-page[data-room="wing"] .idx-rung.idx-last{border-color:var(--id-accent);outline:var(--estate-px) solid var(--id-accent)}
+
+.id-page[data-room="wing"] .idx-stamp{align-self:flex-start;padding:var(--spacing) var(--space-3);border:var(--estate-px) solid var(--id-accent);font-family:var(--face-display);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.id-page[data-room="wing"] .idx-stamp.idx-good{color:var(--id-accent)}
+.id-page[data-room="wing"] .idx-stamp.idx-held{border-style:dashed;color:var(--id-ink)}
+
+.id-page[data-room="wing"] .idx-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.id-page[data-room="wing"] .idx-pair .idx-block{padding:var(--space-3);border:var(--estate-px) solid var(--id-line)}
+
+.id-page[data-room="wing"] .idx-ship{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.id-page[data-room="wing"] .idx-step{display:flex;flex-direction:column;flex:1 1 7rem;gap:var(--spacing);min-width:0;padding:var(--space-2);border:var(--estate-px) dashed var(--id-line)}
+.id-page[data-room="wing"] .idx-step.idx-lit{border-style:solid;border-color:var(--id-accent);background:var(--id-fill)}
+.id-page[data-room="wing"] .idx-step.idx-lit .idx-label{color:var(--id-ink)}
+
+.id-page[data-room="wing"] .idx-scroll{overflow-x:auto;min-width:0}
+.id-page[data-room="wing"] .idx-scroll:focus-visible{outline:var(--estate-px) solid var(--id-accent);outline-offset:var(--estate-px)}
+.id-page[data-room="wing"] .idx-table{width:100%;border-collapse:collapse}
+.id-page[data-room="wing"] .idx-table th,
+.id-page[data-room="wing"] .idx-table td{padding:var(--spacing) var(--space-2);border-bottom:var(--estate-px) solid var(--id-line);text-align:left;vertical-align:top}
+.id-page[data-room="wing"] .idx-table th{font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted)}
+
+@media (prefers-reduced-motion:reduce){
+  .id-page[data-room="wing"] .idx-sheet,
+  .id-page[data-room="wing"] .idx-sheet *{animation:none;transition:none}
+}

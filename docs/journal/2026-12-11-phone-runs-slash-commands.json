@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for the phone app to run the same slash commands as the dashboard.",
+  "changed": "Built by Claude Code, not Fox (decision 0173). The phone app's typed chat passes slash commands to the dashboard's own command path; /connect answers with the Studio step and runs nothing; Siri, calls and shares still refuse commands.",
+  "outcome": "Draft PR on branch claude/project-thread-vmgszg-phone-commands, waiting for the owner's ship.",
+  "branch": "claude/project-thread-vmgszg-phone-commands",
+  "relates_to": ["estate/ops/phone.py", "estate/ops/dashboard.py", "evals/deterministic/test_phone.py", "docs/decisions/0173-phone-runs-slash-commands.md"]
+}

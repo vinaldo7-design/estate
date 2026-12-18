@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked for PR 178 (queued Fox jobs log to their own session, decision 0224) to be reapplied on current trunk as a new PR, with line 3 changed: record the ids moved in the Estate log row, not the journal, and cover Gordon's two gaps (a job with no contract, and rows with no session).",
+  "changed": "From trunk, PR 178's change is laid on by hand. _fox_next keeps trunk's review_gate.turn_message and passes fox.job_session(job id) as the fifth thread argument, through _fox_turn and _fox_build to fox.respond. consolidation.pending_rows and dashboard.session_list now read session_id IS NULL OR session_id NOT LIKE 'fox-job-%', so a row with no session is never dropped. fox.refile_misfiled writes every moved id to its Estate log row's links. Tests added for the log row, a contractless queued job and NULL-session rows. Decisions 0224 and 0256 record it. This PR replaces PR 178.",
+  "outcome": "The ids moved are not listed here: the move runs at the first dashboard start after merge, on the live state.db. Every moved id is recorded in the links of the Estate log row with origin fox:refile-0224, as {\"moved\": {job id: [row ids]}}; test_the_estate_log_row_lists_every_moved_id pins that. Nothing is deleted. make eval-changed: 2257 passed.",
+  "hard": "jobs.contract is NOT NULL, so a job with no contract has an empty one; the first version of the contractless test inserted NULL and failed on the constraint. In SQL, NULL NOT LIKE a pattern is NULL, so the bare prefix filter silently dropped rows with no session.",
+  "branch": "claude/project-thread-yhmc9f-job-80",
+  "relates_to": [
+    "estate/ops/dashboard.py",
+    "estate/runtime/fox.py",
+    "estate/memory/consolidation.py",
+    "evals/deterministic/test_fox_job_session.py",
+    "docs/decisions/0224-queued-fox-jobs-log-to-their-own-session.md",
+    "docs/decisions/0256-reapply-pr-178-on-trunk.md"
+  ],
+  "lessons": [
+    {"text": "jobs.contract is NOT NULL: a test of a job with no contract inserts an empty string, not NULL.",
+     "evidence": "make eval-changed failed in test_a_contractless_queued_job_moves_on_its_brief_and_times with IntegrityError NOT NULL constraint failed: jobs.contract, and passed with the column left to its default.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/jobs.py", "evals/deterministic/test_fox_job_session.py"]}
+  ]
+}

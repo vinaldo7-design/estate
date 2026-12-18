@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked for the four In depth pages to be built to their mockups in parallel: one builder per page, each in its own worktree, Sonnet 5.5 for the builds, Opus for the plan and the side-by-side review, one PR at the end, logged here.",
+  "changed": "Alfred (manor): the turn chart is headed Every turn, at true time, with taller lanes and counts; the logbook and inbox sorter sit side by side. Fox (wing): a drawing-set frame (column numbers 1-8, row letters A-E, SHEET N OF 3), the job Gantt styled by status with a legend and day labels, the Gantt beside the ruled list of latest moves. Donna (library): vitals in two ruled rows of seven, every sub-section a hairline panel with corner brackets (idlPanel replaces idlHead), figure strips for the night run and stores, a ruled grid of rules. Gordon (precinct): timeline lanes with a count column and a shift window caption, the charge sheet grouped by duty with verdict counts, vitals with a change line worked out from value and average.",
+  "outcome": "One PR for the owner's ship rule (merged and put live once CI passes).",
+  "hard": "Several mockup parts have no data behind them yet, so they were left out rather than invented: per-turn route for Alfred's tick heights and legend, job titles in Fox's Gantt, a state column and per-duty rows in Gordon's charge sheet (the newest 40 rows are all reviews), Donna's per-stage and per-task times. Each needs a field from the server module for its room (estate/ops/indepth_*.py). Gordon's tiles read 'avg 0' because the payload's daily mean is 0 on this data.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/ops/static/views/indepth-manor.js",
+    "estate/ops/static/views/indepth-wing.js",
+    "estate/ops/static/views/indepth-library.js",
+    "estate/ops/static/views/indepth-precinct.js"
+  ],
+  "lessons": [
+    {
+      "text": "Parallel page builders stay out of each other's way when each owns only its room's files and the shared shell is done first by one hand.",
+      "evidence": "Four branches merged into one with no conflicts.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": [
+        "estate/ops/static/views/indepth.css"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for an immediate stopgap after job 29 stepped up whole to Fable and ran 180 steps.",
+  "changed": "Written by Claude Code, not Fox. Fable is off both step-up ladders (jobs.TIERS and tree.LADDER); Opus is the top rung. Decision 0192. Evals updated.",
+  "outcome": "Draft PR waiting for the owner's ship.",
+  "branch": "claude/project-thread-61mnfi-no-fable",
+  "relates_to": ["estate/runtime/jobs.py", "estate/runtime/tree.py", "docs/decisions/0192-no-fable-on-the-step-up-ladder.md"],
+  "lessons": [
+    {"text": "A whole-job step-up to the top model needs a hard step and token cap, or one failed job can spend the frontier budget.",
+     "evidence": "Job 29 reran whole on Fable after failing on Opus: 87 calls, 3.81M input and 81k output tokens, 180 steps.",
+     "source": "owner_words", "confidence": 0.9,
+     "relates_to": ["estate/runtime/jobs.py"]}
+  ]
+}

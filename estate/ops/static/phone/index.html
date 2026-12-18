@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Estate">
+<meta name="referrer" content="no-referrer">
+<title>The Estate</title>
+<!-- The phone door (decisions 0009, 0028 and 0083): one skeleton for Alfred
+     and Fox, in three states: home, call and typed chat. Every file, fonts
+     included, comes from /phone/ on this server; nothing is fetched from
+     outside. -->
+<link rel="manifest" href="/phone/manifest.webmanifest">
+<link rel="icon" href="/phone/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/phone/icon-180.png" sizes="180x180">
+<link rel="stylesheet" href="/phone/tokens.css">
+<link rel="stylesheet" href="/phone/type.css">
+<link rel="stylesheet" href="/phone/phone.css">
+<link rel="stylesheet" href="/phone/donna.css">
+<link rel="stylesheet" href="/phone/gordon.css">
+<link rel="stylesheet" href="/phone/builds.css">
+<script src="/phone/core.js" defer></script>
+<script src="/phone/peers.js" defer></script>
+<script src="/phone/donna.js" defer></script>
+<script src="/phone/gordon.js" defer></script>
+<script src="/phone/holo.js" defer></script>
+<script src="/phone/estate.js" defer></script>
+<script src="/phone/estate_chat.js" defer></script>
+<script src="/phone/builds.js" defer></script>
+<script src="/phone/phone.js" defer></script>
+</head>
+<body data-agent="estate" data-s="home">
+<section id="ph-lock" class="ph-lock" hidden>
+  <h1 class="ph-wm">THE ESTATE</h1>
+  <p>Paste your phone key. No key yet? Ask for one in the build thread.</p>
+  <form id="ph-lock-form">
+    <input id="ph-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Phone key" aria-label="Phone key">
+    <button type="submit" class="ph-b ph-fill ph-cut">Save key</button>
+  </form>
+  <p id="ph-lock-note" class="ph-note"></p>
+</section>
+
+<div id="ph-app" class="ph-app" hidden>
+  <canvas id="ph-canvas" class="ph-canvas" aria-hidden="true"></canvas>
+
+  <header class="ph-top">
+    <h1 id="ph-wm" class="ph-wm">THE ESTATE</h1>
+    <!-- One skeleton: the switch re-themes the page and plays the wipe. Donna's
+         page is a scrolling column of its own (decision 0121). -->
+    <div class="ph-seg" role="group" aria-label="Who to talk to">
+      <button type="button" data-face="estate" aria-pressed="true">Estate</button>
+      <button type="button" data-face="alfred" aria-pressed="false">Alfred</button>
+      <button type="button" data-face="fox" aria-pressed="false">Fox</button>
+      <button type="button" data-face="donna" aria-pressed="false">Donna</button>
+      <button type="button" data-face="gordon" aria-pressed="false">Gordon</button>
+    </div>
+  </header>
+
+  <!-- The header box: two rows and a strip of live readings, all from data. -->
+  <div id="ph-tb" class="ph-tb" aria-label="Now"></div>
+
+  <!-- The core is drawn on the canvas behind; this is where it sits and what a tap hits. -->
+  <button type="button" id="ph-core" class="ph-core" data-state="idle" aria-label="Alfred, standing by"></button>
+  <p class="ph-dim"><span id="ph-dim"></span></p>
+
+  <!-- Decision 0161: the Estate. The hologram is drawn on the canvas behind; the holo box is the drag
+       surface over it. The chat is the group chat of decision 0158, drawn by estate_chat.js. -->
+  <div id="ph-est" class="ph-layer ph-l-est">
+    <p id="ph-est-status" class="ph-mono"></p>
+    <div id="ph-est-holo" class="ph-est-holo"></div>
+    <button id="ph-est-sheet" type="button">Open the chat</button>
+    <div id="ph-est-chat">
+      <ol id="ph-est-log"></ol>
+      <div id="ph-est-to" role="group" aria-label="Send to">
+        <button type="button" data-to="all" aria-pressed="true">All four</button>
+        <button type="button" data-to="alfred" aria-pressed="false">Alfred</button>
+        <button type="button" data-to="fox" aria-pressed="false">Fox</button>
+        <button type="button" data-to="donna" aria-pressed="false">Donna</button>
+        <button type="button" data-to="gordon" aria-pressed="false">Gordon</button>
+      </div>
+      <div id="ph-est-model" role="group" aria-label="Model"></div>
+      <form id="ph-est-form">
+        <input id="ph-est-msg" type="text" enterkeyhint="send" autocomplete="off" placeholder="Message" aria-label="Message">
+        <button id="ph-est-send" type="submit">Send</button>
+      </form>
+      <button id="ph-est-call" type="button" hidden>Call</button>
+      <p id="ph-est-callnote"></p>
+    </div>
+  </div>
+
+  <div id="ph-ready" class="ph-layer ph-l-home">
+    <!-- The shared card: Alfred's approvals and Fox's jobs. -->
+    <div id="ph-card" class="ph-card ph-brk"></div>
+    <p id="ph-note" class="ph-tap" aria-live="assertive" hidden></p>
+    <nav class="ph-menu" aria-label="More">
+      <button type="button" class="ph-link" data-tab="chat">Type</button>
+      <button type="button" id="ph-bd-link" class="ph-link" hidden data-tab="builds">Approvals <span id="ph-bd-count" class="ph-count"></span></button>
+      <button type="button" class="ph-link" data-tab="files">Files <span id="ph-count" class="ph-count"></span></button>
+      <button type="button" class="ph-link" data-tab="log">Log</button>
+      <button type="button" class="ph-link" data-act="forget">Forget key</button>
+    </nav>
+    <button type="button" id="ph-call" class="ph-callbar ph-brk" data-act="call" aria-label="Call Alfred"><i aria-hidden="true"></i><span id="ph-call-label">Call Alfred</span></button>
+  </div>
+
+  <!-- Donna's page and Gordon's: one scrolling column and a fixed bar. Drawn by donna.js and gordon.js. -->
+  <div id="ph-peer" class="ph-layer ph-l-peer">
+    <div id="ph-peer-scr" class="ph-scr" aria-live="polite"></div>
+    <div class="ph-peerbar">
+      <button type="button" id="ph-peer-jump" class="ph-callbar ph-cut ph-peer-jump" data-act="peer-jump" hidden></button>
+      <button type="button" id="ph-peer-talk" class="ph-callbar ph-cut" data-act="call" aria-label="Call Donna"><i aria-hidden="true"></i><span id="ph-peer-talk-label">Call Donna</span></button>
+      <button type="button" class="ph-sq ph-cut ph-peer-type" data-tab="chat" aria-label="Type instead">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"></path></svg>
+        <span class="ph-sr">Type</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="ph-oncall" class="ph-layer ph-l-call">
+    <p id="ph-heard" class="ph-heard" hidden></p>
+    <p id="ph-caption" class="ph-tx" aria-live="polite"></p>
+    <p id="ph-tap" class="ph-tap" aria-live="assertive" hidden></p>
+    <p id="ph-rail-now" class="ph-mono"></p>
+    <ol id="ph-ask" class="ph-files"></ol>
+    <!-- Shown only while he speaks: stops him and hands you the floor (Mr Nair, 2026-12-10). -->
+    <button type="button" id="ph-stop" class="ph-b ph-fill ph-cut ph-stop" data-act="stop" hidden>Stop talking</button>
+    <div class="ph-route" role="group" aria-label="Where the voice plays">
+      <button type="button" class="ph-b ph-line" data-act="route" data-route="speaker" aria-pressed="true">Speaker</button>
+      <button type="button" class="ph-b ph-line" data-act="route" data-route="handset" aria-pressed="false">Handset</button>
+    </div>
+    <div class="ph-ctl">
+      <button type="button" id="ph-mute" class="ph-sq ph-cut" data-act="mute" aria-label="Mute your mic" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      </button>
+      <button type="button" class="ph-sq ph-cut ph-end" data-act="end" aria-label="End call">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ph-solid" d="M2.5 13.5c5.3-5 13.7-5 19 0l-2.6 2.7-3.6-1.7v-2.7a12 12 0 0 0-6.6 0v2.7l-3.6 1.7z"></path></svg>
+      </button>
+      <button type="button" id="ph-type" class="ph-sq ph-cut" data-act="keys" aria-label="Type instead">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M7 14h10"></path></svg>
+        <span class="ph-sr">Type</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="ph-chat" class="ph-layer ph-l-chat">
+    <div class="ph-chead">
+      <button type="button" id="ph-mini" class="ph-back" data-tab="home" aria-label="Back to home"></button>
+      <p><b id="ph-chat-name" class="ph-wm">ALFRED</b><span class="ph-mono">typed line</span></p>
+    </div>
+    <ol id="ph-thread" class="ph-log"></ol>
+    <ol id="ph-fox-log" class="ph-log" hidden></ol>
+    <ol id="ph-peer-log" class="ph-log" hidden></ol>
+    <form id="ph-form" class="ph-inp ph-brk">
+      <span aria-hidden="true">&gt;</span>
+      <input id="ph-msg" type="text" enterkeyhint="send" autocomplete="off" placeholder="Type to Alfred" aria-label="Type to Alfred">
+      <button type="submit" id="ph-send" class="ph-b ph-fill ph-cut">Send</button>
+    </form>
+  </div>
+
+  <section id="ph-builds" class="ph-sheet" aria-label="Approvals" hidden></section>
+  <section id="ph-files" class="ph-sheet" aria-label="Files" hidden></section>
+  <section id="ph-log" class="ph-sheet" aria-label="Log" hidden></section>
+  <section id="ph-report" class="ph-sheet" aria-label="Report" hidden></section>
+  <p id="ph-toast" class="ph-toast" role="status"></p>
+  <!-- Why decline: the app's own sheet, not the browser's prompt (Mr Nair, 2026-12-10). -->
+  <div id="ph-why" class="ph-why" role="dialog" aria-modal="true" aria-labelledby="ph-why-h" hidden>
+    <form id="ph-why-form" class="ph-why-box ph-brk">
+      <p id="ph-why-h" class="ph-card-t">Why decline?</p>
+      <p class="ph-card-b">Optional. It goes back with the decline.</p>
+      <div class="ph-inp"><span aria-hidden="true">&gt;</span><input id="ph-why-in" type="text" enterkeyhint="done" autocomplete="off" aria-label="Reason for declining"></div>
+      <div class="ph-row">
+        <button type="button" class="ph-b ph-line" data-act="why-cancel">Cancel</button>
+        <button type="submit" class="ph-b ph-fill ph-cut">Decline</button>
+      </div>
+    </form>
+  </div>
+  <!-- Approve anyway: shown when the owner approves a merge card Gordon blocked (decision 0213). -->
+  <div id="ph-sure" class="ph-why" role="dialog" aria-modal="true" aria-labelledby="ph-sure-t" hidden>
+    <div class="ph-why-box ph-brk">
+      <p id="ph-sure-t" class="ph-card-t"></p>
+      <div class="ph-row">
+        <button type="button" class="ph-b ph-line" data-sure="no">Cancel</button>
+        <button type="button" class="ph-b ph-fill ph-cut" data-sure="yes">Approve anyway</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

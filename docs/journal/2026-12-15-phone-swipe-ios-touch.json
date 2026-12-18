@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner said swipe right to approve a card still failed on his iPhone after decision 0261 went live, and asked for a trace of what the phone sends, iOS touch handling, and touch evals.",
+  "changed": "phone.js gained touchstart, touchmove and touchend handlers registered non-passive, preventDefault on a sideways drag, a pointercancel past the line counted as the end of the swipe, and an opt-in swipe trace posted to a new /phone/api/swipe-trace route that keeps only whitelisted fields until 17 December. phone.css hides sideways overflow on the two scrollers. New eval test_phone_swipe_ios.py drives synthetic touch and pointer events in node.",
+  "outcome": "Committed on the branch and opened as a pull request, waiting for the owner to try it on his phone.",
+  "hard": "Real iOS Safari cannot run here, so the iOS event order is modelled in the eval and the trace is there to confirm it on the device.",
+  "branch": "claude/project-thread-yhmc9f-job-92",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/ops/static/phone/phone.css", "estate/ops/phone.py", "evals/deterministic/test_phone_swipe_ios.py", "docs/decisions/0267-phone-swipe-on-ios-touch.md"]
+}

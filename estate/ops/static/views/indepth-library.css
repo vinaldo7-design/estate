@@ -1,0 +1,123 @@
+/* The Estate in depth, step 5 of 5: the Library's six-section sheet (decision 0156).
+   A ledger: thin ruled lines, square corners, headings in the display face,
+   figures in the mono face, body in the text face, every colour from the
+   room's --id-* tokens. A strong line falls back to the accent and a well to
+   the ground where the room sets neither. Pinned by
+   evals/deterministic/test_indepth_library_page.py. */
+
+.id-page[data-room="library"] .idl-h{margin:0;font-family:var(--face-display);font-size:var(--text-sm);font-weight:var(--font-weight-bold);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-ink)}
+.id-page[data-room="library"] .idl-cap{margin:0;padding-top:var(--space-2);font-family:var(--face-mono);font-size:var(--text-xs);color:var(--id-muted)}
+.id-page[data-room="library"] .idl-dim{color:var(--id-muted)}
+.id-page[data-room="library"] .idl-n{font-family:var(--face-mono);text-align:right;font-variant-numeric:tabular-nums}
+.id-page[data-room="library"] .idl-split{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--space-4)}
+.id-page[data-room="library"] .idl-split > div{min-width:0}
+.id-page[data-room="library"] .idl-note{margin:0;padding:var(--space-2) 0 0;font-family:var(--face-sans);font-size:var(--text-sm);color:var(--id-ink);overflow-wrap:anywhere}
+
+/* vitals: fourteen tiles, seven to a row; learned's stores share the tile */
+.id-page[data-room="library"] .idl-tiles{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:calc(var(--spacing) * 1.5)}
+.id-page[data-room="library"] .idl-counts{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:calc(var(--spacing) * 1.5);padding-top:var(--space-2)}
+.id-page[data-room="library"] .idl-tile{display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--spacing) * 1);min-width:0;padding:var(--space-2);border:1px solid var(--id-line);border-radius:0}
+.id-page[data-room="library"] .idl-tile-label{font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-tile-n{font-family:var(--face-mono);font-size:var(--text-xl);line-height:1;color:var(--id-ink);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-tile-base{padding-top:calc(var(--spacing) * 1);border-top:1px solid var(--id-line);font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--id-muted)}
+
+/* the named figures of a run and of the fortnight */
+.id-page[data-room="library"] .idl-facts{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:calc(var(--spacing) * 1.5);margin:0;padding-top:var(--space-2)}
+.id-page[data-room="library"] .idl-fact{min-width:0;padding:var(--space-2);border:1px solid var(--id-line);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-fact dt{font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted)}
+.id-page[data-room="library"] .idl-fact dd{margin:0;padding-top:calc(var(--spacing) * 1);font-family:var(--face-mono);font-size:var(--text-sm);color:var(--id-ink)}
+
+/* bars: the budget used and the model split */
+.id-page[data-room="library"] .idl-bars{margin:0;padding:0;list-style:none;font-size:var(--text-sm);color:var(--id-ink)}
+.id-page[data-room="library"] .idl-bar-row{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr);align-items:center;gap:var(--space-2);padding:calc(var(--spacing) * 1) 0;border-bottom:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-bar-row > span{min-width:0;overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-bar-track{display:flex;height:calc(8 * var(--estate-px));background:var(--id-well, var(--id-ground));border:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-bar{display:block;height:100%;background:var(--id-fill)}
+
+/* ruled tables */
+.id-page[data-room="library"] .idl-scroll{overflow-x:auto;max-width:100%}
+.id-page[data-room="library"] .idl-scroll:focus-visible{outline:2px solid var(--id-ink);outline-offset:2px}
+.id-page[data-room="library"] .idl-stagebar{margin-bottom:var(--space-2)}
+.id-page[data-room="library"] .idl-seg{flex:none;border-right:1px solid var(--id-ground)}
+.id-page[data-room="library"] .idl-seg:nth-child(even){opacity:.6}
+.id-page[data-room="library"] .idl-table{width:100%;border-collapse:collapse;font-family:var(--face-sans);font-size:var(--text-sm);color:var(--id-ink)}
+.id-page[data-room="library"] .idl-table th{padding:calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);border-bottom:1px solid var(--id-line-strong, var(--id-accent));font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-normal);letter-spacing:var(--tracking-label);text-transform:uppercase;text-align:left;color:var(--id-muted)}
+.id-page[data-room="library"] .idl-table td{padding:calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);border-bottom:1px solid var(--id-line);text-align:left;vertical-align:top}
+.id-page[data-room="library"] .idl-table th.idl-n,.id-page[data-room="library"] .idl-table td.idl-n{text-align:right}
+
+/* over_time: columns by night */
+.id-page[data-room="library"] .idl-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0, 1fr);gap:calc(var(--spacing) * 1);margin:0;padding:var(--space-2) 0 0;list-style:none}
+.id-page[data-room="library"] .idl-col{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--spacing) * 0.5);min-width:0;font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--id-muted);text-align:center}
+.id-page[data-room="library"] .idl-col-n{color:var(--id-ink);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-col-track{display:flex;align-items:flex-end;height:calc(64 * var(--estate-px));background:var(--id-well, var(--id-ground));border-bottom:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-col-bar{display:block;width:100%;background:var(--id-fill)}
+.id-page[data-room="library"] .idl-col-day{overflow-wrap:anywhere}
+
+/* handoffs */
+.id-page[data-room="library"] .idl-flows{margin:0;padding:0;list-style:none;font-size:var(--text-sm);color:var(--id-ink)}
+.id-page[data-room="library"] .idl-flow{display:grid;grid-template-columns:minmax(0, 1fr) auto;align-items:center;gap:var(--space-2);padding:calc(var(--spacing) * 1.5) 0;border-bottom:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-flow-label{overflow-wrap:anywhere}
+
+/* rules */
+.id-page[data-room="library"] .idl-rules{margin:0;display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);column-gap:var(--space-3)}
+.id-page[data-room="library"] .idl-rules dt{padding:calc(var(--spacing) * 1.5) 0;border-bottom:1px solid var(--id-line);font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-rules dd{margin:0;padding:calc(var(--spacing) * 1.5) 0;border-bottom:1px solid var(--id-line);font-family:var(--face-sans);font-size:var(--text-sm);color:var(--id-ink);overflow-wrap:anywhere}
+.id-page[data-room="library"] .idl-source{display:block;font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--id-muted)}
+
+/* the mockups' vitals: seven to a row, two rows, one ruled block. A short bold
+   label, one big mono figure, its comparison small beneath. */
+.id-page[data-room="library"] .idl-tiles{gap:0;border-top:1px solid var(--id-line);border-left:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-tile{--tracking-label:.06em;justify-content:flex-start;gap:calc(var(--spacing) * 1.5);min-height:calc(104 * var(--estate-px));padding:var(--space-3) var(--space-4);border:0;border-right:1px solid var(--id-line);border-bottom:1px solid var(--id-line);background:transparent}
+.id-page[data-room="library"] .idl-tile-label{font-family:var(--face-sans);font-weight:var(--font-weight-bold);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;overflow-wrap:normal;color:var(--id-muted)}
+.id-page[data-room="library"] .idl-tile-n{font-size:var(--text-lg);line-height:1;white-space:nowrap;overflow-wrap:normal;color:var(--id-ink)}
+.id-page[data-room="library"] .idl-tile-base{padding-top:0;border-top:0;font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--id-muted)}
+
+/* panels: a hairline box, accent brackets top left and bottom right, a bold heading */
+.id-page[data-room="library"] .idl-panel{position:relative;min-width:0;margin-top:var(--space-4);padding:var(--space-3) var(--space-4) var(--space-4);border:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-panel::before,.id-page[data-room="library"] .idl-panel::after{content:"";position:absolute;width:calc(10 * var(--estate-px));height:calc(10 * var(--estate-px));border:0 solid var(--id-accent)}
+.id-page[data-room="library"] .idl-panel::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:2px;border-left-width:2px}
+.id-page[data-room="library"] .idl-panel::after{right:calc(-1 * var(--estate-px));bottom:calc(-1 * var(--estate-px));border-right-width:2px;border-bottom-width:2px}
+.id-page[data-room="library"] .idl-split > .idl-panel{margin-top:0}
+.id-page[data-room="library"] .idl-ph{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2);padding-bottom:var(--space-2)}
+.id-page[data-room="library"] .idl-pcap{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--id-muted)}
+.id-page[data-room="library"] .idl-panel > .idl-note:first-child,.id-page[data-room="library"] .idl-panel > .idl-cap:first-child{padding-top:0}
+
+.id-page[data-room="library"] .idl-split.idl-stack{grid-template-columns:minmax(0, 1fr)}
+.id-page[data-room="library"] .idl-split.idl-stack > .idl-panel + .idl-panel{margin-top:0}
+
+/* a strip of named figures: the figure big and mono, its name small in the accent beneath */
+.id-page[data-room="library"] .idl-facts{gap:0;border-top:1px solid var(--id-line);border-left:1px solid var(--id-line);margin-top:var(--space-2)}
+.id-page[data-room="library"] .idl-fact{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:calc(var(--spacing) * 1);border:0;border-right:1px solid var(--id-line);border-bottom:1px solid var(--id-line);padding:var(--space-2) var(--space-3)}
+.id-page[data-room="library"] .idl-fact dt{color:var(--id-accent);letter-spacing:var(--tracking-label)}
+.id-page[data-room="library"] .idl-fact dd{padding-top:0;font-size:var(--text-base);color:var(--id-ink)}
+.id-page[data-room="library"] .idl-counts{gap:0;border-top:1px solid var(--id-line);border-left:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-counts .idl-tile-n{color:var(--id-ink)}
+
+/* tables at the mockups' density: mono ids and figures, ruled rows */
+.id-page[data-room="library"] .idl-table th{padding:calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);border-bottom:1px solid var(--id-line-strong, var(--id-accent));font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--id-muted)}
+.id-page[data-room="library"] .idl-table td{padding:calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);font-size:var(--text-xs);font-family:var(--face-mono)}
+.id-page[data-room="library"] .idl-table tbody tr:last-child td{border-bottom:0}
+
+/* columns by night: a fixed width each, so one night is not a wall */
+.id-page[data-room="library"] .idl-cols{grid-auto-columns:calc(64 * var(--estate-px));justify-content:start}
+.id-page[data-room="library"] .idl-col-bar{background:var(--id-accent)}
+
+/* handoffs: each line a ruled card; rules: a ruled grid of cells */
+.id-page[data-room="library"] .idl-flows{display:grid;gap:calc(var(--spacing) * 1.5)}
+.id-page[data-room="library"] .idl-flow{padding:var(--space-2) var(--space-3);border:1px solid var(--id-line);background:var(--id-well, transparent);font-family:var(--face-mono);font-size:var(--text-xs)}
+.id-page[data-room="library"] .idl-flow-label{font-weight:var(--font-weight-bold)}
+.id-page[data-room="library"] .idl-rules{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:0;border-top:1px solid var(--id-line);border-left:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-rule{min-width:0;padding:var(--space-2) var(--space-3);border-right:1px solid var(--id-line);border-bottom:1px solid var(--id-line)}
+.id-page[data-room="library"] .idl-rules dt{padding:0;border:0;color:var(--id-muted)}
+.id-page[data-room="library"] .idl-rules dd{padding:calc(var(--spacing) * 1) 0 0;border:0;font-family:var(--face-mono);font-size:var(--text-sm);font-weight:var(--font-weight-bold)}
+.id-page[data-room="library"] .idl-source{padding-top:calc(var(--spacing) * 1);font-weight:var(--font-weight-normal)}
+
+@media (max-width: 1100px){
+  .id-page[data-room="library"] .idl-tiles{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .id-page[data-room="library"] .idl-facts{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .id-page[data-room="library"] .idl-rules{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .id-page[data-room="library"] .idl-split{grid-template-columns:minmax(0, 1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  .id-page[data-room="library"] *{transition:none}
+}

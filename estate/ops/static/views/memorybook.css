@@ -1,0 +1,152 @@
+/* The Estate, step 6 of 7: the Memory page (decision 0092). views/memorybook.js
+   draws it; every class starts with mk-.
+
+   One colour family, from design/estate.css: pale ice on near-black, Alfred's
+   strongroom in his token and Fox's reference room in Fox's darker blue. Square panels
+   with corner ticks. The board is 1440 x 900: columns 320, flexible and 390
+   design pixels, and --estate-px scales them down to a 13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, as views/rooms.css does, so the rules below keep to the
+   shared tokens (evals/deterministic/test_design_system.py) and still scale
+   with the board. evals/deterministic/test_memorybook_page.py pins this file. */
+
+.mk-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --mk-chrome:calc(96 * var(--estate-px));
+  --mk-tick:calc(10 * var(--estate-px));
+  --mk-c:var(--estate-ink);
+  display:grid;
+  grid-template-columns:minmax(calc(192 * var(--estate-px)),0.8fr) minmax(calc(280 * var(--estate-px)),1.6fr) minmax(calc(234 * var(--estate-px)),0.97fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--mk-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.mk-page [hidden]{display:none}
+
+/* whose store: Alfred's strongroom and Fox's reference room */
+.mk-page [data-agent="alfred"]{--mk-c:var(--estate-alfred)}
+.mk-page [data-agent="fox"]{--mk-c:var(--estate-fox)}
+
+.mk-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the three columns, each scrolling on its own ------------------------- */
+.mk-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.mk-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.mk-mod::before,.mk-mod::after{content:"";position:absolute;width:var(--mk-tick);height:var(--mk-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.mk-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.mk-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+.mk-mod[data-agent]::before,.mk-mod[data-agent]::after{border-color:var(--mk-c)}
+.mk-scroll{flex-shrink:1;min-height:calc(240 * var(--estate-px));overflow-y:auto;scrollbar-width:thin}
+
+.mk-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.mk-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--mk-c)}
+.mk-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.mk-sub{color:var(--estate-dim);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk-wrap{white-space:normal;overflow-wrap:anywhere;margin:calc(var(--spacing) * 0.5) 0 0}
+.mk-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--estate-ink)}
+.mk-name{margin:0;min-width:0;color:var(--estate-ink);font-weight:var(--font-weight-medium);overflow-wrap:anywhere}
+.mk-empty,.mk-note{margin:0;color:var(--estate-muted)}
+.mk-more{margin:var(--space-2) 0 0}
+
+/* ---- lists and rows ---------------------------------------------------------- */
+.mk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mk-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--spacing)}
+
+.mk-page button{border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);
+  color:var(--estate-ink);background:transparent;border:0;border-bottom:1px solid var(--estate-rule-soft)}
+.mk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2);
+  width:100%;padding:calc(var(--spacing) * 1.5) 0;text-align:left;cursor:pointer;
+  transition:background var(--motion-fast) var(--motion-ease)}
+.mk-row:hover{border-bottom-color:var(--estate-rule)}
+.mk-entry{grid-template-columns:minmax(0,1fr);gap:calc(var(--spacing) * 0.5)}
+.mk-page .mk-on{border-left:2px solid var(--estate-highlight);padding:calc(var(--spacing) * 1.5) var(--space-2);
+  background:var(--estate-sheen)}
+.mk-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+  color:var(--estate-muted);font-size:var(--text-xs);overflow-wrap:anywhere}
+.mk-line{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* a label-and-value row */
+.mk-ro{display:grid;grid-template-columns:calc(110 * var(--estate-px)) minmax(0,1fr);align-items:baseline;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.mk-k{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.mk-v{min-width:0;color:var(--estate-ink);overflow-wrap:anywhere}
+.mk-old{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+
+/* ---- figures ------------------------------------------------------------------ */
+.mk-big{margin:0;font-family:var(--face-display);font-size:var(--text-xl);font-weight:var(--font-weight-medium);
+  line-height:var(--leading-tight);font-variant-numeric:tabular-nums;color:var(--estate-ink);overflow-wrap:anywhere}
+.mk-pick{font-size:var(--text-lg)}
+.mk-about{margin:var(--space-2) 0;color:var(--estate-ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.mk-quote{color:var(--estate-ink);font-style:italic}
+
+/* facts kept per day: one bar each, relative to the largest day */
+.mk-bars{display:flex;align-items:stretch;gap:calc(var(--spacing) * 0.5);height:calc(72 * var(--estate-px));margin:0}
+.mk-bl{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+.mk-colbar{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;border-bottom:1px solid var(--estate-rule)}
+.mk-colbar i{display:block;height:var(--h);background:var(--estate-line)}
+.mk-day{height:calc(12 * var(--estate-px));font-size:var(--text-2xs);color:var(--estate-dim);line-height:1;
+  text-align:center;white-space:nowrap}
+
+/* where memories come from: a bar per place, relative to the largest */
+.mk-src{display:grid;grid-template-columns:calc(120 * var(--estate-px)) minmax(0,1fr) auto;align-items:center;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.mk-track{display:block;height:calc(6 * var(--estate-px));background:var(--estate-rule-soft)}
+.mk-track i{display:block;height:100%;width:var(--w);background:var(--estate-line)}
+
+/* ---- the search box and the edit box ---------------------------------------- */
+.mk-label{display:block;margin:0 0 var(--spacing);font-family:var(--face-display);font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--estate-muted)}
+.mk-q,.mk-edit{display:block;box-sizing:border-box;width:100%;margin:0;padding:var(--space-2);border-radius:0;
+  font-family:var(--face-sans);font-size:var(--text-sm);color:var(--estate-ink);
+  background:var(--estate-ground-colour);border:1px solid var(--estate-rule)}
+.mk-edit{min-height:calc(96 * var(--estate-px));resize:vertical;line-height:var(--leading-snug)}
+
+/* ---- the needs-your-word queue and the action buttons ----------------------- */
+.mk-need{padding:var(--space-2) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.mk-acts{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0 0}
+.mk-page .mk-bt{padding:var(--spacing) var(--space-3);cursor:pointer;
+  font-family:var(--face-display);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;
+  color:var(--estate-ink);background:transparent;border:1px solid var(--estate-line);
+  transition:border-color var(--motion-fast) var(--motion-ease)}
+.mk-page .mk-bt:hover{border-color:var(--estate-highlight)}
+.mk-page .mk-armed{color:var(--estate-highlight);border-color:var(--estate-highlight)}
+.mk-page .mk-bt:disabled{cursor:not-allowed;color:var(--estate-dim);border-color:var(--estate-rule)}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.mk-page button:focus-visible,.mk-row:focus-visible,.mk-bt:focus-visible,.mk-q:focus-visible,.mk-edit:focus-visible,.mk-page :focus-visible{
+  outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .mk-page,.mk-page *,.mk-page *::before,.mk-page *::after{animation:none !important;transition:none !important}
+}

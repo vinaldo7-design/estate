@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrades, turn 3 of 11: a release gate that fails on any flipped case, a canary replay, a release record on the Evals page, a per-test scoreboard, weekly proposals, workshop retros, a What's new page and a self map.",
+  "changed": "make gate keeps per-case results and closes on a flip, prints before and after, and appends releases.jsonl; make canary replays the golden fixtures with writes stubbed; self.db gains test_results and retros with a scoreboard.json export cited on the self card; make propose writes docs/journal/proposals.md; a What's new page and journal nodes on the self map.",
+  "outcome": "Committed on the branch in eight commits plus docs, waiting for review.",
+  "hard": "Any Makefile edit made make eval-changed run the whole suite, and two tests pin the list of self.db tables and the count of rail links, so each new table or page also touched an old test.",
+  "before": {"passed": 2202, "failed": 0},
+  "after": {"passed": 2232, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "e10a5c2",
+  "relates_to": [
+    "estate/ops/release_gate.py",
+    "estate/ops/canary.py",
+    "estate/runtime/selfmem.py",
+    "estate/runtime/proposals.py",
+    "estate/runtime/reflector.py",
+    "estate/ops/self_view.py",
+    "evals/scoreboard.py",
+    "docs/decisions/0014-release-and-self-upgrades.md"
+  ],
+  "lessons": [
+    {"text": "Edit the Makefile in the last slice of a turn, because any Makefile change makes make eval-changed run the whole suite.",
+     "evidence": "make eval-changed ran all 2213 tests in 67 seconds after the Makefile edits of commits 92af05c and 5b483aa, against 2 to 4 seconds for the other slices.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["scripts/eval_changed.py", "Makefile"]}
+  ]
+}

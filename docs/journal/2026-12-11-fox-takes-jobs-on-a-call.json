@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner could not get fixes done on a call with Fox, because every spoken message to Fox went to the talk lane, which has no tools. He asked that a spoken build or fix request, or a spoken go, be filed as a job exactly as typed chat would file it.",
+  "changed": "chat_stream now sends a spoken build request or go to Fox through fox_call, which files the job or confirms the drafted brief and answers in one short line with the job number and when it starts, then starts the queue by the normal path. The call path claims the message first, so a repeated turn files no second job, and runs fox.file_problem (the start checks without the busy bench) before filing. Decision 0153, evals in test_fox_call_jobs.py, and the architecture and status docs.",
+  "outcome": "Committed on the branch with a passing suite apart from the rename test that was already failing; built as one Sonnet slice by the build tree, then two review fixes by hand.",
+  "hard": "The slice worker's first version filed before the claim and skipped the start checks; the reviewer caught both, and a refused job only counts as waiting when its reason starts with brief.REFUSED.",
+  "before": {"passed": 4592, "failed": 1},
+  "after": {"passed": 4602, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-26",
+  "relates_to": [
+    "estate/ops/dashboard.py",
+    "estate/runtime/fox.py",
+    "evals/deterministic/test_fox_call_jobs.py",
+    "docs/decisions/0153-fox-takes-jobs-on-a-call.md"
+  ],
+  "lessons": [
+    {"text": "A chat_stream path that writes to a store must sit after the door.ONCE claim, or a repeated turn writes twice.",
+     "evidence": "test_a_repeated_call_turn_files_one_job passes only with the call branch moved after the claim.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/dashboard.py", "evals/deterministic/test_fox_call_jobs.py"]}
+  ]
+}

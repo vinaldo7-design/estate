@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-15",
+  "asked": "Gordon failed PR 224 on test_the_manor_reads_threads_search_numbers_and_the_in_tray, saying it fails on the PR and passes on the trunk.",
+  "changed": "test_centre_manor.py pins the clock to midday UTC today, for both the seed and centre_manor, so turns seeded 200 and 300 minutes back always fall on today's UTC date. No product code changed.",
+  "outcome": "The point was a clock-dependent test, not a regression: the PR never touches the centre code, and the test fails on any branch between 00:00 and 05:00 UTC. With the clock pinned it passes at any hour.",
+  "hard": "The trunk run Gordon compared against most likely ran outside the 00:00 to 05:00 UTC window.",
+  "branch": "claude/project-thread-yhmc9f-job-92",
+  "relates_to": ["evals/deterministic/test_centre_manor.py", "estate/ops/centre_manor.py"]
+}

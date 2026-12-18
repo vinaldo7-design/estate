@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a fix so Alfred speaks during a phone call on an iPhone: play the cloned voice through the call's AudioContext, set the audio session to play-and-record before the mic opens, and show a tap-to-hear caption instead of failing silently.",
+  "changed": "phone.js plays the WAV with decodeAudioData and a BufferSource on the call's running context (the HTMLAudioElement only without a context), sets navigator.audioSession.type before getUserMedia, and on a refused, undecodable or stalled line keeps the reply as the caption, shows 'Tap the circle to hear Alfred.' in a new #ph-tap hint line, and replays the kept WAV on a tap. The mic's wake hint moved to the same line. Decision 0030, three evals in test_phone.py.",
+  "outcome": "Committed on the branch, waiting for review. Not run on a real iPhone.",
+  "hard": "The JavaScript could not be executed here, so the reviewer's read found the async edges: a talk-over during decode, a drain outliving the call, and a decode that never calls back. Each got a bound or an explicit end.",
+  "before": {"passed": 2702, "failed": 0},
+  "after": {"passed": 2705, "failed": 0},
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": [
+    "estate/ops/static/phone/phone.js",
+    "estate/ops/static/phone/index.html",
+    "estate/ops/static/phone/phone.css",
+    "evals/deterministic/test_phone.py",
+    "docs/decisions/0030-phone-call-speaks-through-the-context.md"
+  ],
+  "lessons": [
+    {"text": "When JavaScript cannot be run in the workshop, have the reviewer read every await for a promise that may never settle before committing.",
+     "evidence": "The reviewer found three unbounded or unchecked awaits in phPlay after make eval-changed was already green.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/static/phone/phone.js"]}
+  ]
+}

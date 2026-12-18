@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 5 of 5 of the Estate in depth: the Library's page, the researcher's last night run, read from her store and the traces, built as slices.",
+  "changed": "Added estate/ops/indepth_library.py, which reads the researcher's store, brief files and trace lines read-only, four view files for the page and its centrepiece, the data route's pick for the Library, and evals for the data, the page, the centrepiece and the wiring. The scoring table and the reader table are folded behind Show all. Budgets come from her code; what is not kept is shown as not recorded.",
+  "outcome": "Committed on the branch, to be sent as a pull request that waits for the owner's word. One eval fails for a cause outside this change: a stale, untracked cache folder under the old package name in the workshop copy.",
+  "hard": "The first data slice grouped trace lines into turns, which is wrong when readers run at once on one tracer; the slice reviewer rejected it and the second build counts lines flat inside the run's window. The first two build_slices calls built nothing: a worktree name clash, then workers that could not see the input folder.",
+  "before": {"passed": 4616, "failed": 0},
+  "after": {"passed": 4649, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-29",
+  "relates_to": [
+    "estate/ops/indepth_library.py",
+    "estate/ops/indepth.py",
+    "estate/ops/static/views/indepth-library.js",
+    "estate/ops/static/views/indepth-library-works.js",
+    "evals/deterministic/test_indepth_library_data.py",
+    "docs/decisions/0156-estate-in-depth-library.md"
+  ],
+  "lessons": [
+    {
+      "text": "A test that bans a retired word must build the word from two parts, or the rename eval finds the word in the test file itself.",
+      "evidence": "make eval failed test_library_rename on the two new test files until each spelt the word as two joined strings.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["evals/deterministic/test_library_rename.py"]
+    },
+    {
+      "text": "When workers share one tracer and run at once, count their trace lines flat inside the run's window; grouping them into turns assigns calls to the wrong worker.",
+      "evidence": "The slice reviewer rejected the first data slice for grouping turns; the second build, which counts flat, passed and merged.",
+      "source": "commit",
+      "confidence": 0.7,
+      "relates_to": ["estate/ops/indepth_library.py"]
+    }
+  ]
+}

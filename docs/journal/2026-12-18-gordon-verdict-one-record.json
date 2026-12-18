@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner could not tell why Gordon blocked a build, and asked for thorough reasons Fox can act on, without one agent loosely prompting another.",
+  "changed": "The review gate now stores one decision record after the second look, with numbered findings (id, kind, blocking, for_owner, where, expected, check, evidence). Every card reads it: a headline, up to three plain reasons, Details for Fox and a pipeline strip. Fox gets a fix brief with ids and a fixed reply form, and his answer is parsed by id. Gordon's and Fox's review steps live in skill files loaded by agent_skills.py.",
+  "outcome": "Committed on the branch and opened as a pull request, waiting for the owner's ship.",
+  "hard": "The cards read first-pass rows, so a pass the second look overturned still showed Blocked; the decision also had to be stored before the card is released, or a reader could catch the old rows. Gordon's first check sent it back on four points: the gate word, the fields parse_lines dropped, disputes on code-made findings being lost, and a pass card showing no headline. All four were fixed in a second round; a CI check keeps gh pr checks rather than pytest, since a check name is not a test id.",
+  "branch": "claude/project-thread-yhmc9f-job-95",
+  "relates_to": [
+    "docs/decisions/0272-gordon-verdict-one-record.md",
+    "estate/runtime/review_gate.py",
+    "estate/runtime/verdict.py",
+    "estate/runtime/agent_skills.py",
+    "estate/runtime/gate_card.py",
+    "evals/deterministic/test_gordon_decision.py"
+  ],
+  "lessons": [
+    {"text": "A change to a persona file needs its previous shipped sha added to agents.OLD_DEFAULTS, or test_persona_address fails.",
+     "evidence": "test_persona_address failed after the GORDON.md edit and passed once the old sha was added.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/runtime/agents.py", "evals/deterministic/test_persona_address.py"]}
+  ]
+}

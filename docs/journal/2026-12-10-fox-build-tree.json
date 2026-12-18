@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner asked for Fox to be head engineer of a two-level build tree: he plans and splits a job into slices, workers build one slice each on their own model, a reviewer checks each diff, and Fox alone commits and merges.",
+  "changed": "Added estate/runtime/tree.py with split, run_tree and the build_slices tool on top of the worktree pool; a slices table on the job board; each job's slices on the Builds page; decision 0085 and fourteen deterministic evals with stub workers.",
+  "outcome": "Committed on the workshop branch, not pushed. It has not run on a real worker yet.",
+  "hard": "The reviewer subagent found that git's rename detection could hide a deletion outside a slice's files; both diffs now run with --no-renames, pinned by an eval. Five tests in test_fox.py fail in the workshop copy's environment because the plan SDK is not installed there.",
+  "before": {"passed": 3446, "failed": 0},
+  "after": {"passed": 3429, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/tree.py", "estate/runtime/pool.py", "estate/runtime/jobs.py",
+                 "evals/deterministic/test_build_tree.py", "docs/decisions/0085-fox-build-tree.md"],
+  "lessons": [
+    {"text": "A margin, padding or gap in a view's CSS must use a spacing token that exists in tokens.css (2, 3, 4, 6 or 8); any other value fails test_design_system.",
+     "evidence": "test_spacing_comes_from_tokens failed on var(--space-1) in builds.css and passed on var(--space-2).",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/static/views/builds.css", "evals/deterministic/test_design_system.py"]},
+    {"text": "When a check lists the files a git diff changed, pass --no-renames, or a file moved in from elsewhere hides the deletion of its source.",
+     "evidence": "test_a_slice_that_strays_outside_its_files_is_not_taken pins it with a git mv from outside the slice.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/tree.py", "evals/deterministic/test_build_tree.py"]}
+  ]
+}

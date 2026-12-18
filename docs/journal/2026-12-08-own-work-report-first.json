@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for three own_work fixes after a real chat turn: put a build report's Summary and features ahead of the journal on a when= page, rank report rows named by a query ahead of passing mentions, prefer a later merge note over an older not-merged line, and stop the claim check firing on a quoted or reported claim.",
+  "changed": "own_work leads a when= page with each report's Summary, its note and every feature by component (names only, page budget WHOLE_MAX), ranks query= matches by strength with report rows first at equal strength, opens the features line by key, and says in its description that a merge note outranks an older line. The claim check masks short quoted and backticked spans and skips a claim right after 'claiming' or 'says that'. Decision 0027 gains items 4 and 5.",
+  "outcome": "Committed on alfred/scoreboard, not pushed. make eval: 2640 passed, 0 failed before the review fixes; the final run is in the commit message.",
+  "hard": "The false correction came from 'a check that flags any reply claiming I sent', a reported claim, not from the quoted Sarah case, which the existing 'by' rule already skipped. The reviewer caught that an unbalanced quote could mask a real claim and that 'said' would excuse Alfred repeating his own claim; both are now pinned.",
+  "before": {"passed": 2631, "failed": 0},
+  "after": {"passed": 2640, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/tools/own_work.py", "estate/runtime/approvals.py", "evals/deterministic/test_own_work_tool.py", "evals/deterministic/test_reply_checks.py", "docs/decisions/0027-own-work-and-idle-overview.md"],
+  "lessons": [
+    {"text": "Reproduce a false correction on the exact reply text before fixing it; the trigger may not be the phrase that looks guilty.",
+     "evidence": "test_the_real_reply_that_described_the_check_gets_no_correction failed on 'claiming I sent', while the quoted 'was sent to you by Sarah' was already skipped.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/approvals.py"]}
+  ]
+}

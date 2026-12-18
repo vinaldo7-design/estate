@@ -1,0 +1,3 @@
+- [How the owner is addressed](user_address.md): Master Sam
+- [Afternoon drinks](feedback_tea.md): tea
+- [Alfred voice](project_alfred_voice.md): TTS pick

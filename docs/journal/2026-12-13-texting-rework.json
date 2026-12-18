@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "asked": "Rework of job 54 after the owner declined a queued send_message that spoke as him: texting words and \"reply to <person>\" must reach the iMessage tools, never send_message; the texting skill must load on the declined request; every text is signed once; Fox signs \"Lucius here: \"; and the talk-turn test name is restored.",
+  "changed": "imessage.py gained TEXT_TOOLS, texting_target and text_refusal, a wider kiss pattern and a \"my pick\" check; approvals.Gate checks and signs every text after DENY and the ladder OFF check, before the draft rung; send_message refuses a contact or phone number, says \"Not for texting\" and signs its outbox file; app.py hints the iMessage tools on texting words and \"reply to\"; the skill and prompt line name Lucius and never send_message; decision 0235 with a superseded note on 0230; the config pin moved; evals cover the declined body, all three prefixes, the hints and the skill trigger.",
+  "outcome": "Committed on the job 54 branch line as new commits with make eval green (5118 passed), waiting for Gordon's re-review and the owner's ship.",
+  "hard": "Signing send_message at the gate broke seven approval tests, so the tool signs its own outbox file instead; approvals.py sat at the 800-line ceiling, so the new check had to fit in the lines it replaced.",
+  "branch": "claude/project-thread-yhmc9f-job-59",
+  "relates_to": [
+    "estate/tools/imessage.py",
+    "estate/runtime/approvals.py",
+    "estate/tools/messages.py",
+    "estate/app.py",
+    "skills/texting/SKILL.md",
+    "evals/deterministic/test_texting.py",
+    "docs/decisions/0235-texting-goes-through-imessage.md"
+  ],
+  "lessons": [
+    {"text": "A check every text must pass sits in approvals.Gate before the ladder's draft rung, or a draft rung queues an unchecked text.",
+     "evidence": "The owner declined approvals request 69; test_texting's gate tests with the request 69 body pass after the check moved above the draft queue.",
+     "source": "decline", "confidence": 0.7,
+     "relates_to": ["estate/runtime/approvals.py"]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for an approval queue for writes: Alfred reads freely, and every write tool call waits for the owner's Approve, Decline or Edit, with verdicts written to the training record and a dashboard page to give them. Decision 0005 first.",
+  "changed": "Added estate/runtime/approvals.py: a table of write tools, a Gate that queues write calls in <home>/approvals.db instead of running them, a PreToolUse hook for the plan route composed after the charter hook, and decide() for approve, decline and edit, each labelled on the turn's corpus episode. Wired it in estate/app.py on both routes behind Settings.approvals (ALFRED_APPROVALS, default on), added it to the integrations registry, added GET /api/approvals and POST /api/approvals/<id>/<verb> to the dashboard, and a new Approvals view with a rail count. 22 new evals in test_approvals.py; decision 0005; status, architecture and views README updated.",
+  "outcome": "Committed on the branch, waiting for review. The generated block in .env.example is not updated, because the file is protected in workshop mode; the owner needs to run scripts/generate_env_example.py --write before CI's check passes.",
+  "hard": "The route guard in test_dashboard_routes.py allows self.path only in literal positions, so an id in the URL needed a second whitelisted handler method beside _serve_static. The reviewer caught that an approved save_note ran after the turn had reset memory.origin, which would have lost decision 0003's mail provenance; the origin is now stored with the request and restored while it runs.",
+  "before": {"passed": 1955, "failed": 0},
+  "after": {"passed": 1976, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/runtime/approvals.py", "estate/app.py", "estate/ops/dashboard.py",
+                 "estate/ops/static/views/approvals.js", "evals/deterministic/test_approvals.py",
+                 "docs/decisions/0005-approval-queue-for-writes.md"],
+  "lessons": [
+    {"text": "A write that is deferred past its turn must carry the turn's memory.origin with it, or decision 0003's provenance is lost when it finally runs.",
+     "evidence": "The reviewer found approved save_note calls ran with an empty origin; test_an_approved_write_keeps_the_turns_mail_origin now passes in a make eval of 1976 passed, 0 failed.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/approvals.py", "evals/deterministic/test_approvals.py"]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner asked for Phase 3 of the Fox plan: reach Fox by name on every door, a call picker and a mid-call handover, Fox's own history for his talk turns, his voice cloned only from the owner's own marked recording with a blind A/B of two reference variants, and his own page on the dashboard and the phone.",
+  "changed": "agents.route is one routing rule for every door, with a handover for a call. Fox gained a talk turn with no tools that reads his own chat rows. fox_voice.py holds the marker refusal, the two variants, the blind A/B on the steady path, the pick and the per-request voice. The dashboard gained #fox and the phone a Fox tab and a Call Fox button.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner's review. Nothing has run against the real voice server, Parakeet, afconvert or an iPhone.",
+  "hard": "Existing evals pinned exact strings in phone.js and render.js, and the route test reads only lower-case literal paths, so the A/B audio paths became /api/fox/voice/a and /b.",
+  "before": {"passed": 3209, "failed": 0},
+  "after": {"passed": 3232, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/agents.py", "estate/runtime/fox.py", "estate/runtime/fox_voice.py",
+                 "estate/ops/dashboard.py", "estate/ops/static/views/fox.js",
+                 "evals/deterministic/test_fox_talk.py", "evals/deterministic/test_fox_voice.py",
+                 "docs/decisions/0074-fox-talk-anywhere.md"],
+  "lessons": [
+    {"text": "A literal /api/ path in a view must be lower case, or test_dashboard_routes reads only its lower-case prefix and reports it unrouted.",
+     "evidence": "test_every_api_path_the_frontend_calls_has_a_route failed on /api/fox/voice/ until the A/B paths were renamed to /a and /b.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_dashboard_routes.py"]},
+    {"text": "A new keyword to chat_stream is passed only when set, since the phone and share evals fake chat_stream with the old signature.",
+     "evidence": "Five test_phone and test_share cases failed with an unexpected keyword agent until the kwarg became conditional.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/phone.py"]}
+  ]
+}

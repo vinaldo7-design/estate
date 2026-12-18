@@ -1,0 +1,196 @@
+PR 174 (commit 19e4d24), its Python files: Gordon blocked it on "tests" for a renamed test (decision 0225).
+diff --git a/estate/gateway/call.py b/estate/gateway/call.py
+index 709583e..abeb375 100644
+--- a/estate/gateway/call.py
++++ b/estate/gateway/call.py
+@@ -180,16 +180,16 @@ FOX_GREETINGS = (
+ )
+ # Donna and Gordon answer their own calls too, each in the manner of their
+ # persona (estate/runtime/personas/ORACLE.md and GORDON.md): Donna calls the
+-# owner Vinny, Gordon calls him Mr Nair.
++# owner Vinny, Gordon calls him Vinay (decision 0219).
+ DONNA_GREETINGS = (
+     "Donna here, Vinny.",
+     "Donna. You rang, Vinny?",
+     "Donna here. What do you need found, Vinny?",
+ )
+ GORDON_GREETINGS = (
+-    "Gordon. Go ahead, Mr Nair.",
+-    "Gordon here, Mr Nair.",
+-    "Commissioner Gordon. What needs checking, Mr Nair?",
++    "Gordon. Go ahead, Vinay.",
++    "Gordon here, Vinay.",
++    "Commissioner Gordon. What needs checking, Vinay?",
+ )
+ OWN_GREETINGS = {"fox": FOX_GREETINGS, "oracle": DONNA_GREETINGS, "gordon": GORDON_GREETINGS}
+ # What the line says as it is handed over, before the other agent greets.
+diff --git a/estate/runtime/agents.py b/estate/runtime/agents.py
+index c6d9791..6e3d8fc 100644
+--- a/estate/runtime/agents.py
++++ b/estate/runtime/agents.py
+@@ -35,7 +35,9 @@ PERSONAS = Path(__file__).resolve().parent / "personas"   # shipped defaults
+ # it is refreshed to the new default; an edited copy is never touched.
+ OLD_DEFAULTS = {
+     "FOX.md": {"b03bbdbf4ad775da638395cccce90caae1cbef47603511b8a3c7477c1e8b89d0",   # before the Estate persona, 2026-12-10
+-               "b9379e6d0e4d52cd6614f762148307cdb467ea12c753e9dece97a5ffab9108f1"},   # "You are Lucius Fox", 2026-12-12
++               "b9379e6d0e4d52cd6614f762148307cdb467ea12c753e9dece97a5ffab9108f1",    # "You are Lucius Fox", 2026-12-12
++               "23a58b273d55ac1e53d14dfde95a77e8afb3e87d0c8799a109742c6804c007ee"},   # before "Lucius or Fox", 2026-12-13
++    "GORDON.md": {"7dd6cd900b5e0fc3616f8a712d4801f093ffe47c5c6e436277b09f06015b5c95"},  # "Vinay as Mr Nair", 2026-12-13
+     "ORACLE.md": {"5fab26bc114f47f574552b69f715c1f0eb9776e9093f41dd2921f9f3e553a54a"},  # "You are Oracle", before Donna, 2026-12-11
+ }
+
+diff --git a/evals/deterministic/test_gordon_profile.py b/evals/deterministic/test_gordon_profile.py
+index 5156157..7528f3d 100644
+--- a/evals/deterministic/test_gordon_profile.py
++++ b/evals/deterministic/test_gordon_profile.py
+@@ -50,12 +50,13 @@ def test_a_message_that_names_him_is_routed_to_him():
+     assert agents.route("Gordon's report is late")[0] == agents.ALFRED
+
+
+-def test_his_persona_is_shipped_capped_plain_and_calls_the_owner_mr_nair(tmp_path):
++def test_his_persona_is_shipped_capped_plain_and_calls_the_owner_vinay(tmp_path):
+     text = agents.persona(tmp_path, "gordon")
+     assert text.startswith("You are Commissioner Gordon,")
+     assert estimate(text) <= 500
+     assert no_dashes(text)
+-    assert "Mr Nair" in text and "Master" not in text
++    assert "Vinay as Vinay" in text   # decision 0219, was Mr Nair
++    assert "Mr Nair" not in text and "Master" not in text
+     assert (tmp_path / "agents" / "gordon" / "GORDON.md").is_file()
+
+
+@@ -302,7 +303,7 @@ def test_without_a_rubric_or_evidence_only_his_persona_is_left(tmp_path):
+ # ---- Alfred, Fox and the Oracle are as they were --------------------------------------
+
+ def test_fox_and_alfred_prompt_text_pin_is_unchanged():
+-    assert test_oracle_profile.FOX_TEXT_PIN == "ae6d4079e60e"
++    assert test_oracle_profile.FOX_TEXT_PIN == "bb446c089ae8"
+     test_oracle_profile.test_fox_and_alfred_prompt_text_is_unchanged_by_the_oracle()
+
+
+diff --git a/evals/deterministic/test_oracle_profile.py b/evals/deterministic/test_oracle_profile.py
+index 353b249..1d89eee 100644
+--- a/evals/deterministic/test_oracle_profile.py
++++ b/evals/deterministic/test_oracle_profile.py
+@@ -139,7 +139,7 @@ def test_without_an_approved_brief_she_reads_the_seed_with_his_career_list(tmp_p
+
+ # ---- Alfred and Fox are as they were ---------------------------------------------
+
+-FOX_TEXT_PIN = "ae6d4079e60e"   # decision 0216 (Fox, Donna, Gordon in the roster and FOX.md), was 104fcd41c28d; measured on 2a99d4b, the commit before the Oracle
++FOX_TEXT_PIN = "bb446c089ae8"   # decision 0219 (Fox answers to Lucius or Fox), was ae6d4079e60e; decision 0216 (Fox, Donna, Gordon in the roster and FOX.md), was 104fcd41c28d; measured on 2a99d4b, the commit before the Oracle
+
+
+ def test_fox_and_alfred_prompt_text_is_unchanged_by_the_oracle():
+diff --git a/evals/deterministic/test_persona_address.py b/evals/deterministic/test_persona_address.py
+new file mode 100644
+index 0000000..163dede
+--- /dev/null
++++ b/evals/deterministic/test_persona_address.py
+@@ -0,0 +1,82 @@
++"""Each agent's form of address, pinned (decision 0219, Mr Nair's interview, 2026-12-13).
++
++Fox calls the owner Mr Nair and answers to Lucius or Fox; Gordon calls him
++Vinay; Donna calls him Vinny; Alfred calls him Master Nair. Each shipped
++persona stays under its token cap, and an unedited live copy of the old
++default is refreshed to the new one.
++"""
++from estate.gateway import call
++from estate.ops.manifest import estimate
++from estate.runtime import agents
++
++
++def _shipped(name: str) -> str:
++    return (agents.PERSONAS / agents.profile(name).persona).read_text(encoding="utf-8")
++
++
++def _address_line(text: str) -> str:
++    lines = [ln for ln in text.splitlines() if ln.startswith("Address:")]
++    assert len(lines) == 1, lines
++    return lines[0]
++
++
++def test_fox_calls_the_owner_mr_nair_and_answers_to_lucius_or_fox():
++    fox = _shipped(agents.FOX)
++    assert fox.startswith("You are Fox,")
++    assert "- Mr Nair, almost always." in fox
++    assert "Never Master Nair: that is Alfred's." in fox
++    assert "- Yourself: Lucius or Fox, interchangeably. You answer to either." in fox
++
++
++def test_gordon_calls_the_owner_vinay():
++    line = _address_line(_shipped(agents.GORDON))
++    assert line == ("Address: Vinay as Vinay, Alfred as Alfred, Fox as Fox, Donna as Donna. "
++                    "You answer to Commissioner or Gordon.")
++    assert "Mr Nair" not in _shipped(agents.GORDON)
++
++
++def test_donna_calls_the_owner_vinny():
++    line = _address_line(_shipped(agents.ORACLE))
++    assert line.startswith("Address: Vinay as Vinny,")
++
++
++def test_alfred_calls_the_owner_master_nair():
++    # Alfred's SOUL.md lives in the owner's home, not the repository; what
++    # the repository ships for him is his call greetings.
++    for part in ("morning", "afternoon", "evening", "night"):
++        assert any("Master Nair" in g for g in call.GREETINGS[part]), part
++    assert not any("Master Nair" in g for g in call.FOX_GREETINGS)
++
++
++def test_each_persona_fits_its_cap():
++    for name in (agents.FOX, agents.GORDON, agents.ORACLE):
++        p = agents.profile(name)
++        assert p.persona_tokens == 500
++        assert estimate(_shipped(name).strip()) <= p.persona_tokens, name
++
++
++def test_gordon_greets_vinay_and_donna_vinny_on_every_call_surface():
++    from pathlib import Path  # noqa: PLC0415
++
++    static = Path(call.__file__).resolve().parents[1] / "ops" / "static"
++    for js in (static / "js" / "call.js", static / "phone" / "phone.js"):
++        text = js.read_text(encoding="utf-8")
++        assert 'gordon: "Gordon. Go ahead, Vinay."' in text, js
++        assert "Donna here, Vinny." in text and "Donna here, Mr Nair." not in text, js
++    assert all("Vinay" in g for g in call.GORDON_GREETINGS)
++
++
++def test_an_unedited_old_default_is_refreshed(tmp_path):
++    old = {"FOX.md": "23a58b273d55ac1e53d14dfde95a77e8afb3e87d0c8799a109742c6804c007ee",
++           "GORDON.md": "7dd6cd900b5e0fc3616f8a712d4801f093ffe47c5c6e436277b09f06015b5c95"}
++    for persona, sha in old.items():
++        assert sha in agents.OLD_DEFAULTS[persona]
++        assert agents._sha((agents.PERSONAS / persona).read_bytes()) not in agents.OLD_DEFAULTS[persona]
++    # A live copy that is an old default, unedited, becomes the new default on read.
++    live = tmp_path / "agents" / "gordon" / "GORDON.md"
++    live.parent.mkdir(parents=True)
++    shipped = _shipped(agents.GORDON)
++    live.write_text(shipped.replace("Vinay as Vinay,", "Vinay as Mr Nair,"), encoding="utf-8")
++    assert agents._sha(live.read_bytes()) == old["GORDON.md"]
++    assert "Vinay as Vinay," in agents.persona(tmp_path, agents.GORDON)
++    assert live.read_text(encoding="utf-8") == shipped
+diff --git a/evals/deterministic/test_phone_calls_every_agent.py b/evals/deterministic/test_phone_calls_every_agent.py
+index 4cdad20..b056b72 100644
+--- a/evals/deterministic/test_phone_calls_every_agent.py
++++ b/evals/deterministic/test_phone_calls_every_agent.py
+@@ -45,7 +45,7 @@ def test_donna_and_gordon_answer_in_their_own_manner():
+     assert call.greeting(9, agent="oracle", rng=rng) in call.DONNA_GREETINGS
+     assert call.greeting(21, agent="gordon", rng=rng) in call.GORDON_GREETINGS
+     assert all("Vinny" in line for line in call.DONNA_GREETINGS)
+-    assert all("Mr Nair" in line for line in call.GORDON_GREETINGS)
++    assert all("Vinay" in line and "Mr Nair" not in line for line in call.GORDON_GREETINGS)   # decision 0219
+     assert call.greeting(9, agent="alfred", rng=rng) not in call.DONNA_GREETINGS + call.GORDON_GREETINGS
+
+
+diff --git a/evals/deterministic/test_team_greetings.py b/evals/deterministic/test_team_greetings.py
+index d1029dc..3588ebe 100644
+--- a/evals/deterministic/test_team_greetings.py
++++ b/evals/deterministic/test_team_greetings.py
+@@ -15,7 +15,8 @@ from estate.runtime import agents, fox, greeting, peers, roster, self_desc
+ from estate.runtime.gordon import profile as gordon_profile
+ from estate.runtime.oracle import profile as donna_profile
+
+-OLD = re.compile(r"oracle|selina|lucius", re.IGNORECASE)
++# Lucius is a current name again: Fox answers to Lucius or Fox (decision 0219).
++OLD = re.compile(r"oracle|selina", re.IGNORECASE)
+ IDENT = re.compile(r"\b\w*_oracle\w*|\boracle_\w+")   # tool names such as ask_oracle may stay

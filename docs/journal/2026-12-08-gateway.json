@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrades, turn 6 of 11: the gateway. Input size and rate limits on every channel, one answer per repeated message with a per-session queue, a channel and trust tag on every turn, one stream event schema shared by the dashboard, phone and terminal, and an identity map set by a pairing code.",
+  "changed": "estate/gateway/door.py is the front door: admit (size and rate), Once and Line (repeats and the queue), channel (trust), EVENTS and envelope (event names), and the identity map with new_code, redeem, person and alfred pair. Alfred.respond calls admit, answers /pair and records channel and person; chat_stream de-duplicates and queues; the dashboard and phone streams send door.envelope; the terminal runs through cli.run_turn; the secrets guard emits tool_start; state.db gains identities and pairing_codes; the receipt gains a channel key.",
+  "outcome": "Committed on the branch in five feature commits plus one of review fixes and docs, waiting for review. The reviewer found three bugs, all fixed with evals: a failed or refused first copy held its idempotency key for an hour, the harness's own sources were rate limited and tagged external, and one pairing code could bind two handles.",
+  "hard": "Older fake agents in the evals have fixed respond and chat_stream signatures, so every new keyword broke one of them; passing the keyword only when it is set kept the rest working.",
+  "before": {"passed": 2327, "failed": 0},
+  "after": {"passed": 2349, "failed": 0},
+  "measurements": {
+    "channels_with_size_and_rate_caps": {"before": "0 of 6", "after": "6 of 6"},
+    "turns_run_for_a_message_sent_twice": {"before": 2, "after": 1},
+    "queue_place_shown": {"before": false, "after": true},
+    "turns_with_channel_and_trust_on_receipt": {"before": "none", "after": "every turn"},
+    "shared_event_names": {"before": 0, "after": 6},
+    "channels_sending_the_same_names": {"before": 0, "after": 3},
+    "phone_and_mac_turns_read_as_one_person": {"before": false, "after": true}
+  },
+  "branch": "alfred/scoreboard",
+  "commit": "d65df00",
+  "relates_to": [
+    "estate/gateway/door.py",
+    "estate/app.py",
+    "estate/ops/dashboard.py",
+    "estate/ops/phone.py",
+    "estate/ops/receipt.py",
+    "estate/gateway/cli.py",
+    "estate/gateway/runner.py",
+    "estate/db.py",
+    "docs/decisions/0017-gateway.md"
+  ],
+  "lessons": [
+    {"text": "When adding a keyword to Alfred.respond or dashboard.chat_stream, pass it only when it is set, or update the fake agents in test_phone.py and test_gateway_runner.py first, because their signatures are fixed.",
+     "evidence": "test_chat_streams_and_is_tagged_phone failed twice (on key, then on handle) and test_discord_handler_uses_runner_and_delivers_reply failed on handle during this session.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_phone.py", "evals/deterministic/test_gateway_runner.py"]}
+  ]
+}

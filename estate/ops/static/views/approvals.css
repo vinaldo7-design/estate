@@ -1,0 +1,24 @@
+/* The Approvals page (views/approvals.js): writes waiting for the owner's
+   verdict. Every class starts with ap-. A request's status is a stripe on its
+   left edge and a word, never a fill; Approve is drawn by uiButton and takes
+   --approve (style.css, decision 0024). Every value is a token from
+   design/tokens.css. */
+
+.ap-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.ap-fox{margin-top:var(--space-4)}
+.ap-fox>summary{cursor:pointer;font-size:var(--text-base);color:var(--text-muted);margin-bottom:var(--space-3)}
+.ap-req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--spacing) var(--space-3);align-items:start;
+        padding:var(--space-3) var(--space-4);border-left:4px solid var(--s);background:var(--plate)}
+.ap-req.s-pending,.ap-req.s-running{--s:var(--warn)}
+.ap-req.s-approved,.ap-req.s-edited{--s:var(--ok)}
+.ap-req.s-declined{--s:var(--blocked);background:none}
+.ap-req.s-declined .ap-summary{color:var(--text-faint)}
+.ap-summary{font-size:var(--text-base);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.ap-meta,.ap-wide{grid-column:1 / -1;font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-snug);
+                  overflow-wrap:anywhere}
+.ap-meta{font-family:var(--face-mono)}
+.ap-pre{margin:var(--spacing) 0 0;padding:var(--space-2) var(--space-3);background:var(--plate-deep);
+        font-family:var(--face-mono);font-size:var(--text-xs);line-height:var(--leading-normal);
+        white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-ink)}
+.ap-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin:var(--spacing) 0 0}
+.ap-args,.ap-reason{display:block;width:100%;margin:var(--spacing) 0 0;font-family:var(--face-mono);font-size:var(--text-xs)}

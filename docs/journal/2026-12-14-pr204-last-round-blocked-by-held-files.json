@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "asked": "Last round on PR 204: finish PR 174 (Gordon's call greetings in call.py and the phone.js fallback say the owner's first name) and take out the two lint edits in test_fd_leak.py and test_phone_home_never_traps.py, each proved by a test that failed before.",
+  "changed": "Nothing in code. Two new checks were written in test_persona_address.py (phone.js fallback and call.GORDON_GREETINGS both use the owner's first name) and failed red as expected. Then the edits to phone.js, test_phone_calls_every_agent.py, test_fd_leak.py and test_phone_home_never_traps.py were all refused because job 74 holds those files. Changing call.py alone would have broken test_phone_calls_every_agent.py, which pins Gordon's greetings to the formal address, so the call.py edit and the new checks were taken back out.",
+  "outcome": "Gordon's two points are correct, but neither can be done on this branch while job 74 holds those four files. The branch is unchanged apart from this entry.",
+  "hard": "The workshop shell cannot delete the empty placeholder test file left from an earlier round, and it stays uncommitted.",
+  "relates_to": ["estate/gateway/call.py", "estate/ops/static/phone/phone.js", "evals/deterministic/test_phone_calls_every_agent.py", "evals/deterministic/test_fd_leak.py", "evals/deterministic/test_phone_home_never_traps.py", "evals/deterministic/test_persona_address.py"],
+  "lessons": []
+}

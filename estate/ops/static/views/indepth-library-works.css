@@ -1,0 +1,47 @@
+/* The Library's "How it works" (decision 0156): one night run, stage by stage.
+   Each stage sits on the room's dark ground inside the ruby section; every
+   colour is the room's own token. The classes start idlw- so the other rooms'
+   works rules never reach them. */
+
+.id-page[data-room="library"] .idlw-sheet{display:flex;flex-direction:column;gap:var(--space-4);min-width:0;color:var(--id-ink);font-family:var(--face-sans);font-size:var(--text-sm);line-height:var(--leading-snug);overflow-wrap:anywhere}
+
+.id-page[data-room="library"] .idlw-head{display:flex;flex-direction:column;gap:var(--space-2);padding:0 0 var(--space-3);border-bottom:var(--estate-px) solid var(--id-line)}
+.id-page[data-room="library"] .idlw-title{margin:0;font-family:var(--face-display);font-size:var(--text-lg);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--id-ink)}
+
+.id-page[data-room="library"] .idlw-stage,
+.id-page[data-room="library"] .idlw-block{display:flex;flex-direction:column;gap:var(--space-3);min-width:0;padding:var(--space-3);background:var(--id-ground)}
+.id-page[data-room="library"] .idlw-stage{border-left:calc(2 * var(--estate-px)) solid var(--id-accent)}
+.id-page[data-room="library"] .idlw-heading{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-accent)}
+.id-page[data-room="library"] .idlw-step{font-family:var(--face-mono);color:var(--id-ink)}
+.id-page[data-room="library"] .idlw-part{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.id-page[data-room="library"] .idlw-subheading{margin:0;font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-ink)}
+.id-page[data-room="library"] .idlw-label{font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted)}
+.id-page[data-room="library"] .idlw-figure{margin:0;font-family:var(--face-mono)}
+.id-page[data-room="library"] .idlw-parts,
+.id-page[data-room="library"] .idlw-empty{margin:0;color:var(--id-muted)}
+
+.id-page[data-room="library"] .idlw-facts{display:flex;flex-wrap:wrap;gap:var(--space-4);margin:0}
+.id-page[data-room="library"] .idlw-fact{display:flex;flex-direction:column;gap:var(--spacing);min-width:0}
+.id-page[data-room="library"] .idlw-finding{padding:var(--space-2);border:var(--estate-px) solid var(--id-line)}
+
+.id-page[data-room="library"] .idlw-fold{min-width:0}
+.id-page[data-room="library"] .idlw-summary{cursor:pointer;padding:var(--spacing) var(--space-2);border:var(--estate-px) solid var(--id-line);font-family:var(--face-mono);color:var(--id-ink)}
+.id-page[data-room="library"] .idlw-summary:focus-visible{outline:calc(2 * var(--estate-px)) solid var(--id-ink);outline-offset:var(--estate-px)}
+.id-page[data-room="library"] .idlw-fold[open] .idlw-summary{margin:0 0 var(--space-2);border-color:var(--id-accent)}
+
+.id-page[data-room="library"] .idlw-scroll{overflow-x:auto;min-width:0}
+.id-page[data-room="library"] .idlw-scroll:focus-visible{outline:calc(2 * var(--estate-px)) solid var(--id-ink);outline-offset:var(--estate-px)}
+.id-page[data-room="library"] .idlw-table{width:100%;border-collapse:collapse;font-family:var(--face-mono);font-size:var(--text-xs);overflow-wrap:normal}
+.id-page[data-room="library"] .idlw-table th,
+.id-page[data-room="library"] .idlw-table td{padding:var(--spacing);border-bottom:var(--estate-px) solid var(--id-line);text-align:left;vertical-align:top}
+.id-page[data-room="library"] .idlw-table thead th{font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-muted)}
+.id-page[data-room="library"] .idlw-totals th,
+.id-page[data-room="library"] .idlw-totals td{border-top:var(--estate-px) solid var(--id-accent);font-weight:var(--font-weight-medium)}
+.id-page[data-room="library"] .idlw-name{display:block;min-width:calc(180 * var(--estate-px))}
+.id-page[data-room="library"] .idlw-claim{display:block;color:var(--id-muted)}
+.id-page[data-room="library"] .idlw-private{font-family:var(--face-display);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--id-accent)}
+
+@media (prefers-reduced-motion:reduce){
+  .id-page[data-room="library"] .idlw-sheet,
+  .id-page[data-room="library"] .idlw-sheet *{animation:none;transition:none}
+}

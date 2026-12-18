@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked to fill the empty spots on the In depth pages from the logs the Estate already keeps (name Fox's past jobs, and the rest where possible), ship it, and put the daily token limit back to 300M now that 11 Dec is over.",
+  "changed": "All read at request time, nothing written to any store. Fox: each job lane has a title, from its merge card's PR title in approvals.db, else the first line of its brief (lanes read 'J36 Live Mac Studio stats on the dashboard'). Alfred: each turn carries its route and whether it escalated, from routing.jsonl; ticks are sized by route with an escalation mark and a legend (last 24 h: quick 10, standard 30, deep 5, escalated 2). Donna: her night run's stages (planning, reading, editing, filing) with times and tokens, from her labelled trace turns and the run row, and the log's STAGE column. Gordon: each charge-sheet row has a state (open, closed when a later pass exists, overruled when the owner approved a merge Gordon blocked), the sheet takes the newest six rows of each duty, and vitals compare today with the earlier nights his store has (avg was 0 because his store began on 10 Dec, so the rolling 7-day window before the last 24 hours was empty). Outside the repo, on the Studio: the daily token limit is back to 300 million (it was raised to 1 billion for 11 Dec only).",
+  "outcome": "One PR, shipped once CI passed.",
+  "hard": "Donna's baselines stay 'not recorded' until a second night run exists; Gordon's averages are honest but thin, over one earlier night. A queued Fox job to record these fields going forward could not be written by Claude (the Mac blocked a direct write to the job store); the owner has the brief to paste into Fox's chat.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/ops/indepth_wing.py",
+    "estate/ops/indepth_manor.py",
+    "estate/ops/indepth_library.py",
+    "estate/ops/indepth_precinct.py"
+  ],
+  "lessons": [
+    {
+      "text": "A 7-day baseline over a store younger than a day reads 0, not 'not recorded'; divide by the nights the store has actually existed, and send null when there are none.",
+      "evidence": "Gordon's tiles all read avg 0 on 11 Dec.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": [
+        "estate/ops/indepth_precinct.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked that Fox build several independent jobs at once, each in its own worktree, with limits drawn from the plan, the Studio and file conflicts.",
+  "changed": "Written by Claude Code, not Fox. New estate/runtime/yard.py: 3 lanes, a worktree per job cut from the trunk, file-conflict queueing and a live write rule, per-job token and minute ceilings, a day ceiling, workers shared out of 12 writers. Fox's tools, tracer, Stop, Gordon's gate and the Done checks are per job. Decision 0211.",
+  "outcome": "Draft PR waiting for the owner's ship.",
+  "branch": "claude/project-thread-4dcbyb",
+  "relates_to": ["estate/runtime/yard.py", "estate/ops/dashboard.py", "estate/runtime/fox.py", "docs/decisions/0211-fox-builds-several-jobs-at-once.md", "evals/deterministic/test_fox_yard.py"],
+  "lessons": [
+    {"text": "Anything that finds the current job by asking for the newest building job breaks once two jobs build; pass the job in.",
+     "evidence": "ship.tools, brief.tools and tree.tools all used jobs.running; test_fox_job_aware.py pins the job they now use.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/runtime/ship.py", "estate/runtime/brief.py", "estate/runtime/tree.py"]}
+  ]
+}

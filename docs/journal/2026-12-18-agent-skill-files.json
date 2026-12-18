@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner asked whether skill files are the best way to give Gordon, Fox, Alfred and Donna procedural skills, and to build them where they help, after research into what makes a strong inspector.",
+  "changed": "Five agent skills under estate/runtime/personas/skills (Gordon review-pr, Fox answer-review and describe-pr, Donna write-finding, Alfred explain-a-card), a README, decision 0271, the research report, and an eval that every listed skill exists, parses and stays under 600 words. Wiring each skill into its step is left to the Fox jobs that change those steps.",
+  "outcome": "Written by the thread directly as the spec for the Fox jobs, on the same PR as the trunk repair.",
+  "relates_to": ["estate/runtime/personas/skills/README.md", "docs/decisions/0271-agent-skills-loaded-by-step.md", "docs/reports/2026-12-18-inspector-research.md", "evals/deterministic/test_agent_skills.py"]
+}

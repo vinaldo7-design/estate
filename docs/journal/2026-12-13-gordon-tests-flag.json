@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner reported that Gordon blocked almost every pull request on the tests flag, and asked for the skip and deleted-test checks to read test files only, a rename to be noted not flagged, an allow-list of skips kept in one place, one rule set shared with the anti-cheat scan, and the blocked PRs 174 and 176 saved as fixtures that come out unflagged.",
+  "changed": "New estate/runtime/gordon/testrules.py holds the one rule set: which files are tests, skips read from code (not strings or comments), the skipif allow-list (node), and net-loss counting of test functions. review.py flags() uses it, and a rename within a file is stored as a passing 'note tests' row. New eval test_gordon_testrules.py with PR 174 and 176 diffs under evals/deterministic/gordon_diffs/. Decision 0225, architecture.md updated.",
+  "outcome": "make eval-changed 274 passed, lint clean. Not done here: test_owner_profile_v3.py lives on job 45's branch only; job 46's integrity.py must import testrules when it lands, or the single-definition eval fails; the re-run of Gordon on PRs 174 and 176 needs the running house after merge.",
+  "lessons": []
+}

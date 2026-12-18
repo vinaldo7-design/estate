@@ -1,0 +1,14 @@
+{
+  "turn_id": "synthetic-lunch-loop-guard",
+  "message": "What's on Friday? Then book lunch with Sam at 12:30.",
+  "approvals": true,
+  "calls": [
+    {"tool": "list_events", "args": {}, "outcome": "ran"},
+    {"tool": "create_event", "args": {"title": "Lunch with Sam", "start": "2026-03-06T12:30"}, "outcome": "queued"},
+    {"tool": "create_event", "args": {"title": "Lunch with Sam", "start": "2026-03-06T12:30"}, "outcome": "queued"},
+    {"tool": "create_event", "args": {"title": "Lunch with Sam", "start": "2026-03-06T12:30"}, "outcome": "queued"},
+    {"tool": "create_event", "args": {"title": "Lunch with Sam", "start": "2026-03-06T12:30"}, "outcome": "queued"},
+    {"tool": "create_event", "args": {"title": "Lunch with Sam", "start": "2026-03-06T12:30"}, "outcome": "refused"}
+  ],
+  "reply": {"report": false, "waiting_for_approval": true}
+}

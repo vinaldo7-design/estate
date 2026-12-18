@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner swiped to approve a merge card while Gordon's review was still pending and only got a toast saying it was waiting for the blind review.",
+  "changed": "ship.overridable covers a blocked card and one whose review is pending; the phone shows 'Gordon is still reviewing' and asks 'Gordon hasn't finished reviewing this. Approve anyway?'; the override merges and is logged as an early overrule on Gordon's record.",
+  "outcome": "Committed on the branch, waiting for the owner's review.",
+  "hard": "A card Gordon passed must not take the override, so the test is the review still being pending, not any review other than approve.",
+  "branch": "claude/project-thread-soctk6-unreviewed",
+  "relates_to": [
+    "estate/runtime/ship.py",
+    "estate/runtime/gate_card.py",
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_gordon_gate.py",
+    "docs/decisions/0214-approve-before-gordon-finishes.md"
+  ],
+  "lessons": [
+    {
+      "text": "Every state a card can be in when the owner acts needs a way forward on the card itself; a refusal toast is a dead end.",
+      "evidence": "test_a_card_still_under_review_can_be_approved_with_the_override pins the pending case beside the blocked one.",
+      "source": "owner_words",
+      "confidence": 0.8,
+      "relates_to": ["estate/runtime/ship.py"]
+    }
+  ]
+}

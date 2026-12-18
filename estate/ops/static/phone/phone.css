@@ -1,0 +1,375 @@
+/* The phone app, round 3 (decision 0083; the door is 0009). One skeleton for
+   both agents: Alfred in phosphor green on green-black with scanlines and a
+   dot grid, Fox as a blueprint in drafting blue with white linework. Three
+   states: home, call and typed chat.
+
+   The :root block below is the phone's token block. Every colour literal and
+   every raw size in the app is named there, once. No other rule, no markup and
+   no script holds one; the canvas reads its colours from these tokens. Every
+   class starts with ph-. Touch targets are at least 44px, but for the
+   switch's two segments, which are 38px as approved in the mockup. */
+
+:root{
+  /* Alfred: phosphor green on green-black. */
+  --ph-a-acc:#0f8545;--ph-a-acct:#14a256;--ph-a-on:#e9fff3;--ph-a-ink:#e9fff3;--ph-a-dim:#8fbfa3;--ph-a-ground:#020d08;
+  /* Fox: drafting blue, white linework. */
+  --ph-f-acc:#2b74c0;--ph-f-acct:#4a93c8;--ph-f-on:#eef6fc;--ph-f-ink:#eef6fc;--ph-f-dim:#a7c3d8;--ph-f-ground:#091a2b;--ph-f-rule:#cde4f6;
+  /* Donna: deep ruby, one colour family (decision 0121; locked by Mr Nair, 2026-12-11). */
+  --ph-s-acc:#b4123a;--ph-s-acct:#ff5d7a;--ph-s-on:#ffffff;--ph-s-ink:#fff0f2;--ph-s-dim:#d39aa6;--ph-s-ground:#2b0612;
+  --ph-s-glow:rgba(225,29,72,.34);--ph-s-bright:#ffd9df;--ph-s-lid:#14020a;
+  /* Gordon: silver and white on gunmetal, no blue (decision 0124; locked by Mr Nair, 2026-12-11). */
+  --ph-g-acc:#6b747f;--ph-g-acct:#ffffff;--ph-g-on:#ffffff;--ph-g-ink:#f6f7f9;--ph-g-dim:#a9afb7;--ph-g-ground:#1d2024;
+  --ph-g-glow:rgba(214,220,228,.20);--ph-g-top:#7f8893;--ph-g-bot:#59616c;--ph-g-edge:rgba(255,255,255,.45);
+  --ph-white:#ffffff;--ph-black:#000000;
+  /* The Estate page (decision 0161): one colour per agent, the hologram's line, dim, glow and warning. */
+  --ph-est-alfred:#ffffff;--ph-est-fox:#5b9dff;--ph-est-donna:#ff5f7c;--ph-est-gordon:#c8d1db;
+  --ph-est-line:#7fa6d9;--ph-est-dim:#8ea3bd;--ph-est-glow:rgba(64,190,220,.22);--ph-est-warn:#ffb454;--ph-est-ground:#0b2131;
+  /* The hologram (holo.js, from the approved mockup): the projector glow, the lawns, the water, each building's glass, the label plates. */
+  --ph-est-holo:#7fdcef;--ph-est-lawn:#58d6a4;--ph-est-water:#69e6ff;--ph-est-bm:#e9f6fb;--ph-est-bl:#ff6f8a;--ph-est-gh:#ffb3c2;
+  --ph-est-ink0:#06121b;--ph-est-plate:#06141e;--ph-est-text:#eef7fb;
+  --ph-est-g0:rgba(70,200,225,.26);--ph-est-g1:rgba(40,150,185,.12);--ph-est-g2:rgba(40,150,185,.02);
+  --ph-est-peek:150px;--ph-est-head:18px;--ph-est-top:56px;--ph-est-sheet:44px;--ph-est-chip:34px;--ph-est-slide:.3s;
+  /* The faces (decision 0083), each with the older bundled face after it. */
+  --face-display:"Michroma","Barlow Condensed",system-ui,sans-serif;
+  --face-sans:"Chakra Petch","IBM Plex Sans",system-ui,sans-serif;
+  --face-mono:"Share Tech Mono","IBM Plex Mono",ui-monospace,monospace;
+  /* Type sizes. Both speakers' messages are --ph-fs-msg. */
+  --ph-fs-name:13px;--ph-fs-readout:13px;--ph-fs-note:12px;--ph-fs-time:11px;--ph-fs-msg:17px;--ph-fs-title:17px;
+  --ph-fs-body:14px;--ph-fs-tx:20px;--ph-fs-input:16px;
+  --ph-track-name:.22em;--ph-track-call:.14em;--ph-track-label:.14em;--ph-track-tag:.08em;--ph-track-btn:.04em;--ph-track-mono:.06em;
+  /* Grounds: scanlines and a dot grid for Alfred, a 60px and 12px grid for Fox. */
+  --ph-hair:1px;--ph-scan:3px;--ph-dot:1.5px;--ph-dotgrid:24px;--ph-grid-major:60px;--ph-grid-minor:12px;
+  /* Layout. */
+  --ph-pad:16px;--ph-gap:8px;--ph-gap-s:2px;--ph-gap-m:12px;--ph-gap-l:20px;--ph-tap:44px;--ph-seg-h:38px;--ph-seg-pad:14px;--ph-stop-h:34px;--ph-job-max:260px;
+  --ph-label-col:96px;--ph-row:28px;--ph-cell:10px;--ph-tick:9px;--ph-tick-mid:4px;--ph-gutter:46px;
+  --ph-cut:9px;--ph-brk:14px;--ph-brk-w:2px;--ph-core-min:140px;--ph-card-min:150px;--ph-callbar:58px;--ph-ctl:60px;
+  --ph-ring:18px;--ph-ring-in:4px;--ph-glow:10px;--ph-mini:48px;--ph-icon:24px;--ph-tx-min:84px;--ph-wipe-h:3px;--ph-wipe-glow:24px;
+  /* Motion. */
+  --ph-fade:.35s;--ph-wipe:.55s;--ph-flash:.5s;--ph-word:.25s;--ph-drag:.15s}
+
+/* The new faces, from /phone/fonts/, so a tunnel that forwards /phone/ only
+   carries them. The bundled faces below stay as fallbacks. */
+@font-face{font-family:"Michroma";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/phone/fonts/michroma-400.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:300;font-display:swap;
+  src:url("/phone/fonts/chakra-petch-300.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/phone/fonts/chakra-petch-400.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/phone/fonts/chakra-petch-600.woff2") format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/phone/fonts/share-tech-mono-400.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;
+  src:url("/phone/fonts/barlow-condensed-600.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;
+  src:url("/phone/fonts/barlow-condensed-700.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;
+  src:url("/phone/fonts/ibm-plex-sans.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/phone/fonts/ibm-plex-mono-400.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;
+  src:url("/phone/fonts/ibm-plex-mono-500.woff2") format("woff2")}
+
+/* ---- whose page: the palette ---------------------------------------------------- */
+body[data-agent="alfred"]{--ph-acc:var(--ph-a-acc);--ph-acct:var(--ph-a-acct);--ph-on:var(--ph-a-on);--ph-ink:var(--ph-a-ink);--ph-dim:var(--ph-a-dim);
+  --ph-ground:var(--ph-a-ground);--ph-rule:color-mix(in srgb, var(--ph-a-acc) 32%, transparent)}
+body[data-agent="fox"]{--ph-acc:var(--ph-f-acc);--ph-acct:var(--ph-f-acct);--ph-on:var(--ph-f-on);--ph-ink:var(--ph-f-ink);--ph-dim:var(--ph-f-dim);
+  --ph-ground:var(--ph-f-ground);--ph-rule:color-mix(in srgb, var(--ph-f-rule) 38%, transparent)}
+body[data-agent="estate"]{--ph-acc:var(--ph-f-acc);--ph-acct:var(--ph-est-fox);--ph-on:var(--ph-f-on);--ph-ink:var(--ph-f-ink);--ph-dim:var(--ph-est-dim);
+  --ph-ground:var(--ph-est-ground);--ph-rule:color-mix(in srgb, var(--ph-est-line) 38%, transparent)}
+body[data-agent="donna"]{--ph-acc:var(--ph-s-acc);--ph-acct:var(--ph-s-acct);--ph-on:var(--ph-s-on);--ph-ink:var(--ph-s-ink);--ph-dim:var(--ph-s-dim);
+  --ph-ground:var(--ph-s-ground);--ph-rule:color-mix(in srgb, var(--ph-s-acct) 30%, transparent)}
+body[data-agent="gordon"]{--ph-acc:var(--ph-g-acc);--ph-acct:var(--ph-g-acct);--ph-on:var(--ph-g-on);--ph-ink:var(--ph-g-ink);--ph-dim:var(--ph-g-dim);
+  --ph-ground:var(--ph-g-ground);--ph-rule:color-mix(in srgb, var(--ph-g-acct) 24%, transparent)}
+body{--ph-panel:color-mix(in srgb, var(--ph-black) 42%, transparent)}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--ph-ground);color:var(--ph-ink);font-family:var(--face-sans);font-size:var(--ph-fs-body);
+  line-height:1.4;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+p,h1,ol{margin:0}
+ol{list-style:none;padding:0}
+code{font-family:var(--face-mono)}
+button{appearance:none;background:none;border:0;border-radius:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:var(--ph-brk-w) solid var(--ph-white);outline-offset:var(--ph-brk-w)}
+
+/* ---- shared marks: the name, readouts, the chamfer, the brackets ------------------ */
+.ph-wm{font-family:var(--face-display);font-weight:400;font-size:var(--ph-fs-name);letter-spacing:var(--ph-track-name);
+  color:var(--ph-white);white-space:nowrap}
+.ph-mono,.ph-time,.ph-count,.ph-hint,.ph-note{font-family:var(--face-mono);font-size:var(--ph-fs-note);color:var(--ph-dim)}
+.ph-err{color:var(--ph-white)}
+.ph-sr{position:absolute;width:var(--ph-hair);height:var(--ph-hair);overflow:hidden;clip-path:inset(50%)}
+.ph-cut{clip-path:polygon(var(--ph-cut) 0,100% 0,100% calc(100% - var(--ph-cut)),calc(100% - var(--ph-cut)) 100%,0 100%,0 var(--ph-cut))}
+.ph-brk{position:relative}
+.ph-brk::before,.ph-brk::after{content:"";position:absolute;width:var(--ph-brk);height:var(--ph-brk);
+  border:var(--ph-brk-w) solid var(--ph-acc);pointer-events:none}
+.ph-brk::before{left:calc(var(--ph-brk-w) * -1);top:calc(var(--ph-brk-w) * -1);border-right:0;border-bottom:0}
+.ph-brk::after{right:calc(var(--ph-brk-w) * -1);bottom:calc(var(--ph-brk-w) * -1);border-left:0;border-top:0}
+
+/* Everything pressed: outline, filled and chamfered, or plain text. */
+.ph-b{min-height:var(--ph-tap);padding:0 var(--ph-seg-pad);display:inline-flex;align-items:center;justify-content:center;flex:1;
+  font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-body);letter-spacing:var(--ph-track-btn)}
+.ph-line{border:var(--ph-hair) solid var(--ph-rule)}
+.ph-fill{background:var(--ph-acc);color:var(--ph-on)}
+/* Stop talking: small, centred, not a full-width bar (Mr Nair, 2026-12-11). */
+.ph-stop{flex:0 0 auto;align-self:center;min-height:var(--ph-stop-h);padding:0 var(--ph-seg-pad);font-size:var(--ph-fs-note)}
+.ph-next{flex:0 0 auto;color:var(--ph-dim)}
+.ph-line[aria-pressed="true"]{background:var(--ph-acc);color:var(--ph-on)}
+
+/* ---- lock -------------------------------------------------------------------------- */
+.ph-lock{min-height:100dvh;display:flex;flex-direction:column;gap:var(--ph-pad);
+  padding:calc(env(safe-area-inset-top) + var(--ph-gutter)) var(--ph-pad) calc(env(safe-area-inset-bottom) + var(--ph-pad))}
+.ph-lock form{display:flex;flex-direction:column;gap:var(--ph-gap-m)}
+.ph-lock input{min-height:var(--ph-tap);padding:0 var(--ph-gap-m);font-family:var(--face-sans);font-size:var(--ph-fs-input);
+  color:var(--ph-ink);background:var(--ph-panel);border:var(--ph-hair) solid var(--ph-rule);border-radius:0}
+
+/* ---- the skeleton -------------------------------------------------------------------- */
+.ph-app{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:var(--ph-gap);height:var(--ph-vvh, 100dvh);
+  padding:calc(env(safe-area-inset-top) + var(--ph-pad)) calc(env(safe-area-inset-right) + var(--ph-pad))
+    calc(env(safe-area-inset-bottom) + var(--ph-pad)) calc(env(safe-area-inset-left) + var(--ph-pad))}
+body[data-agent="alfred"] .ph-app{background:
+  radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--ph-acc) 11%, transparent), transparent 62%),
+  repeating-linear-gradient(0deg, color-mix(in srgb, var(--ph-acc) 3.5%, transparent) 0 var(--ph-hair), transparent var(--ph-hair) var(--ph-scan)),
+  radial-gradient(color-mix(in srgb, var(--ph-acc) 17%, transparent) var(--ph-hair), transparent var(--ph-dot)) 0 0/var(--ph-dotgrid) var(--ph-dotgrid),
+  var(--ph-ground)}
+body[data-agent="fox"] .ph-app{--ph-major:color-mix(in srgb, var(--ph-white) 12%, transparent);--ph-minor:color-mix(in srgb, var(--ph-white) 4.5%, transparent);
+  background:
+  linear-gradient(var(--ph-major) var(--ph-hair), transparent var(--ph-hair)) 0 0/var(--ph-grid-major) var(--ph-grid-major),
+  linear-gradient(90deg, var(--ph-major) var(--ph-hair), transparent var(--ph-hair)) 0 0/var(--ph-grid-major) var(--ph-grid-major),
+  linear-gradient(var(--ph-minor) var(--ph-hair), transparent var(--ph-hair)) 0 0/var(--ph-grid-minor) var(--ph-grid-minor),
+  linear-gradient(90deg, var(--ph-minor) var(--ph-hair), transparent var(--ph-hair)) 0 0/var(--ph-grid-minor) var(--ph-grid-minor),
+  var(--ph-ground)}
+body[data-agent="estate"] .ph-app{background:radial-gradient(ellipse at 50% 40%, var(--ph-est-glow), transparent 62%), var(--ph-ground)}
+body[data-agent="donna"] .ph-app{background:radial-gradient(ellipse at 50% 25%, var(--ph-s-glow), transparent 58%), var(--ph-ground)}
+body[data-agent="gordon"] .ph-app{background:radial-gradient(ellipse at 50% 22%, var(--ph-g-glow), transparent 56%), var(--ph-ground)}
+.ph-app > *{position:relative;z-index:1}
+.ph-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* Switching agent: an accent line wipes from top to bottom. */
+.ph-app::after{content:"";position:absolute;left:0;right:0;top:calc(var(--ph-wipe-h) * -4);height:var(--ph-wipe-h);z-index:9;
+  background:var(--ph-acc);box-shadow:0 0 var(--ph-wipe-glow) var(--ph-ring-in) var(--ph-acc);opacity:0;pointer-events:none}
+.ph-app.ph-wipe::after{animation:ph-wipe var(--ph-wipe) ease-in}
+@keyframes ph-wipe{0%{top:calc(var(--ph-wipe-h) * -4);opacity:1}100%{top:100%;opacity:.6}}
+
+/* The switch is one row under the wordmark, a column per name (decision 0121). */
+.ph-top{display:flex;flex-direction:column;align-items:stretch;gap:var(--ph-gap)}
+.ph-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:var(--ph-wipe-h);gap:var(--ph-gap-s);border:var(--ph-hair) solid var(--ph-rule);background:var(--ph-panel)}
+.ph-seg button{min-height:var(--ph-seg-h);padding:0 var(--ph-seg-pad);font-family:var(--face-sans);font-weight:600;
+  font-size:var(--ph-fs-readout);letter-spacing:var(--ph-track-btn);color:var(--ph-dim)}
+.ph-seg button[aria-pressed="true"]{background:var(--ph-acc);color:var(--ph-on)}
+
+/* The header box: a 96px label column, two rows, and the strip. */
+.ph-tb{display:grid;grid-template-columns:var(--ph-label-col) minmax(0,1fr);border:var(--ph-hair) solid var(--ph-rule);
+  font-family:var(--face-mono);font-size:var(--ph-fs-readout);line-height:var(--ph-row)}
+.ph-tb span{padding:0 var(--ph-cell);border-bottom:var(--ph-hair) solid var(--ph-rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-tb .ph-k{color:var(--ph-dim);border-right:var(--ph-hair) solid var(--ph-rule)}
+.ph-tb .ph-strip{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--ph-gap);border-bottom:0;
+  white-space:normal;overflow:visible}
+.ph-strip em{font-style:normal;white-space:nowrap}
+.ph-strip i{font-style:normal;color:var(--ph-dim)}
+
+.ph-core{flex:1;min-height:var(--ph-core-min);width:100%}
+
+/* The measured line: a rule with end ticks and the reading in the middle. */
+.ph-dim{display:flex;align-items:center;gap:var(--ph-cell);font-family:var(--face-mono);font-size:var(--ph-fs-note);
+  letter-spacing:var(--ph-track-mono);color:var(--ph-ink);text-transform:uppercase}
+.ph-dim::before,.ph-dim::after{content:"";flex:1;height:var(--ph-tick);border-left:var(--ph-hair) solid var(--ph-rule);
+  background:linear-gradient(var(--ph-rule), var(--ph-rule)) 0 var(--ph-tick-mid)/100% var(--ph-hair) no-repeat}
+.ph-dim::after{border-left:0;border-right:var(--ph-hair) solid var(--ph-rule)}
+
+/* ---- the three states ---------------------------------------------------------------- */
+.ph-layer{display:none;flex-direction:column;gap:var(--ph-gap)}
+body[data-s="home"] .ph-l-home,body[data-s="call"] .ph-l-call,body[data-s="chat"] .ph-l-chat,body[data-s="peer"] .ph-l-peer{display:flex}
+body[data-s="chat"] .ph-tb,body[data-s="chat"] .ph-core,body[data-s="chat"] .ph-dim{display:none}
+body[data-s="peer"] .ph-tb,body[data-s="peer"] .ph-core,body[data-s="peer"] .ph-dim{display:none}
+body[data-s="chat"] .ph-l-chat{flex:1;min-height:0}
+
+/* ---- the Estate: the hologram under the header, the chat sliding over the bottom (decision 0161) ---- */
+body[data-agent="estate"] .ph-l-est{display:flex}
+body[data-agent="estate"] .ph-l-home,body[data-agent="estate"] .ph-core,body[data-agent="estate"] .ph-dim,
+body[data-agent="estate"] .ph-tb{display:none}
+.ph-l-est{flex:1;min-height:0;position:relative;gap:var(--ph-gap)}
+#ph-est-status{position:absolute;top:0;left:0;z-index:1;pointer-events:none;color:var(--ph-est-dim);font-size:var(--ph-fs-note);letter-spacing:var(--ph-track-mono);text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-est-holo{position:absolute;left:0;right:0;top:var(--ph-est-head);bottom:calc(var(--ph-est-peek) + var(--ph-est-sheet));touch-action:none;cursor:grab}
+#ph-est-status:empty{display:none}
+#ph-est-sheet{position:absolute;left:0;right:0;top:calc(100% - var(--ph-est-peek) - var(--ph-est-sheet));height:var(--ph-est-sheet);z-index:3;
+  border:var(--ph-hair) solid var(--ph-rule);background:var(--ph-est-ground);color:var(--ph-est-line);font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-readout);
+  transition:top var(--ph-est-slide)}
+#ph-est-chat{position:absolute;left:0;right:0;bottom:0;top:calc(100% - var(--ph-est-peek));z-index:2;display:flex;flex-direction:column;
+  gap:var(--ph-gap);padding:var(--ph-gap);overflow:hidden;background:var(--ph-est-ground);
+  border:var(--ph-hair) solid var(--ph-rule);transition:top var(--ph-est-slide)}
+.ph-est-open #ph-est-chat{top:calc(var(--ph-est-top) + var(--ph-est-sheet))}
+.ph-est-open #ph-est-sheet{top:var(--ph-est-top)}
+#ph-est-log{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:0;font-size:var(--ph-fs-body);color:var(--ph-ink)}
+.ph-est-line{margin:0 0 var(--ph-gap-m)}
+.ph-est-head{display:flex;align-items:baseline;gap:var(--ph-gap);font-family:var(--face-mono);font-size:var(--ph-fs-time);color:var(--ph-est-dim)}
+.ph-est-from{font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-name);color:var(--ph-ink)}
+.ph-est-from[data-from="fox"]{color:var(--ph-est-fox)}
+.ph-est-from[data-from="donna"],.ph-est-from[data-from="oracle"]{color:var(--ph-est-donna)}
+.ph-est-from[data-from="gordon"]{color:var(--ph-est-gordon)}
+.ph-est-tag{padding:0 var(--ph-gap);border:var(--ph-hair) solid var(--ph-rule);letter-spacing:var(--ph-track-tag)}
+.ph-est-text{margin:var(--ph-gap-s) 0 0;overflow-wrap:anywhere}
+#ph-est-model{display:none;flex-wrap:wrap;gap:var(--ph-gap-s)}
+#ph-est-model button{min-height:var(--ph-est-chip);padding:0 var(--ph-gap-m);border:var(--ph-hair) solid var(--ph-rule);color:var(--ph-est-dim);font-size:var(--ph-fs-note)}
+#ph-est-model button[aria-pressed="true"]{color:var(--ph-on);background:var(--ph-acc)}
+#ph-est-to{display:flex;flex-wrap:wrap;gap:var(--ph-gap-s)}
+#ph-est-to button{min-height:var(--ph-est-chip);padding:0 var(--ph-gap-m);border:var(--ph-hair) solid var(--ph-rule);color:var(--ph-est-dim);
+  font-size:var(--ph-fs-note)}
+#ph-est-to button[aria-pressed="true"]{color:var(--ph-on);background:var(--ph-acc)}
+#ph-est-to button[data-to="alfred"]{border-color:var(--ph-est-alfred)}
+#ph-est-to button[data-to="fox"]{border-color:var(--ph-est-fox)}
+#ph-est-to button[data-to="donna"]{border-color:var(--ph-est-donna)}
+#ph-est-to button[data-to="gordon"]{border-color:var(--ph-est-gordon)}
+#ph-est-form{display:flex;gap:var(--ph-gap)}
+#ph-est-msg{flex:1;min-width:0;min-height:var(--ph-tap);padding:0 var(--ph-gap-m);font-size:var(--ph-fs-input);color:var(--ph-ink);
+  background:transparent;border:var(--ph-hair) solid var(--ph-rule);border-radius:0}
+#ph-est-send,#ph-est-call{min-height:var(--ph-tap);padding:0 var(--ph-seg-pad);border:var(--ph-hair) solid var(--ph-rule);color:var(--ph-ink)}
+#ph-est-call:disabled{color:var(--ph-est-dim);opacity:.6}
+#ph-est-callnote{margin:0;font-size:var(--ph-fs-note);color:var(--ph-est-warn)}
+#ph-est-callnote:empty{display:none}
+/* Collapsed, the peek shows only the last lines; the chips, composer and call come with the open chat (Gordon's review, line 6). */
+#ph-est-to,#ph-est-form,#ph-est-call,#ph-est-callnote{display:none}
+.ph-est-open #ph-est-to,.ph-est-open #ph-est-form,.ph-est-open #ph-est-model{display:flex}
+.ph-est-open #ph-est-call:not([hidden]){display:block}
+.ph-est-open #ph-est-callnote:not(:empty){display:block}
+
+/* ---- home: the card, the links, the call bar ------------------------------------------ */
+.ph-card{display:flex;flex-direction:column;min-height:var(--ph-card-min);padding:var(--ph-seg-pad) var(--ph-pad);
+  background:var(--ph-panel);border:var(--ph-hair) solid var(--ph-rule);touch-action:pan-y;
+  transition:transform var(--ph-drag) ease-out}
+.ph-card.ph-dragging{transition:none}
+.ph-card.ph-flash{animation:ph-flash var(--ph-flash)}
+@keyframes ph-flash{0%{background:color-mix(in srgb, var(--ph-acc) 35%, transparent)}}
+.ph-card[data-lean="approve"],.ph-card[data-swipe="approve"]{border-color:var(--ph-acc)}
+.ph-card[data-lean="decline"],.ph-card[data-swipe="decline"]{border-color:var(--ph-white)}
+.ph-card[data-swipe="approve"]{background:color-mix(in srgb, var(--ph-acc) 18%, var(--ph-panel))}
+.ph-card-head{display:flex;justify-content:space-between;align-items:center;gap:var(--ph-gap);
+  font-family:var(--face-mono);font-size:var(--ph-fs-note);color:var(--ph-dim)}
+.ph-tag{font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-note);letter-spacing:var(--ph-track-tag);
+  text-transform:uppercase;color:var(--ph-on);background:var(--ph-acc);padding:var(--ph-gap-s) var(--ph-gap)}
+.ph-card-t{font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-title);line-height:1.28;color:var(--ph-ink);
+  margin-top:var(--ph-tick);overflow-wrap:anywhere}
+.ph-card-b{font-size:var(--ph-fs-body);color:var(--ph-dim);margin-top:var(--ph-wipe-h);overflow-wrap:anywhere}
+/* A long title or note is cut, so the buttons stay in their fixed place; Files shows each write whole. */
+.ph-card-t,.ph-card-b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Decision 0273: what approving does, then the agent's reason, then the text quoted exactly. */
+.ph-card-why{font-size:var(--ph-fs-body);color:var(--ph-dim);margin:var(--ph-tick) 0 0;overflow-wrap:anywhere}
+.ph-card-q{margin:var(--ph-tick) 0 0;padding-left:var(--ph-gap);border-left:var(--ph-hair) solid var(--ph-dim);
+  font-size:var(--ph-fs-body);color:var(--ph-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+/* Decision 0236: the home screen never traps him. A tall card gives way and scrolls inside itself;
+   the dial keeps --ph-core-min, and the menu (Type) and the call bar keep their size. */
+body[data-s="home"] .ph-l-home{flex:0 1 auto;min-height:0}
+/* overflow-x:hidden: a sideways swipe is never a sideways scroll of the card (decision 0267) */
+body[data-s="home"] #ph-card{flex:0 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#ph-card > *,.ph-l-home > .ph-menu,.ph-l-home > .ph-callbar{flex-shrink:0}
+/* Decision 0269: on a tall card Approve and Decline stick to the bottom of the scrolling box, never cut off. */
+#ph-card .ph-verdict{position:sticky;bottom:calc(var(--ph-seg-pad) * -1);z-index:1;margin-bottom:calc(var(--ph-seg-pad) * -1);
+  padding-bottom:var(--ph-seg-pad);background:var(--ph-panel)}
+#ph-card .ph-verdict:empty{display:none}
+/* Gordon's reason is two lines on the card; Read it all shows it whole, his verdict sits behind its own tap. */
+.ph-card .ph-gordon-why:not(.ph-whole){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ph-row{display:flex;gap:var(--ph-gap);margin-top:auto;padding-top:var(--ph-gap)}
+.ph-menu{display:flex;justify-content:space-between;gap:var(--ph-gap)}
+.ph-link{min-height:var(--ph-tap);padding:0 var(--ph-gap);font-family:var(--face-mono);font-size:var(--ph-fs-note);
+  letter-spacing:var(--ph-track-mono);text-transform:uppercase;color:var(--ph-dim)}
+.ph-count{color:var(--ph-acct)}
+.ph-callbar{height:var(--ph-callbar);display:flex;align-items:center;justify-content:center;gap:var(--ph-gap-m);
+  border:var(--ph-hair) solid var(--ph-rule);font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-title);
+  letter-spacing:var(--ph-track-call);text-transform:uppercase;color:var(--ph-ink)}
+.ph-callbar:active{background:var(--ph-acc);color:var(--ph-on)}
+.ph-callbar i{width:var(--ph-ring);height:var(--ph-ring);border:var(--ph-brk-w) solid var(--ph-acc);border-radius:50%;position:relative}
+.ph-callbar i::after{content:"";position:absolute;inset:var(--ph-ring-in);border-radius:50%;background:var(--ph-acc);
+  box-shadow:0 0 var(--ph-glow) var(--ph-acc)}
+
+/* ---- on a call ------------------------------------------------------------------------- */
+.ph-heard{text-align:center;font-family:var(--face-mono);font-size:var(--ph-fs-note);color:var(--ph-dim)}
+.ph-tx{min-height:var(--ph-tx-min);padding:0 var(--ph-gap);font-family:var(--face-sans);font-weight:300;font-size:var(--ph-fs-tx);
+  line-height:1.4;color:var(--ph-ink)}
+.ph-tx span{opacity:.16;transition:opacity var(--ph-word)}
+.ph-tx span.ph-on{opacity:1}
+.ph-tap{text-align:center;font-size:var(--ph-fs-body);color:var(--ph-white)}
+.ph-route{display:flex;gap:var(--ph-gap)}
+.ph-ctl{display:flex;gap:var(--ph-cell)}
+.ph-sq{flex:1;height:var(--ph-ctl);display:grid;place-items:center;border:var(--ph-hair) solid var(--ph-rule);color:var(--ph-ink);
+  background:var(--ph-panel)}
+.ph-sq svg{width:var(--ph-icon);height:var(--ph-icon);fill:none;stroke:currentColor;stroke-width:1.6}
+.ph-sq svg .ph-solid{fill:currentColor;stroke:none}
+.ph-end{background:var(--ph-acc);color:var(--ph-on);border-color:transparent}
+.ph-sq[aria-pressed="true"]{background:var(--ph-ink);color:var(--ph-black)}
+
+/* ---- typed chat: a log ------------------------------------------------------------------ */
+.ph-chead{display:flex;align-items:center;gap:var(--ph-gap-m)}
+.ph-chead p{display:flex;flex-direction:column}
+.ph-back{width:var(--ph-mini);height:var(--ph-mini);border-radius:50%}
+.ph-log{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ph-ln{display:grid;grid-template-columns:var(--ph-gutter) minmax(0,1fr);gap:var(--ph-gap-s) var(--ph-gap);margin-bottom:var(--ph-gap-l)}
+.ph-ln .ph-time{font-size:var(--ph-fs-time);padding-top:var(--ph-wipe-h)}
+/* Only the label's colour says who spoke. */
+.ph-who{font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-note);letter-spacing:var(--ph-track-label);
+  text-transform:uppercase;color:var(--ph-ink)}
+.ph-from-agent .ph-who{color:var(--ph-acct)}
+.ph-text{grid-column:2;font-family:var(--face-sans);font-weight:400;font-size:var(--ph-fs-msg);line-height:1.42;color:var(--ph-ink);
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.ph-inp{display:flex;align-items:center;gap:var(--ph-gap);padding:var(--ph-ring-in) var(--ph-ring-in) var(--ph-ring-in) var(--ph-seg-pad);
+  border:var(--ph-hair) solid var(--ph-rule);background:var(--ph-panel)}
+.ph-inp span{font-family:var(--face-mono);font-size:var(--ph-fs-input);color:var(--ph-acct)}
+.ph-inp input{flex:1;min-height:var(--ph-tap);background:none;border:0;outline:none;color:var(--ph-ink);caret-color:var(--ph-acc);
+  font-family:var(--face-sans);font-size:var(--ph-fs-input)}
+.ph-inp .ph-b{flex:0 0 auto}
+
+/* ---- why decline: the app's own sheet over the page ------------------------------------- */
+.ph-why{position:absolute;inset:0;z-index:12;display:flex;align-items:flex-end;padding:var(--ph-pad);
+  padding-bottom:calc(env(safe-area-inset-bottom) + var(--ph-pad));background:color-mix(in srgb, var(--ph-black) 60%, transparent)}
+.ph-why[hidden]{display:none}
+.ph-why-box{width:100%;display:flex;flex-direction:column;gap:var(--ph-gap-m);padding:var(--ph-seg-pad) var(--ph-pad);
+  background:var(--ph-ground);border:var(--ph-hair) solid var(--ph-rule)}
+.ph-why-box .ph-card-t,.ph-why-box .ph-card-b{-webkit-line-clamp:unset;margin:0}
+/* Gordon's block on a merge card: his reason, and his whole verdict one tap away (decision 0213). */
+.ph-gordon-why{font-size:var(--ph-fs-body);color:var(--ph-ink);margin:var(--ph-gap-s) 0 0;overflow-wrap:anywhere}
+.ph-gordon-all{font-family:var(--face-mono);font-size:var(--ph-fs-note);color:var(--ph-dim);margin-top:var(--ph-gap-s)}
+.ph-gordon-all summary{min-height:var(--ph-tap);display:flex;align-items:center;cursor:pointer;color:var(--ph-acct)}
+.ph-gordon-all ul{margin:0;padding-left:var(--ph-pad);display:flex;flex-direction:column;gap:var(--ph-gap-s);overflow-wrap:anywhere}
+.ph-gordon-all b{color:var(--ph-ink)}
+/* Fox's job, opened on the card: its facts and the whole brief, scrolling inside the card. */
+.ph-job-full{display:flex;flex-direction:column;gap:var(--ph-gap);margin-top:var(--ph-gap)}
+.ph-job-full dl{display:grid;grid-template-columns:auto 1fr;gap:var(--ph-gap-s) var(--ph-gap-m);margin:0;font-size:var(--ph-fs-note)}
+.ph-job-full dt{color:var(--ph-dim)}
+.ph-job-full dd{margin:0;color:var(--ph-ink)}
+.ph-job-brief{max-height:var(--ph-job-max);overflow-y:auto;white-space:pre-wrap;font-size:var(--ph-fs-body);color:var(--ph-ink);margin:0}
+
+/* ---- files and log: sheets over the page -------------------------------------------------- */
+.ph-app > .ph-sheet{position:absolute;inset:0;z-index:8;overflow:auto;display:flex;flex-direction:column;gap:var(--ph-gap-m);
+  background:var(--ph-ground);
+  padding:calc(env(safe-area-inset-top) + var(--ph-pad)) var(--ph-pad) calc(env(safe-area-inset-bottom) + var(--ph-pad))}
+.ph-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ph-gap)}
+.ph-sheet .ph-log{flex:none;overflow:visible}
+.ph-h{font-family:var(--face-mono);font-size:var(--ph-fs-note);font-weight:400;letter-spacing:var(--ph-track-mono);
+  text-transform:uppercase;color:var(--ph-dim);margin:var(--ph-gap) 0 0}
+.ph-files{display:flex;flex-direction:column;gap:var(--ph-gap-m)}
+.ph-file{position:relative;display:flex;flex-direction:column;gap:var(--ph-gap);padding:var(--ph-gap-m);background:var(--ph-panel);
+  border:var(--ph-hair) solid var(--ph-rule);transition:transform var(--ph-drag) ease-out}
+.ph-swipe{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ph-file[data-lean="approve"],.ph-file[data-swipe="approve"]{border-color:var(--ph-acc)}
+.ph-file[data-lean="decline"],.ph-file[data-swipe="decline"]{border-color:var(--ph-white)}
+.ph-file.ph-dragging{transition:none}
+.ph-file-head{display:flex;align-items:center;gap:var(--ph-gap)}
+/* Nothing runs out of a card: a long link or token breaks anywhere (Mr Nair, 2026-12-11). */
+.ph-file,.ph-file *,.ph-card,.ph-card *{min-width:0;overflow-wrap:anywhere}
+.ph-file-tool{flex:1;font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-body);text-transform:uppercase;
+  letter-spacing:var(--ph-track-tag)}
+.ph-file-sum{overflow-wrap:anywhere}
+.ph-file .ph-row{margin-top:0;padding-top:0}
+
+.ph-toast{position:absolute;z-index:9;left:50%;top:calc(env(safe-area-inset-top) + var(--ph-callbar));max-width:80%;
+  transform:translate(-50%, -100%);opacity:0;transition:opacity var(--ph-fade), transform var(--ph-fade);pointer-events:none;
+  padding:var(--ph-gap) var(--ph-seg-pad);background:var(--ph-acc);color:var(--ph-on);
+  font-family:var(--face-sans);font-weight:600;font-size:var(--ph-fs-readout);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-toast.ph-on{opacity:1;transform:translate(-50%, 0)}
+
+/* Reduced motion: no wipe, no flash, no fades. phone.js draws one still frame. */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+.ph-ask-full dd{overflow-wrap:anywhere;white-space:pre-wrap}

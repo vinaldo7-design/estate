@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked that everything in the overnight build report (what each feature does, the before-and-after numbers, why each design) be askable in chat through own_work, with the report snapshot committed and indexed.",
+  "changed": "own_work reads docs/reports/*.md as a third source: each report split by heading, each section's prose one entry and each table row its own entry as column: cell pairs; rows whose section heading matches the query lead their date; same caps, paging and key= reading. The report snapshot docs/reports/2026-12-08-overnight-build.md is committed and linked from docs/README.md; decision 0027 and the tour say so.",
+  "outcome": "Four new deterministic evals pass: a feature query returns its row with what it does, why and its decision number; a before-and-after query returns the numbers table first and in order; key= reads one row whole; the shipped report answers 'why bi-temporal'.",
+  "hard": "The existing own_work tests would have read the real report and pushed the 2026-12-07 fixture entry off the first page, so the fixture now points at an empty reports folder unless a test writes one.",
+  "branch": "alfred/scoreboard"
+}

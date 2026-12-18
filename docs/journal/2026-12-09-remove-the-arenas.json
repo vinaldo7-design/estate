@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "Audit cut 1 of 3: the owner asked for the model, memory and judgment arenas to be removed, with their pages, routes, settings and any kept module part that only served them, keeping what the release gate, canary, judge evals and usage ledger need. One commit, a PORT_LOG line per removal. The owner deleted the arena files with git rm himself, because the workshop cannot delete files.",
+  "changed": "dashboard.py lost the arena imports, four GET and eight POST routes; index.html lost the Arena rail group and the two scripts; main.js, models.js (the Jev key card, which saved through the judgment arena), util.js, graph.js, style.css and motion.css lost the arena parts; settings_api.py lost typesafe_key_set; door.INTERNAL lost compare and memory-arena; pricing.py lost MODEL_CUTOFF and cutoff_for; scoring.py lost case_for_message; examples/tiny_memory_agent.py carries its own demo seed. Evals updated (route pins, network callers, rail count, key writers, door sources, the JS globals clash list) and two new pins added. benchmarks.md rewritten around the shootout; ops README, static README, architecture.md, interchange.md, roadmap.md and the memory-backends playbook fixed; PORT_LOG section and decision 0051 added.",
+  "outcome": "make eval passed (2842 passed, 0 failed, 237 skipped) and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/ops/dashboard.py", "estate/ops/static/index.html", "estate/ops/static/js/main.js", "estate/ops/static/js/models.js", "estate/ops/static/style.css", "estate/ops/settings_api.py", "estate/gateway/door.py", "estate/ops/pricing.py", "estate/ops/scoring.py", "examples/tiny_memory_agent.py", "docs/benchmarks.md", "docs/PORT_LOG.md", "docs/decisions/0051-remove-the-arenas.md"],
+  "hard": ".env.example is protected in the workshop, so its ALFRED_MEMORY_PROBES line stays for the owner to remove, and the registry help texts that mention a bake-off could not be reworded without making the generated block stale. One Edit on models.js failed because of a \\u2715 escape inside the deleted block and had to be done in three pieces.",
+  "retro": "The import map from the previous turn held: nothing in the release gate or canary used the arenas. The bigger find was what only the arenas used inside kept modules (MODEL_CUTOFF, case_for_message, the Jev key card) and the example that read the deleted fixture. No browser test ran: no node or Playwright here.",
+  "lessons": [
+    {"text": "Before deleting a fixture under evals/, grep examples/ and scripts/ for its path too; an example can read it without any test noticing.",
+     "evidence": "examples/tiny_memory_agent.py --demo read evals/memory_arena.json, which the owner had already deleted; make eval would not have caught it, and the example now carries DEMO_SEED.",
+     "source": "commit", "confidence": 0.5,
+     "relates_to": ["examples/tiny_memory_agent.py"]}
+  ],
+  "before": {"passed": 2969, "failed": 0},
+  "after": {"passed": 2842, "failed": 0}
+}

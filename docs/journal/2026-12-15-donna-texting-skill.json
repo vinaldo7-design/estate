@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-15",
+  "asked": "Give Donna a skill to read her reports and the person's text message, then text the findings within the character limit, in her persona, introducing herself. Then: when a report cannot fit one text, she may queue several, each on its own card.",
+  "changed": "New estate/runtime/oracle/texting_skill.md, appended to her talk prompt through peers.SKILLS. It has six steps: read the thread and list what was asked; read the named report from her desk; answer only the ask, at most three picks; write to the reader in her voice, 300 to 600 characters and never over 1,900; say any gap in plain words; queue one send_imessage. Its example uses made-up places, so no real fact can be copied into a text. The introduction stays with the code prefix for now. Dropping the fixed prefix for a natural introduction, for every agent, is a separate Fox job. Parts: redraft.supersede no longer withdraws a card queued in the same turn (decision 0250, amended). A later turn's card still replaces it, and the tool text names the cards a part sits beside. The skill splits into as few texts as needed, each a whole thought under 1,900 characters.",
+  "outcome": "Eval test_donna_carries_her_skill_for_texting_a_report: the skill is in her prompt, its good example passes register_problem and fits the limit signed, its bad example is refused, and Gordon has no such skill. New eval test_parts_queued_in_one_turn_each_keep_their_card. The eval that pinned the same-turn replace is renamed and reversed, and two talk-turn tests now give each send its own turn. 5,355 deterministic evals pass.",
+  "hard": "Skills under skills/ load into Alfred's loop by message match, so a Donna-only skill there would load for Alfred. Hers lives beside her code and is always in her talk prompt.",
+  "relates_to": [
+    "estate/runtime/oracle/texting_skill.md",
+    "estate/runtime/peers.py",
+    "evals/deterministic/test_peers.py"
+  ],
+  "lessons": []
+}

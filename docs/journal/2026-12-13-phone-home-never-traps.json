@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner could not scroll, call or type on the phone's home screen while a tall approval card showed; the home screen must never trap him, and a vertical drag must never approve or decline.",
+  "changed": "phone.css lets the home layer and the card shrink, the card scrolls inside itself, and Gordon's reason is clamped to two lines until Read it all or More opens it. phone.js adds phSwipeAxis, so a swipe locks to horizontal only when the drag is at least twice as wide as tall, and phSwipeEnd posts only on a horizontal lock. New eval test_phone_home_never_traps.py and decision 0236.",
+  "outcome": "Committed on the branch, waiting for review. The node swipe tests skip here because node is absent; no screenshots, as no browser runs in the workshop.",
+  "hard": "A flex item's min-height:auto kept the card from shrinking, so the column's overflow:hidden clipped Type and Call instead.",
+  "before": {"passed": 5118, "failed": 0},
+  "after": {"passed": 5098, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-61",
+  "relates_to": ["estate/ops/static/phone/phone.css", "estate/ops/static/phone/phone.js", "evals/deterministic/test_phone_home_never_traps.py", "docs/decisions/0236-phone-home-never-traps.md"],
+  "lessons": []
+}

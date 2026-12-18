@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-14",
+  "asked": "Gordon failed the hologram change: Fox's parallel lanes were not handled, Donna's and Gordon's markers looked untested or partial, and a tower label fell back to a made-up 'at work'.",
+  "changed": "Fox's place on the hologram now counts every open lane, labelled per job and joined, and an earlier lane still open keeps him active after a later one ends. The 'at work' fallback is gone: a turn that names nothing carries no label. New evals drive Donna's real run path, pin the only callers of Gordon's review, and cover two lanes, a talk turn and an unknown Donna lane.",
+  "outcome": "Committed and pushed for Gordon's recheck; waiting for the owner's ship.",
+  "hard": "Two of Gordon's three sub-points under point 1 were partly wrong. Donna's runs already wrote markers through oracle/turns.plan, so only a real-path test was added. Gordon's review has one real caller, review_gate, so no code moved, and a guard test lists the callers. The first lane fix dropped a stale open turn with no job number while Fox was busy; two existing evals caught it. The dashboard was not checked by eye and node evals were not run here.",
+  "branch": "claude/project-thread-yhmc9f-job-52",
+  "relates_to": ["estate/ops/command.py", "evals/deterministic/test_command_data.py", "evals/deterministic/test_gordon_gate.py", "docs/decisions/0227-hologram-shows-real-work.md"],
+  "lessons": [
+    {
+      "text": "When a review says a path has no turn markers, list every caller of the function with a grep and pin that list in a test, rather than adding markers to callers that are not real work.",
+      "evidence": "test_gordon_gate::test_every_real_review_runs_through_the_gate_that_writes_the_markers passes with exactly review_gate.py and the drill as callers.",
+      "source": "test_result",
+      "confidence": 0.6,
+      "relates_to": ["estate/runtime/review_gate.py", "estate/runtime/gordon/review.py"]
+    }
+  ]
+}

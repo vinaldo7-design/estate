@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a phone door: a narrow endpoint and a home-screen web app for chat, approvals and history only, on the Mac and localhost only, with decision record 0009 first.",
+  "changed": "Added estate/ops/phone.py: per-phone keys (alfred phone add, list, revoke) stored as SHA-256 in <home>/phones.json and checked in constant time, the last-50-turns history, the approvals listing, a chat that refuses slash commands, and approve or decline only. The dashboard handler matches every /phone/ path itself (_phone_get, _phone_post, PHONE_FILES) before any other route, and refuses a phone key sent to any other path with 403. chat_stream gained a source argument so phone turns are tagged phone. Added the app in estate/ops/static/phone/ (index.html, phone.js, phone.css, manifest.webmanifest, icon.svg) and 22 deterministic evals on a real local server.",
+  "outcome": "Committed on the branch, waiting for review. No integrations setting was added, so .env.example is untouched.",
+  "hard": "The first design handed the handler to phone.handle(self), and the dashboard route guard refused it: every route has to be matched inline in dashboard.py. The reviewer found that the history query returned the whole log when no owner message existed. The full suite then failed once because the decision record lacked the Why and Second choice headings.",
+  "before": {"passed": 2058, "failed": 0},
+  "after": {"passed": 2080, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/ops/phone.py", "estate/ops/dashboard.py", "evals/deterministic/test_phone.py", "docs/decisions/0009-phone-door.md", "estate/ops/static/phone/phone.js"],
+  "lessons": [
+    {"text": "A new dashboard route is matched inline in dashboard.py with literal paths, never by passing the handler to another module, and every path is pinned in test_dashboard_routes.py.",
+     "evidence": "make eval-changed failed test_dashboard_handlers_never_hand_off_self when do_GET called phone.handle(self); it passed once the matching moved into Handler methods and the paths were pinned.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_dashboard_routes.py", "estate/ops/dashboard.py"]},
+    {"text": "A decision record needs the headings Chosen, Why and Second choice, or the full suite fails.",
+     "evidence": "make eval failed test_every_decision_in_the_repo_says_what_why_and_what_came_second on 0009 until those headings were added.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_self_skills.py", "docs/decisions/"]}
+  ]
+}

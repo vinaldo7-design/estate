@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "asked": "the owner had Alfred send research requests to Donna around 00:38 SGT; when he asked her, she said she could not see them. Find where the handoff breaks and fix it. Then, approved in the thread: a request that hits its budget still files what it read, the budget grows in steps (60k, 120k, 200k ceiling) with a fifth kept back for writing, each raise logged, and he can ask Donna whether a request of Alfred's is done.",
+  "changed": "The handoff itself worked: Alfred's ask_oracle filed requests 9, 10 and 11, and her day service ran all three. The break was in peers._donna_desk, the context of a talk with her, which listed only requests for the owner's own asker id. It now lists the newest eight from every asker, each named with its status and the first sentence of any reason, and shows the newest filed report with who it was for. For the budget: turns.Turn gains material (what WebSearch and WebFetch returned) and capped; reader.read_in_steps reads to four fifths of each step's ceiling, and when reading is cut short runs a write-up turn with no tools over what was read, filed as a partial report; only when that finds nothing does the budget rise to the next step, carrying the reading in, logged to the estate log and the run's note. day.serve passes reader.STEPS, each capped by what is left of ORACLE_DAY_TOKENS, and every token counts against the day. desk.report marks a partial report. The phone page already listed Alfred's requests with status and an Open the report button (page._requests has no asker filter), so it was not changed. A pre-existing ruff error in test_command_holo_keeps_size.py (re.S) got its one-line fix so CI reaches the evals.",
+  "outcome": "Deterministic evals: 5,352 passed. New evals: test_requests_from_alfred_and_fox_are_on_her_desk_too, test_reading_cut_short_still_files_what_was_read, test_a_raised_step_carries_what_was_read, and the stopped-at-cap test now pins the six caps and the two logged raises.",
+  "hard": "A capped turn's reply is empty, so nothing it read survived; the write-up needs the tool outputs, which plan_route already passes to notify as 'tool' events. The write-up turn sees page text, so it stays a reader stage (wall 3): it has no tools, its hook refuses every call, and its reply is parsed into findings by code like any reader's. The stepped budget has run only against a fake runner.",
+  "relates_to": [
+    "estate/runtime/peers.py",
+    "estate/runtime/oracle/reader.py",
+    "estate/runtime/oracle/turns.py",
+    "estate/runtime/oracle/desk.py",
+    "estate/runtime/oracle/day.py",
+    "evals/deterministic/test_oracle_day.py",
+    "evals/deterministic/test_peers.py"
+  ],
+  "lessons": [
+    {
+      "text": "When an agent says it cannot see something, check what its prompt context selects before checking the pipeline: here every record was in the store and only the desk query filtered it out.",
+      "evidence": "Donna's desk on 15 Dec",
+      "source": "test_result",
+      "confidence": 0.8
+    }
+  ]
+}

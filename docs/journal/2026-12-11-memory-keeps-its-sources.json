@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner's memory brief: check what the stores do today, then build three things on them with no new machinery. Facts and lessons keep their source sentence, date, place and speaker; a superseded fact is retired with a pointer and a fact with a known end carries it; sorting checks each note against the chat rows and lessons and recipes cite their jobs. Also one function for the Memory health numbers.",
+  "changed": "Facts and waiting facts gained provenance columns by additive migration, update now replaces instead of editing in place, and file() returns the source fields and history. Consolidation grounds each proposed fact in the batch's chat rows: no source turn drops it, a contradicted value corrects it to the quoted sentence. Lessons and recipes gained a jobs column backfilled from their evidence lines. memory_health returns the five numbers read-only. The Memory page shows the source on the opened fact. Decision 0087 records what the code did before.",
+  "outcome": "Committed on the branch, not pushed. Built as slices on the build tree: four merged, and the consolidation slice came back twice, so it was built by hand along with the fixtures of the older evals. The grounding was checked on scripted summaries only; no real model output was run, and the Memory page was not opened in a browser.",
+  "hard": "The code has no nightly sorting: consolidation runs when a batch is due, so the check went there and no timer was added. A slice that is refused leaves no branch behind, so its work is lost and the retry starts from nothing. About forty-five older evals scripted facts that no scripted chat row said, and each fixture had to be made to say them. No run was taken before the change, so the before score is the last one recorded; the five failures before and after are the plan-route tests in test_fox.py that need a module this copy does not have. The workshop shell has no pytest on its path, so a failing test's name can only be read from the end of a whole make eval run.",
+  "before": {"passed": 3459, "failed": 5},
+  "after": {"passed": 3508, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/memory/consolidation.py", "estate/memory/semantic/store.py", "estate/db.py",
+                 "estate/runtime/selfmem.py", "estate/ops/memory_health.py",
+                 "evals/deterministic/test_consolidation_grounding.py",
+                 "docs/decisions/0087-memory-keeps-its-sources.md"],
+  "lessons": [
+    {"text": "A new filter in consolidation.kept_if_due that drops facts needs the fixtures of the older consolidation evals changed in the same slice, because their scripted facts are not said by their scripted chat rows.",
+     "evidence": "make eval on 2026-12-11 failed about forty-five tests across nine eval files after the grounding step was added, and passed once each fixture's rows said its facts.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/memory/consolidation.py", "evals/deterministic/test_consolidation.py", "evals/manifest_turn.py"]},
+    {"text": "A build_slices brief must list every doc and page sentence the slice makes false among its files, or the reviewer refuses the slice and its work is discarded.",
+     "evidence": "The consolidation slice of 2026-12-11 was refused for two stale sentences outside its file list, and nothing of it was left on any branch.",
+     "source": "review", "confidence": 0.6,
+     "relates_to": ["estate/runtime/tree.py"]}
+  ]
+}

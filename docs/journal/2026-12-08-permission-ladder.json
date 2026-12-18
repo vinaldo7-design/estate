@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a permission ladder on top of the approval queue, off by default, with promotion only proposed after 20 clean approvals over 14 days, capped classes that never run without asking, and first a guard so a foreign web page cannot POST to the dashboard.",
+  "changed": "Added estate/runtime/ladder.py (rungs off, read, draft, ask, earned per class of write in ladder.json, counts read from approvals.db), Gate.check in approvals.py for both routes, ALFRED_LADDER in Settings and the integrations registry, POST /api/ladder and a ladder panel on the Approvals page, and a dashboard POST guard that refuses a foreign Origin and any /api/ POST that is not JSON. The mic now sends base64 audio in JSON and Stop sends an empty JSON body. Decision 0006.",
+  "outcome": "Committed on the branch, waiting for review. .env.example is protected and was not regenerated, so it lacks ALFRED_LADDER until the owner runs the generator.",
+  "hard": "The reviewer found that the clean-approval count followed request ids, so a late decline on an old request did not reset it; it now follows the order verdicts were given, with a test. The status file's line cap forced a tighter paragraph.",
+  "before": {"passed": 1976, "failed": 0},
+  "after": {"passed": 2005, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/runtime/ladder.py", "estate/runtime/approvals.py", "estate/ops/dashboard.py",
+                 "evals/deterministic/test_ladder.py", "docs/decisions/0006-permission-ladder.md"],
+  "lessons": [
+    {"text": "Order a count of verdicts by when each verdict was given, not by request id, or a late decline on an old request is missed.",
+     "evidence": "The reviewer found it, and test_a_late_decline_on_an_old_request_still_resets passes after the fix in a make eval of 2005 passed.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/ladder.py"]}
+  ]
+}

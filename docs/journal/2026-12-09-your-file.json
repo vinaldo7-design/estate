@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Rank 7 of the owner's second-you list: your file. One place to see everything Alfred knows about the owner, grouped by topic, each fact with where it came from (episode, channel, origin), and buttons to confirm, correct and forget. Extend the Memory page if it is most of the way there; forget closes a fact bi-temporally, correct writes a new fact that supersedes the old, each action pinned by an eval.",
+  "changed": "The Memory page's Semantic tab became Your file, at the same address, rather than a second page. SqliteFactStore gained file() (open facts grouped by subject, newest first, each with source, origin, confirmed, learnt date and its episodes by date and channel, a damaged episode list read as none), confirm(), correct() (a new confirmed owner-corrected fact with the old one's episodes, the old one closed with superseded_by) and forget() (valid_to set, superseded_by NULL, no delete). collect() carries your_file; memory_action's update_fact and delete_fact became confirm_fact, correct_fact and forget_fact. History marks a forgotten fact. views.js, memory.js, the network-caller table, getting-started, tour, static README and decision 0056.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/memory/semantic/store.py", "estate/ops/dashboard.py", "estate/ops/static/js/views.js", "estate/ops/static/js/memory.js", "estate/ops/static/js/ui.js", "estate/ops/static/README.md", "evals/deterministic/test_your_file.py", "evals/deterministic/test_dashboard_background_header.py", "docs/decisions/0056-your-file.md", "docs/getting-started.md", "docs/tour.md"],
+  "hard": "Little: the existing tab and the bi-temporal columns already held what the buttons needed. The tests were written first and seen to fail, as the playbook asks.",
+  "retro": "The reviewer found that one malformed episode_ids value in an old row would have broken the whole dashboard payload, that the correct editor escaped only the less-than sign so a fact with an ampersand entity changed on save, and a tour line still saying edit or delete; all fixed, the first with a test. No browser test ran, and nothing ran against real data. The manage_memory tool still edits in place and deletes outright.",
+  "lessons": [],
+  "before": {"passed": 2904, "failed": 0},
+  "after": {"passed": 2915, "failed": 0}
+}

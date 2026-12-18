@@ -1,0 +1,235 @@
+/* The Estate, step 2 of 7: the Command page (decision 0088). views/command.js
+   draws it; every class starts with cm-.
+
+   One colour family, from design/estate.css: pale ice on near-black, Alfred
+   white, Fox the darker blue. Red is the two dots on the canvas, drawn by
+   views/command-estate.js, and appears nowhere here. Square panels with corner
+   ticks. The board is 1440 x 900: columns 470, flexible and 372 design pixels,
+   and --estate-px scales them down to a 13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, so the rules below keep to the shared tokens
+   (evals/deterministic/test_design_system.py) and still scale with the board.
+   evals/deterministic/test_command_page.py pins this file. */
+
+.cm-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --cm-chrome:calc(96 * var(--estate-px));
+  --cm-tick:calc(10 * var(--estate-px));
+  --cm-c:var(--estate-ink);
+  display:grid;
+  grid-template-columns:minmax(calc(282 * var(--estate-px)),1.2fr) minmax(calc(280 * var(--estate-px)),1.6fr) minmax(calc(223 * var(--estate-px)),0.93fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--cm-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.cm-page [hidden]{display:none}
+
+/* who: Alfred white, Fox the darker blue, Donna the line tone, Gordon muted */
+.cm-page [data-agent="alfred"],.cm-page [data-from="alfred"]{--cm-c:var(--estate-alfred)}
+.cm-page [data-agent="fox"],.cm-page [data-from="fox"]{--cm-c:var(--estate-fox)}
+.cm-page [data-agent="oracle"],.cm-page [data-from="oracle"]{--cm-c:var(--estate-line)}
+.cm-page [data-agent="gordon"],.cm-page [data-from="gordon"]{--cm-c:var(--estate-muted)}
+.cm-page [data-agent="you"],.cm-page [data-from="you"]{--cm-c:var(--estate-highlight)}
+
+.cm-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the three columns ---------------------------------------------------- */
+.cm-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+.cm-mid{overflow:hidden}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.cm-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.cm-mod::before,.cm-mod::after{content:"";position:absolute;width:var(--cm-tick);height:var(--cm-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.cm-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.cm-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+
+.cm-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.cm-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--estate-ink)}
+.cm-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.cm-cap{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.cm-sub{color:var(--estate-dim);font-size:var(--text-xs)}
+.cm-num{font-family:var(--face-display);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;
+  color:var(--estate-ink)}
+.cm-empty,.cm-note,.cm-next,.cm-hint{margin:0;color:var(--estate-muted);font-size:var(--text-xs)}
+.cm-who{font-family:var(--face-display);font-weight:var(--font-weight-medium);color:var(--cm-c);
+  letter-spacing:var(--tracking-display)}
+.cm-time{color:var(--estate-dim);font-variant-numeric:tabular-nums;font-size:var(--text-xs)}
+.cm-arrow,.cm-to{color:var(--estate-muted)}
+
+/* ---- the Estate --------------------------------------------------------- */
+/* The hologram keeps its natural height (decision 0228): the canvas sizes itself
+   from its width, so the waiting list below gives way, never this panel. */
+.cm-estate{flex:0 0 auto;display:flex;flex-direction:column}
+.cm-canvas{display:block;margin:0 auto;max-height:calc(395 * var(--estate-px));min-height:0}
+
+/* ---- lists ------------------------------------------------------------------ */
+.cm-list,.cm-lines,.cm-split,.cm-steps{list-style:none;margin:0;padding:0}
+.cm-list{display:flex;flex-direction:column;gap:var(--space-2);max-height:calc(220 * var(--estate-px));overflow-y:auto}
+/* Waiting for you takes the height left in the column and scrolls inside it,
+   down to about two cards; past that the column scrolls (decision 0228). */
+.cm-mod[data-part="waiting"]:not([hidden]){flex:1 1 auto;min-height:calc(270 * var(--estate-px));
+  display:flex;flex-direction:column}
+.cm-mod[data-part="waiting"] .cm-list{flex:1 1 auto;min-height:0;max-height:none}
+.cm-req{padding:0 0 var(--space-2);border-bottom:1px solid var(--estate-rule-soft)}
+.cm-req:last-child{border-bottom:0}
+.cm-rt{display:flex;flex-wrap:wrap;align-items:baseline;gap:calc(var(--spacing) * 1.5)}
+.cm-text{margin:calc(var(--spacing) * 0.5) 0 0;color:var(--estate-ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.cm-md{white-space:normal}
+.cm-md > :first-child{margin-top:0}
+.cm-md p,.cm-md ul,.cm-md ol{margin:calc(var(--spacing) * 0.5) 0 0}
+.cm-md h1,.cm-md h2,.cm-md h3,.cm-md h4{margin:calc(var(--spacing) * 1) 0 0;font-size:var(--text-sm);color:var(--estate-highlight)}
+.cm-fold summary{cursor:pointer;list-style-position:inside}
+.cm-fold summary::after{content:" (open the whole report)";color:var(--estate-dim)}
+.cm-fold[open] summary::after{content:" (fold)"}
+
+/* ---- buttons: square, and Approve the one filled one ------------------------- */
+.cm-page button,.cm-page input,.cm-page select{border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);
+  color:var(--estate-ink);background:transparent;border:1px solid var(--estate-rule)}
+.cm-verdict{display:flex;gap:var(--space-2);margin:var(--space-2) 0 0}
+.cm-bt{padding:calc(var(--spacing) * 1) var(--space-3);cursor:pointer;line-height:1;
+  transition:border-color var(--motion-fast) var(--motion-ease),color var(--motion-fast) var(--motion-ease)}
+.cm-bt:hover:not(:disabled){border-color:var(--estate-line)}
+.cm-page .cm-approve{background:var(--estate-highlight);color:var(--estate-on-fill);border-color:var(--estate-highlight);
+  font-weight:var(--font-weight-medium)}
+.cm-page .cm-approve:hover:not(:disabled){background:var(--estate-alfred)}
+.cm-page .cm-approve:disabled{background:var(--estate-rule-soft);color:var(--estate-dim);border-color:var(--estate-rule-soft)}
+.cm-page button:disabled{color:var(--estate-dim);border-color:var(--estate-rule-soft);cursor:default}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.cm-page button:focus-visible,.cm-page input:focus-visible,.cm-page :focus-visible{
+  outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* ---- tokens and cost ------------------------------------------------------ */
+.cm-trio,.cm-quad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.cm-quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cm-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5);min-width:0}
+.cm-stat .cm-num{font-size:var(--text-lg);line-height:1}
+.cm-split{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1.5);margin:var(--space-3) 0 0}
+.cm-split-row{display:grid;grid-template-columns:calc(64 * var(--estate-px)) minmax(0,1fr) auto;align-items:center;gap:var(--space-2)}
+.cm-split-bar{display:block;height:calc(4 * var(--estate-px));background:var(--estate-rule-soft)}
+.cm-split-bar i{display:block;height:100%;width:var(--w);background:var(--cm-c)}
+
+/* ---- the channel ------------------------------------------------------------ */
+.cm-channel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.cm-log{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
+  padding:0 var(--space-2) 0 0;border-top:1px solid var(--estate-rule-soft)}
+.cm-lines{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) 0}
+.cm-line{border-left:2px solid var(--cm-c);padding:0 0 0 var(--space-3)}
+.cm-aside{margin:0 0 0 var(--space-8);padding:var(--spacing) var(--space-3);border:1px solid var(--estate-rule-soft);
+  border-left:2px solid var(--cm-c);background:var(--estate-sheen);font-size:var(--text-xs)}
+/* a side line is one line until opened: the text gives way with an ellipsis */
+.cm-side-line{display:flex;align-items:baseline;gap:calc(var(--spacing) * 1.5);white-space:nowrap;cursor:pointer;min-width:0}
+.cm-side-text{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--estate-muted)}
+.cm-side[open] .cm-side-text{visibility:hidden}
+.cm-only{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing);margin:0 0 var(--space-2);
+  color:var(--estate-muted);font-size:var(--text-xs);cursor:pointer}
+.cm-only-box{margin:0;accent-color:var(--estate-highlight)}
+.cm-why{color:var(--estate-muted);font-size:var(--text-xs);font-style:italic}
+.cm-said{margin:var(--space-2) 0 0;font-size:var(--text-xs);white-space:pre-wrap;max-height:calc(120 * var(--estate-px));overflow:auto}
+.cm-tag{color:var(--estate-line);font-size:var(--text-2xs);letter-spacing:var(--tracking-display);
+  border:1px solid var(--estate-rule-soft);padding:0 calc(var(--spacing) * 1.5);line-height:var(--leading-snug)}
+.cm-inline{margin:var(--space-2) 0 0;padding:var(--space-2) var(--space-3);border:1px solid var(--estate-rule)}
+
+/* the switcher wraps on a narrow board; the talk-model picker is views/talkpick.css */
+.cm-talk{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin:var(--space-3) 0 0}
+.cm-switch{display:flex;flex-wrap:wrap;gap:var(--spacing)}
+.cm-page .cm-pick{padding:var(--spacing) var(--space-2);cursor:pointer;color:var(--estate-muted)}
+.cm-page .cm-pick:hover{border-color:var(--estate-line)}
+.cm-page .cm-pick[aria-pressed="true"]{color:var(--cm-c);border-color:var(--cm-c);background:var(--estate-sheen)}
+
+.cm-ask{display:flex;gap:var(--space-2);align-items:stretch;margin:var(--space-2) 0 0}
+.cm-page .cm-chip{display:flex;align-items:baseline;gap:calc(var(--spacing) * 1.5);flex-shrink:0;max-width:45%;
+  overflow:hidden;white-space:nowrap;padding:var(--space-2) var(--space-3);cursor:pointer;
+  border-color:var(--estate-rule);transition:border-color var(--motion-fast) var(--motion-ease)}
+.cm-page .cm-chip:hover{border-color:var(--estate-line)}
+.cm-page .cm-cmd{flex:1 1 auto;min-width:0;padding:var(--space-2) var(--space-3);font-size:var(--text-base);
+  background:color-mix(in srgb,var(--estate-ground-colour) 60%,transparent)}
+.cm-cmd::placeholder{color:var(--estate-dim)}
+.cm-send{flex-shrink:0}
+.cm-hint{margin:var(--space-2) 0 0}
+
+/* ---- tokens by hour --------------------------------------------------------- */
+.cm-leg{display:inline-flex;align-items:center;gap:var(--spacing);margin:0 0 0 var(--space-2)}
+.cm-leg::before{content:"";width:calc(8 * var(--estate-px));height:calc(8 * var(--estate-px));background:var(--cm-c)}
+.cm-bars{display:flex;align-items:stretch;gap:calc(var(--spacing) * 0.5);height:calc(96 * var(--estate-px))}
+.cm-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+.cm-stack{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
+  border-bottom:1px solid var(--estate-rule)}
+.cm-stack i{display:block;height:var(--h)}
+.cm-bar-alfred{background:var(--estate-alfred)}
+.cm-bar-fox{background:var(--estate-fox)}
+.cm-hour{height:calc(12 * var(--estate-px));font-size:var(--text-2xs);color:var(--estate-dim);text-align:center;line-height:1}
+
+/* ---- Fox's pipeline --------------------------------------------------------- */
+.cm-job{margin:var(--space-3) 0 0}
+.cm-job-title{margin:0 0 var(--space-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--spacing) * 0.5)}
+.cm-step{display:flex;flex-direction:column;gap:var(--spacing);color:var(--estate-dim);font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-label);text-transform:uppercase}
+.cm-step i{display:block;height:calc(4 * var(--estate-px));background:var(--estate-rule-soft)}
+.cm-done i{background:var(--estate-fox)}
+.cm-now{color:var(--estate-ink)}
+.cm-now i{background:var(--estate-highlight)}
+
+/* ---- the next 24 hours ------------------------------------------------------ */
+.cm-day{display:flex;flex-direction:column;gap:calc(var(--spacing) * 1.5)}
+.cm-dayrow{display:grid;grid-template-columns:calc(52 * var(--estate-px)) minmax(0,1fr);align-items:center;gap:var(--space-2)}
+.cm-dayrow .cm-who{font-size:var(--text-2xs)}
+.cm-track{position:relative;height:calc(12 * var(--estate-px));border-bottom:1px solid var(--estate-rule-soft)}
+.cm-quiet{position:absolute;top:0;bottom:0;left:var(--x);width:var(--w);background:var(--estate-rule-soft)}
+.cm-ev{position:absolute;top:calc(2 * var(--estate-px));bottom:calc(2 * var(--estate-px));left:var(--x);width:var(--w);
+  min-width:calc(3 * var(--estate-px));background:var(--cm-c)}
+.cm-tick{width:calc(3 * var(--estate-px))}
+.cm-dayticks{position:relative;height:calc(12 * var(--estate-px))}
+.cm-dayclock{position:absolute;left:var(--x);transform:translateX(-50%);font-size:var(--text-2xs);color:var(--estate-dim);line-height:1}
+.cm-dayclock:first-child{transform:none}
+.cm-dayclock:last-child{transform:translateX(-100%)}
+
+/* ---- the Studio ------------------------------------------------------------- */
+.cm-meter{display:grid;grid-template-columns:calc(76 * var(--estate-px)) minmax(0,1fr) calc(40 * var(--estate-px));
+  align-items:center;gap:var(--space-2);margin:0 0 calc(var(--spacing) * 1.5)}
+.cm-meter .cm-num{text-align:right;font-size:var(--text-xs)}
+.cm-segs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:calc(var(--spacing) * 0.5);height:calc(8 * var(--estate-px))}
+.cm-segs i{display:block;background:var(--estate-rule-soft)}
+.cm-segs i.cm-lit{background:var(--estate-line)}
+.cm-pressure{margin:0 0 calc(var(--spacing) * 1.5);text-align:right;font-size:var(--text-xs);color:var(--estate-dim)}
+.cm-pressure.cm-strained{color:var(--estate-ink);font-weight:var(--font-weight-medium)}
+.cm-live{margin:var(--space-2) 0 0}
+.cm-loaded{display:grid;grid-template-columns:calc(76 * var(--estate-px)) minmax(0,1fr) auto;
+  align-items:baseline;gap:var(--space-2);font-size:var(--text-xs)}
+.cm-cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-flags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-2) 0 0}
+.cm-onoff{padding:0 calc(var(--spacing) * 1.5);border:1px solid var(--estate-rule-soft);color:var(--estate-dim);font-size:var(--text-xs)}
+.cm-onoff.cm-on{color:var(--estate-ink);border-color:var(--estate-rule)}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .cm-page,.cm-page *,.cm-page *::before,.cm-page *::after{animation:none !important;transition:none !important}
+}

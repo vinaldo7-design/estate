@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrades, turn 5 of 11: the model call and routing. Retry with backoff and a one-size fallback, effort by size on the plan route, one model per turn pinned by an eval, escalation on more signals, routing reasons with a route-replay listing, and a hard token and time budget per turn.",
+  "changed": "estate/runtime/model_retry.py wraps the API route's client; model_router gains EFFORT, EffortClient, two new signals and the own and alone fields; estate/ops/route_replay.py and make route-replay list the ledger; estate/runtime/budget.py stops a turn between steps; the receipt gains a retry key; app.py wires all of it without touching the loop or the plan route.",
+  "outcome": "Committed on the branch in six feature commits plus one of review fixes and docs, waiting for review. The reviewer found no blocker; it caught the token budget adding up a resent prompt each step, which would have stopped long healthy turns, and a retry backoff that ignored Stop. Both fixed with evals.",
+  "hard": "The loop and the plan route are protected, so every change had to sit around them: retry as a client wrapper, effort through the query's options, the budget as a BaseException from the observer like the Stop button, and a plan turn's stopped reply rewritten after the fact.",
+  "before": {"passed": 2289, "failed": 0},
+  "after": {"passed": 2327, "failed": 0},
+  "measurements": {
+    "overloads_recovered": {"before": "0 of 3", "after": "3 of 3"},
+    "sizes_with_effort": {"before": 0, "after": 3},
+    "router_calls_per_turn": {"before": 1, "after": 1},
+    "escalation_signals": {"before": 3, "after": 5},
+    "ledger_fields_for_other_choice": {"before": 0, "after": 2},
+    "turn_budgets": {"before": 1, "after": 3}
+  },
+  "branch": "alfred/scoreboard",
+  "commit": "4815a90",
+  "relates_to": [
+    "estate/runtime/model_retry.py",
+    "estate/runtime/model_router.py",
+    "estate/runtime/budget.py",
+    "estate/ops/route_replay.py",
+    "estate/ops/receipt.py",
+    "estate/app.py",
+    "docs/decisions/0016-model-call-and-routing.md"
+  ],
+  "lessons": [
+    {"text": "Give a new decision record its Chosen, Why and Second choice headings when it is first written, because test_self_skills rejects any record without them.",
+     "evidence": "test_every_decision_in_the_repo_says_what_why_and_what_came_second failed on 0016 in the first whole-suite run, after the record had already been committed with Spec and Why this design headings.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["docs/decisions/", "evals/deterministic/test_self_skills.py"]}
+  ]
+}

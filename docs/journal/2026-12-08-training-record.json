@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a training record: one episode per turn in the chat fine-tuning format with every model call and tool call whole, the owner's verdicts as labels, a source tag on each tool result, a cleaned export, and everything the plan route's SDK exposes.",
+  "changed": "Added estate/ops/corpus.py, which writes one episode per turn to the corpus folder in Alfred's home, with labels in their own append-only file and a source and third_party tag on each tool call. Added estate/ops/corpus_export.py and the alfred corpus export command. app.py hands the loop and the plan route a client that passes everything through and keeps a copy. The dashboard got POST /api/corpus/label, GET /api/corpus/thumbs and two buttons under each reply.",
+  "outcome": "Five commits on the branch, one per part, each with make eval and make lint green, waiting for review. No protected file was changed. No live turn has written an episode yet, and the two buttons have not been opened in a browser.",
+  "hard": "Alfred has no approve, decline, edit or undo control, so those four verdicts are accepted by the store and the route and nothing sends them. The plan route's record was tested against stand-ins for the SDK's classes, not a live SDK session, so the list of what the SDK hides in decision 0002 is unverified. The export replaces only names Alfred already knows.",
+  "before": {"passed": 1839, "failed": 0},
+  "after": {"passed": 1877, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "699cecf",
+  "relates_to": [
+    "estate/ops/corpus.py",
+    "estate/ops/corpus_export.py",
+    "estate/app.py",
+    "estate/ops/dashboard.py",
+    "estate/ops/static/js/render.js",
+    "docs/decisions/0002-training-record.md",
+    "evals/deterministic/test_corpus_episode.py",
+    "evals/deterministic/test_corpus_labels.py",
+    "evals/deterministic/test_corpus_tags.py",
+    "evals/deterministic/test_corpus_export.py",
+    "evals/deterministic/test_corpus_plan.py"
+  ],
+  "lessons": [
+    {
+      "text": "Declare a new fetch or postJSON call site in NETWORK_CALLERS in test_dashboard_background_header.py in the same change that adds it to the dashboard JavaScript.",
+      "evidence": "make eval went from 0 failures to 1 (test_every_network_call_site_in_the_dashboard_is_declared) when loadThumbs and giveThumb were added to render.js, and back to 0 once both were declared, at commit ebe0122.",
+      "source": "test_result",
+      "confidence": 0.9,
+      "relates_to": ["evals/deterministic/test_dashboard_background_header.py", "estate/ops/static/js/render.js"]
+    },
+    {
+      "text": "Pin the exact cleaned text in an export eval, because a pattern that reads one word too many only shows up as a wrong placeholder.",
+      "evidence": "test_a_name_is_known_from_memory_the_names_file_and_the_episode_itself failed because the display-name pattern took the word ending the sentence before a name as part of the name; it passed once the full stop was removed from the pattern, at commit 699cecf.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": ["estate/ops/corpus_export.py", "evals/deterministic/test_corpus_export.py"]
+    }
+  ]
+}

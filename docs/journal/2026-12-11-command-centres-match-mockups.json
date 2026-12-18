@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner said the four command centres did not look like the approved mockups (Alfred C1, Fox, Donna and Gordon C2), the in-depth pages could not be found, and Call on the desktop dashboard flickered and never connected.",
+  "changed": "Restyled the shared command-centre shell to the mockups: page title hidden, the agent's name large with the room tag, his line under it, Command and In depth tabs and a bracketed Call in the head; the mockups' type scale (16 px text, 40 px names, wide tracking); the composer as drawn (Quick row of slash buttons, labelled input, model chip as 'Opus 5.5', small Call, filled Send); bigger workbench tabs with a filled active tab in Fox's, Donna's and Gordon's rooms; Gordon's verdict head large; the Manor's waiting merges read 'Fox, job 25: your merge, PR 121' instead of raw JSON; the in-depth page links back to Command; the room links in the top bar no longer get cut off. A Call that fails now says why on the page. On the Studio, the voice extra was missing from the venv after the folder move, which was why Call never connected; it is installed again.",
+  "outcome": "PR open for the owner's ship. 4848 deterministic evals pass.",
+  "hard": "The Call failure was invisible: call.js reports through the dock's placeholder, and the centre page hides the dock, so the frame appeared and vanished with no reason shown.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/ops/static/views/centre.js",
+    "estate/ops/static/views/centre.css",
+    "estate/ops/centre_manor.py",
+    "estate/ops/static/js/main.js",
+    "estate/ops/static/views/indepth.js",
+    "evals/deterministic/test_centre_mockups.py"
+  ],
+  "lessons": [
+    {
+      "text": "A page that hides the dock must show call and mic errors itself; micHint only writes to the dock.",
+      "evidence": "POST /api/voice/stream {warm:true} answered off: voice extra not installed, and the centre page showed nothing.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": [
+        "estate/ops/static/js/call.js",
+        "estate/ops/static/views/centre.js"
+      ]
+    },
+    {
+      "text": "After moving the checkout, check the venv still has every extra in use (uv sync drops extras not named).",
+      "evidence": "parakeet_mlx, onnxruntime and numpy were missing from ~/code/estate/.venv on 11 Dec.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": [
+        "pyproject.toml"
+      ]
+    }
+  ]
+}

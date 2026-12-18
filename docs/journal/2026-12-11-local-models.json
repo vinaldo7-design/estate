@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked whether a model running on the Studio could be Fox's cheapest rung and take basic agent jobs, first Ornith, then Qwen.",
+  "changed": "Written by Claude Code, not Fox. No code changed: the experiment and its results are in docs/reports/2026-12-11-local-models.md.",
+  "outcome": "Qwen 27B passed 3 of 3 coding slices at 59 tok/s and beat Haiku on memory extraction; Ornith passed 3 of 7 at 107 tok/s. Draft PR for the owner's ship.",
+  "branch": "claude/project-thread-61mnfi-local-models",
+  "relates_to": ["docs/reports/2026-12-11-local-models.md"],
+  "lessons": [
+    {"text": "On the Studio, Qwen 27B in 8-bit MLX passed every coding slice tried and beat Haiku on memory extraction, so it is the local model to try first.",
+     "evidence": "3 of 3 slices passed (Ornith 3 of 7); memory extraction acceptable 3 of 5 and better than Haiku on 5 of 5.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["docs/reports/2026-12-11-local-models.md"]}
+  ]
+}

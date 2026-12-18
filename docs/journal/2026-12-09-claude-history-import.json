@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for `alfred import claude <path>`: Claude Code memory files, the claude.ai export zip and Claude Code transcripts into Alfred's memory, a dry run unless --apply, only the owner's own words read, secrets skipped, idempotent, tested on fixtures only.",
+  "changed": "New estate/ops/claude_import.py reads all three sources by what the path is, writes each conversation as an episode on channel claude-import with facts the summariser proposes from the owner's messages only, turns memory files of type user (or not about Alfred) into owner facts, and records every item in a new `imported` table in state.db. `alfred import` is wired in __main__.py and docs/commands.md. Decision 0045 records the design.",
+  "outcome": "Committed on the branch, not run on real data. The dry run writes nothing; a second --apply adds nothing and makes no model call; a failed summariser call is retried next run. make eval passed.",
+  "files": ["estate/ops/claude_import.py", "estate/db.py", "estate/__main__.py", "docs/commands.md", "docs/decisions/0045-claude-history-import.md", "evals/deterministic/test_claude_import.py", "evals/fixtures/claude_import/"],
+  "hard": "Deciding where a memory file belongs: a note of type user can name Alfred and still be about the owner (how he wants to be addressed), so the type is checked before the Alfred test. The workshop cannot write a binary file, so the fixture zip is built by the eval from the committed conversations.json.",
+  "retro": "The design took the reading time: consolidation's kept_if_due reads chat_log, so its prompt and filters were reused but not the function. The first lint run failed on three style rules (TRY004, ISC004). The reviewer found that Claude Code writes its compaction summaries as user lines, so Claude's words would have reached the summariser; my fixture was written from memory of the format, not from a list of every line kind. It also found the episode and its import mark were committed apart, a secret check missing on titles and episode text, and an unbounded zip read. All were fixed with tests, at the cost of a second full run.",
+  "lessons": [
+    {"text": "Before parsing another tool's file format, list every kind of line it writes in the owner's role, and give the fixture one of each.",
+     "evidence": "The reviewer found isCompactSummary lines, written in the user role by Claude, passed the first transcript filter; decision 0045 added them to _NOT_HIS with a fixture line.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/claude_import.py", "evals/fixtures/claude_import/"]}
+  ],
+  "before": {"passed": 2896, "failed": 0},
+  "after": {"passed": 2910, "failed": 0}
+}

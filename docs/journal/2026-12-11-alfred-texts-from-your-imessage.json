@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for Alfred to read his iMessages and text from his own account, opening each message with Alfred here, with each send approved.",
+  "changed": "Built by Claude Code, not Fox (decision 0172). Added send_imessage (osascript, words passed as arguments, Alfred here added by code, a capped Messages-class write), the imessage_mentions scheduler check, and gmail_setup, imessage_setup and whatsapp_setup tools that name the owner's setup step when a reader cannot run.",
+  "outcome": "Draft PR on branch claude/project-thread-vmgszg-imessage, waiting for the owner's merge. 4630 deterministic evals pass; no real send has been made.",
+  "hard": "The tool table, the corpus sources, the write table and Alfred's config hash are all pinned, so one new tool touched five evals; approvals.py sat 8 lines under the 800-line cap.",
+  "branch": "claude/project-thread-vmgszg-imessage",
+  "relates_to": ["estate/tools/imessage.py", "estate/tools/__init__.py", "estate/runtime/approvals.py", "estate/runtime/scheduler.py", "estate/runtime/ladder.py", "evals/deterministic/test_imessage_send.py", "docs/decisions/0172-alfred-texts-from-your-imessage.md"],
+  "lessons": [
+    {"text": "When a reader cannot run, register a setup tool that names the owner's step, or the model invents a reason such as a missing build.",
+     "evidence": "Asked about mail and iMessage with no tools, Alfred said Fox had to build them; the setup tools now return the real step.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/tools/__init__.py"]}
+  ]
+}

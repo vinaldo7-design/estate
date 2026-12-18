@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner asked to ship jobs 95 and 96 as one job (job 98), closing the two gaps Gordon left open: CI findings that point at the failed check, and one headline for every non-merge card.",
+  "changed": "review_gate._ci_findings takes the PR number: a CI finding's where is the check, expected says that check passes, and check is gh pr checks with the PR number. approvals.summary returns card_headline's headline for every non-merge card; the old line is approvals.detail, which the queue stores and the spoken ask reads. The phone Files card opens with the headline, then the reason, then the quote. Decisions 0272 and 0273 updated; earlier evals that pinned the old line now call approvals.detail.",
+  "outcome": "Committed on the branch with jobs 95 and 96 combined, waiting for the blind review and the owner's ship.",
+  "hard": "Several earlier evals pinned approvals.summary's old line, so the old body moved to approvals.detail rather than being rewritten.",
+  "branch": "claude/project-thread-yhmc9f-job-98",
+  "relates_to": ["estate/runtime/review_gate.py", "estate/runtime/approvals.py", "estate/ops/static/phone/phone.js", "evals/deterministic/test_gordon_decision.py", "evals/deterministic/test_separation_of_duties.py", "docs/decisions/0272-gordon-verdict-one-record.md", "docs/decisions/0273-separation-of-duties-and-plain-cards.md"]
+}

@@ -1,0 +1,390 @@
+/* Design tokens: the "Sonar" instrument panel (decision 0024).
+
+   Every colour, face, size and duration the dashboard draws comes from this
+   file and type.css. style.css and views/ledger.css hold no values of their
+   own, so a redesign is a change to design/ alone.
+
+   The dark theme is the default: index.html asks for it until the reader
+   picks another. The light theme applies when the reader picks it, or picks
+   "system" (no data-theme attribute) on a machine set to light.
+
+   Colour carries two separate meanings, and their hues never overlap:
+     --block-<type>   one hue per kind of prompt block, the same in every view
+     --ok --warn --bad --blocked   a state, drawn as an outline or a hatch
+   evals/deterministic/test_block_palette.py reads these values and fails when
+   two neighbouring block hues, or a block hue and a state hue, come too close
+   for a reader with protanopia or deuteranopia.
+
+   The three faces are local files in design/fonts/, served from
+   /static/design/fonts/ and never from the network: Barlow Condensed for
+   titles, IBM Plex Sans for prose, IBM Plex Mono for every number. Each is
+   under the SIL Open Font License 1.1, with its licence beside the files
+   (ibm-plex.LICENSE.txt covers both Plex families). */
+
+/* Barlow Condensed: static 500, 600, 700, 800. The outer files take a range,
+   so a lighter weight (400) gets 500 and a heavier one (900) gets 800. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/static/design/fonts/barlow-condensed-500.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/static/design/fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/static/design/fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/static/design/fonts/barlow-condensed-800.woff2") format("woff2");
+  font-weight: 800 900;
+  font-display: swap;
+}
+/* IBM Plex Sans: one variable file, 100 to 700; 800 asks for 700. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/static/design/fonts/ibm-plex-sans.woff2") format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+/* IBM Plex Mono: static 400, 500, 700. Below 400 gets 400, 600 gets 700
+   (the browser's rule for a missing heavier weight), 800 and up get 700. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/static/design/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 100 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/static/design/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/static/design/fonts/ibm-plex-mono-700.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+/* ---- dark (the default) ---- */
+:root,
+[data-theme="dark"] {
+  --surface-bg: #000000;
+  --text-ink: #DCEBF5;
+  --surface-paper: color-mix(in srgb, var(--text-ink) 4%, var(--surface-bg));
+  --surface-raised: color-mix(in srgb, var(--text-ink) 8%, var(--surface-bg));
+  --surface-sunk: color-mix(in srgb, var(--text-ink) 13%, var(--surface-bg));
+  --rule: color-mix(in srgb, var(--accent) 22%, transparent);
+  --rule-hard: color-mix(in srgb, var(--accent) 55%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-ink) 80%, var(--surface-bg));
+  --text-faint: color-mix(in srgb, var(--text-ink) 58%, var(--surface-bg));
+  --accent: #7CCBFF;
+  --accent-fg: #C9ECFF;
+  --accent-ink: #00131F;
+  --accent-hover: #A6DCFF;
+  --accent-active: #5BB6F0;
+  /* Approve and a lesson's Confirm, and nothing else (decision 0024). */
+  --approve: #C29A5B;
+  --ok: #6FE3D0;
+  --warn: #E9EE8A;
+  --bad: #FF4438;
+  --blocked: #5E6B76;
+  --block-tools: #3D5677;
+  --block-soul: #D6B36A;
+  --block-system_other: #7A6E5E;
+  --block-fact: #6CCFE8;
+  --block-episode: #34A892;
+  --block-skill: #BE52A8;
+  --block-brain: #A79CF2;
+  --block-history: #4D62D6;
+  --block-user: #E4EEF5;
+  --block-assistant_text: #B2DC8C;
+  --block-tool_use: #A85A1C;
+  --block-tool_result: #6B3226;
+  --block-thinking: var(--text-faint);
+  /* Sonar: a black ground under a 24px grid at 4.5% of the accent. Dense
+     pages take --ground-dense, the same black with no grid. */
+  --ground:
+    linear-gradient(rgb(124 203 255 / 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(124 203 255 / 0.045) 1px, transparent 1px) 0 0 / 24px 24px,
+    #000000;
+  --ground-dense: #000000;
+  --plate: linear-gradient(180deg, rgb(124 203 255 / 0.04) 0%, rgb(124 203 255 / 0.015) 100%);
+  --plate-deep: linear-gradient(180deg, rgb(0 0 0 / 0.60) 0%, rgb(0 0 0 / 0.35) 100%);
+  --plate-edge: rgb(124 203 255 / 0.22);
+  --veil: rgb(0 0 0 / 0.92);
+  --grid-line: rgb(124 203 255 / 0.07);
+  --grid-line-major: rgb(124 203 255 / 0.16);
+  --hatch: rgb(0 0 0 / 0.55);
+  --glow-accent: 0 0 0 1px rgb(124 203 255 / 0.55), 0 0 22px rgb(124 203 255 / 0.28);
+  --glow-select: 0 0 0 1px rgb(220 235 245 / 0.95), 0 0 18px rgb(220 235 245 / 0.38);
+  --glow-live: 0 0 0 1px rgb(124 203 255 / 0.8), 0 0 28px rgb(124 203 255 / 0.5);
+  --shadow-lg: 0 -18px 48px rgb(0 0 0 / 0.55);
+  --scrim: rgb(0 0 0 / 0.60);
+  --scrollbar-thumb: color-mix(in srgb, var(--text-ink) 30%, var(--surface-bg));
+  --disabled-fg: color-mix(in srgb, var(--text-ink) 42%, var(--surface-bg));
+  --disabled-edge: color-mix(in srgb, var(--text-ink) 14%, transparent);
+  --chart-1: var(--accent);
+  --chart-2: color-mix(in srgb, var(--accent) 78%, var(--surface-bg));
+  --chart-3: color-mix(in srgb, var(--accent) 58%, var(--surface-bg));
+  --chart-4: color-mix(in srgb, var(--accent) 40%, var(--surface-bg));
+  --chart-5: color-mix(in srgb, var(--accent) 24%, var(--surface-bg));
+  /* Interchange: one colour per line on the route map (--route-9 is "other"). */
+  --route-1: #E0566E;
+  --route-2: #4C8FE0;
+  --route-3: #DCC25A;
+  --route-4: #4FC99A;
+  --route-5: #D27BC8;
+  --route-6: #9F8AE6;
+  --route-7: #E0965A;
+  --route-8: #6CCBE6;
+  --route-9: color-mix(in srgb, var(--text-ink) 48%, var(--surface-bg));
+  color-scheme: dark;
+}
+
+/* ---- light: chosen, or "system" on a light machine ---- */
+[data-theme="light"] {
+  --surface-bg: #EDF1EE;
+  --text-ink: #0B1416;
+  --surface-paper: color-mix(in srgb, var(--text-ink) 4%, var(--surface-bg));
+  --surface-raised: color-mix(in srgb, var(--text-ink) 8%, var(--surface-bg));
+  --surface-sunk: color-mix(in srgb, var(--text-ink) 13%, var(--surface-bg));
+  --rule: color-mix(in srgb, var(--text-ink) 18%, transparent);
+  --rule-hard: color-mix(in srgb, var(--text-ink) 42%, transparent);
+  --text-muted: color-mix(in srgb, var(--text-ink) 82%, var(--surface-bg));
+  --text-faint: color-mix(in srgb, var(--text-ink) 64%, var(--surface-bg));
+  --accent: #1F6FAE;
+  --accent-fg: #12598F;
+  --accent-ink: #FFFFFF;
+  --accent-hover: #1A639B;
+  --accent-active: #145385;
+  --approve: #8A6526;
+  --ground-dense: #EDF1EE;
+  --ok: #0A803F;
+  --warn: #A59C38;
+  --bad: #B00C10;
+  --blocked: #748483;
+  --block-tools: #456582;
+  --block-soul: #DEB132;
+  --block-system_other: #9F9683;
+  --block-fact: #2EB7DE;
+  --block-episode: #1E6A57;
+  --block-skill: #DE55B5;
+  --block-brain: #5F2E94;
+  --block-history: #1A52DE;
+  --block-user: #080E11;
+  --block-assistant_text: #92D463;
+  --block-tool_use: #DD5C01;
+  --block-tool_result: #68231A;
+  --block-thinking: var(--text-faint);
+  --ground:
+    radial-gradient(1100px 620px at 8% -12%, rgb(31 111 174 / 0.16), transparent 62%),
+    radial-gradient(900px 560px at 104% -6%, rgb(26 82 222 / 0.10), transparent 60%),
+    linear-gradient(180deg, #F2F5F2 0%, #E8EDEA 100%);
+  --plate: linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.38) 100%);
+  --plate-deep: linear-gradient(180deg, rgb(11 20 22 / 0.07) 0%, rgb(11 20 22 / 0.035) 100%);
+  --plate-edge: rgb(11 20 22 / 0.30);
+  --veil: rgb(237 241 238 / 0.96);
+  --grid-line: rgb(11 20 22 / 0.08);
+  --grid-line-major: rgb(11 20 22 / 0.20);
+  --hatch: rgb(237 241 238 / 0.60);
+  --glow-accent: 0 0 0 1px rgb(31 111 174 / 0.65), 0 0 16px rgb(31 111 174 / 0.20);
+  --glow-select: 0 0 0 2px rgb(11 20 22 / 0.95), 0 0 14px rgb(11 20 22 / 0.22);
+  --glow-live: 0 0 0 1px rgb(31 111 174 / 0.9), 0 0 22px rgb(31 111 174 / 0.38);
+  --shadow-lg: 0 -14px 40px rgb(11 20 22 / 0.18);
+  --scrim: rgb(0 0 0 / 0.40);
+  --scrollbar-thumb: color-mix(in srgb, var(--text-ink) 34%, var(--surface-bg));
+  --disabled-fg: color-mix(in srgb, var(--text-ink) 45%, var(--surface-bg));
+  --disabled-edge: color-mix(in srgb, var(--text-ink) 16%, transparent);
+  --chart-1: var(--accent);
+  --chart-2: color-mix(in srgb, var(--accent) 78%, var(--surface-bg));
+  --chart-3: color-mix(in srgb, var(--accent) 58%, var(--surface-bg));
+  --chart-4: color-mix(in srgb, var(--accent) 40%, var(--surface-bg));
+  --chart-5: color-mix(in srgb, var(--accent) 24%, var(--surface-bg));
+  /* Interchange: one colour per line on the route map (--route-9 is "other"). */
+  --route-1: #D7263D;
+  --route-2: #0B69C7;
+  --route-3: #A97A00;
+  --route-4: #0A8F4E;
+  --route-5: #C0379A;
+  --route-6: #6B3FD4;
+  --route-7: #C85A00;
+  --route-8: #0E8FA8;
+  --route-9: color-mix(in srgb, var(--text-ink) 48%, var(--surface-bg));
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --surface-bg: #EDF1EE;
+    --text-ink: #0B1416;
+    --surface-paper: color-mix(in srgb, var(--text-ink) 4%, var(--surface-bg));
+    --surface-raised: color-mix(in srgb, var(--text-ink) 8%, var(--surface-bg));
+    --surface-sunk: color-mix(in srgb, var(--text-ink) 13%, var(--surface-bg));
+    --rule: color-mix(in srgb, var(--text-ink) 18%, transparent);
+    --rule-hard: color-mix(in srgb, var(--text-ink) 42%, transparent);
+    --text-muted: color-mix(in srgb, var(--text-ink) 82%, var(--surface-bg));
+    --text-faint: color-mix(in srgb, var(--text-ink) 64%, var(--surface-bg));
+    --accent: #1F6FAE;
+    --accent-fg: #12598F;
+    --accent-ink: #FFFFFF;
+    --accent-hover: #1A639B;
+    --accent-active: #145385;
+    --approve: #8A6526;
+    --ground-dense: #EDF1EE;
+    --ok: #0A803F;
+    --warn: #A59C38;
+    --bad: #B00C10;
+    --blocked: #748483;
+    --block-tools: #456582;
+    --block-soul: #DEB132;
+    --block-system_other: #9F9683;
+    --block-fact: #2EB7DE;
+    --block-episode: #1E6A57;
+    --block-skill: #DE55B5;
+    --block-brain: #5F2E94;
+    --block-history: #1A52DE;
+    --block-user: #080E11;
+    --block-assistant_text: #92D463;
+    --block-tool_use: #DD5C01;
+    --block-tool_result: #68231A;
+    --block-thinking: var(--text-faint);
+    --ground:
+      radial-gradient(1100px 620px at 8% -12%, rgb(31 111 174 / 0.16), transparent 62%),
+      radial-gradient(900px 560px at 104% -6%, rgb(26 82 222 / 0.10), transparent 60%),
+      linear-gradient(180deg, #F2F5F2 0%, #E8EDEA 100%);
+    --plate: linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.38) 100%);
+    --plate-deep: linear-gradient(180deg, rgb(11 20 22 / 0.07) 0%, rgb(11 20 22 / 0.035) 100%);
+    --plate-edge: rgb(11 20 22 / 0.30);
+    --veil: rgb(237 241 238 / 0.96);
+    --grid-line: rgb(11 20 22 / 0.08);
+    --grid-line-major: rgb(11 20 22 / 0.20);
+    --hatch: rgb(237 241 238 / 0.60);
+    --glow-accent: 0 0 0 1px rgb(31 111 174 / 0.65), 0 0 16px rgb(31 111 174 / 0.20);
+    --glow-select: 0 0 0 2px rgb(11 20 22 / 0.95), 0 0 14px rgb(11 20 22 / 0.22);
+    --glow-live: 0 0 0 1px rgb(31 111 174 / 0.9), 0 0 22px rgb(31 111 174 / 0.38);
+    --shadow-lg: 0 -14px 40px rgb(11 20 22 / 0.18);
+    --scrim: rgb(0 0 0 / 0.40);
+    --scrollbar-thumb: color-mix(in srgb, var(--text-ink) 34%, var(--surface-bg));
+    --disabled-fg: color-mix(in srgb, var(--text-ink) 45%, var(--surface-bg));
+    --disabled-edge: color-mix(in srgb, var(--text-ink) 16%, transparent);
+    --chart-1: var(--accent);
+    --chart-2: color-mix(in srgb, var(--accent) 78%, var(--surface-bg));
+    --chart-3: color-mix(in srgb, var(--accent) 58%, var(--surface-bg));
+    --chart-4: color-mix(in srgb, var(--accent) 40%, var(--surface-bg));
+    --chart-5: color-mix(in srgb, var(--accent) 24%, var(--surface-bg));
+    /* Interchange: one colour per line on the route map (--route-9 is "other"). */
+    --route-1: #D7263D;
+    --route-2: #0B69C7;
+    --route-3: #A97A00;
+    --route-4: #0A8F4E;
+    --route-5: #C0379A;
+    --route-6: #6B3FD4;
+    --route-7: #C85A00;
+    --route-8: #0E8FA8;
+    --route-9: color-mix(in srgb, var(--text-ink) 48%, var(--surface-bg));
+    color-scheme: light;
+  }
+}
+
+/* ---- the same in both themes ---- */
+:root {
+  --face-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+  --face-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --face-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tracking-label: 0.1em;
+  --tracking-display: 0.04em;
+  --tracking-tight: -0.01em;
+
+  /* Fox's own colours: blueprint blue, white and black (decision 0077, after
+     0074's red). Mixed from the palette's accent blue and ground, so they
+     follow the theme: his page, his tab and his calls on the phone. */
+  --fox-plate: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, var(--surface-bg)) 0%,
+    color-mix(in srgb, var(--accent) 12%, var(--surface-bg)) 60%, var(--surface-bg) 100%);
+  --fox-edge: color-mix(in srgb, var(--accent) 60%, transparent);
+  --fox-paper: color-mix(in srgb, var(--accent) 16%, var(--accent-ink));
+  --fox-blue: color-mix(in srgb, var(--accent) 70%, var(--accent-ink));
+  --fox-grid: color-mix(in srgb, var(--accent-fg) 9%, transparent);
+  --fox-grid-major: color-mix(in srgb, var(--accent-fg) 20%, transparent);
+  --fox-line: color-mix(in srgb, var(--accent-fg) 55%, transparent);
+
+  --rule-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --radius: 2px;
+  --shape-circle: 50%;
+  --shape-pill: 999px;
+  --shape-chip: 2px;
+
+  --spacing: 4px;
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-6: calc(var(--spacing) * 6);
+  --space-8: calc(var(--spacing) * 8);
+
+  --icon-size: 16px;
+  --icon-stroke: 1.5;
+  --measure: 62ch;
+  --measure-narrow: 40ch;
+  --page: 880px;
+  --dialog-wide: 1024px;
+  --dialog-wide-height: 640px;
+  --control-pad-y: 10px;
+  --control-pad-x: 20px;
+  --field-pad-x: 16px;
+  --control-gap: 10px;
+
+  --z-inside: 10;
+  --z-header: 10;
+  --z-scrim: 30;
+  --z-dialog: 40;
+  --z-menu: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+
+  --scrim-blur: 3px;
+  --veil-blur: 14px;
+  --shadow-sm: none;
+
+  /* Motion. --motion-fast is every hover and focus. The others belong to the
+     turn replay: one step is the gap between two blocks arriving. */
+  --motion-fast: 0.16s;
+  --motion-ease: ease;
+  --motion-slow: 0.5s;
+  --motion-step: 45ms;
+  --motion-pulse: 1.6s;
+  --motion-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* design/motion.css (decision 0024): the sweep on a live thing, and the
+     flash on a number that changed. */
+  --motion-sweep: 6s;
+  --motion-flash: 0.9s;
+
+  /* Corner brackets on a panel you can act on (decision 0024): eight thin
+     arms, one gradient each, painted by a pseudo-element in style.css. */
+  --frame-arm: 10px;
+  --frame-brackets:
+    linear-gradient(var(--accent), var(--accent)) left top / var(--frame-arm) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) left top / 1px var(--frame-arm) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right top / var(--frame-arm) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right top / 1px var(--frame-arm) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) left bottom / var(--frame-arm) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) left bottom / 1px var(--frame-arm) no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right bottom / var(--frame-arm) 1px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) right bottom / 1px var(--frame-arm) no-repeat;
+
+  /* Geometry of the context ledger. */
+  --bar-h: 34px;
+  --bar-h-sm: 12px;
+  --gutter-w: 168px;
+  --grid-step: 64px;
+  --readout-h: 44vh;
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked that four things be recorded from now on, so the In depth pages stop showing empty spots: a short title per Fox job, the route and model of each Alfred turn, when each Gordon check opens and closes, and when each stage of a Donna research request starts and ends.",
+  "changed": "Added a nullable title column on jobs set by jobs.make_title at create, preferred by the Builds and Wing pages; route and served_model on the turn_end trace line; a cases table in Gordon's store opened on a failing check and closed on a pass, with an average time to close; a request_stages table in Donna's store written on every status change. Four new deterministic evals, a port log section and decision 0218.",
+  "outcome": "Committed on the job branch and opened as a pull request, waiting for the owner's ship. The Precinct and Library pages do not yet draw the cases and stages; that is a follow-up.",
+  "hard": "A standing request goes from running straight back to queued, so the filed stage had to be written whenever a result is filed, not only when the status changes. A Builds fixture set its contract after create, so it had to stamp the title as create would.",
+  "before": {"passed": 4898, "failed": 1},
+  "after": {"passed": 4940, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-41",
+  "relates_to": [
+    "docs/decisions/0218-record-titles-routes-checks-stages.md",
+    "estate/runtime/jobs.py",
+    "estate/ops/tracing.py",
+    "estate/app.py",
+    "estate/runtime/gordon/store.py",
+    "estate/runtime/oracle/requests.py",
+    "estate/runtime/oracle/store.py"
+  ],
+  "lessons": [
+    {"text": "A test fixture that sets a job's contract by a raw UPDATE after create must also stamp the title that create would have made from that contract.",
+     "evidence": "test_buildboard_data.py::test_the_contract_and_the_checks failed until _make stamped jobs.make_title from the contract.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_buildboard_data.py", "estate/runtime/jobs.py"]}
+  ]
+}

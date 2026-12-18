@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Rank 8 of the owner's second-you list: a promises ledger. Record each promise in a conversation (who owes whom, what, by when, the episode), found in the consolidation pass if natural; one table, not a new memory system; a scheduler built-in that nudges once on the due day; a /promises chat command with done and drop; promises from mail or web text marked third party like facts (decision 0021).",
+  "changed": "A promises table in state.db. estate/memory/promises.py cleans, records (with a repeat check), lists and closes them. Consolidation appends PROMISE_RULE (with today's date) to the summariser prompt, reads a promises key from its JSON, marks a promise only third-party text said with that source and status waiting (owner_said), records them after the episode, and writes none in a dry run. scheduler.BUILTINS gains promises_due (read-only on state.db, key promise:<id>:<due>, catches up a missed due day under the same key). The dashboard's /promises lists open and waiting ones and takes done, drop and keep. Docs: commands.md, status.md, architecture.md, views/README.md and decision 0054.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/db.py", "estate/memory/promises.py", "estate/memory/consolidation.py", "estate/runtime/scheduler.py", "estate/ops/dashboard.py", "evals/deterministic/test_promises.py", "docs/decisions/0054-promises-ledger.md", "docs/commands.md", "docs/status.md", "docs/architecture.md", "estate/ops/static/views/README.md"],
+  "hard": "status.md has a 120-line cap and the new note pushed it to 123, so it was folded into an existing line. The first decision draft had a Spec heading, which a confirmed lesson says fails test_self_skills, so it was renamed before any test ran.",
+  "retro": "The reviewer found that a Mac asleep or a scheduler off on the due day would never nudge, so a passed date is now caught up once under the same key; it also asked for tests of malformed commands, a missing promises key, a third-party dry run, keep then nudge, and the repeat rules, all added. The summariser has never been asked for promises on real conversations: its recall is unknown.",
+  "lessons": [],
+  "before": {"passed": 2851, "failed": 0},
+  "after": {"passed": 2884, "failed": 0}
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked that the texting-in-character change (job 67), which conflicted with the merged texting rules (job 65), be reapplied on current trunk with nothing else changed, and shipped.",
+  "changed": "On a fresh branch from trunk: the texting skill gained the personality step and Alfred's texts from requests 52 and 55 beside a flat report; the Rosa fixture gained WITTY_52 and WITTY_55; the report check's docstring notes that wit passes; the deterministic and judge personality evals came over; PINNED moved to 652c1f7b7d58. Job 65's rules are unchanged. Decisions 0243 and 0244.",
+  "outcome": "Committed and shipped as a draft pull request, waiting for the owner's ship.",
+  "hard": "Nothing hard: trunk held job 65's code exactly as job 67's base copy had it, so the change applied line for line.",
+  "branch": "claude/project-thread-yhmc9f-job-68",
+  "relates_to": ["skills/texting/SKILL.md", "estate/tools/imessage.py", "evals/rosa_fixture.py", "evals/deterministic/test_texting_personality.py", "evals/judge/test_texting_personality.py", "evals/deterministic/test_alfred_unchanged_by_fox.py", "docs/decisions/0244-texting-in-character-on-trunk.md"],
+  "lessons": []
+}

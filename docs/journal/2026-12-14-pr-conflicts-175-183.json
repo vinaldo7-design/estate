@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "asked": "Three PRs that passed Gordon's new check (174 personas, 175 Donna's essay help, 183 the hologram showing real work) conflicted with trunk: bring each up to date with trunk, keep trunk's behaviour plus the PR's change, rerun the suite and push, or open a replacement PR if a branch cannot take a push.",
+  "changed": "PRs 175 and 183 were carried onto trunk on one replacement branch. For 175, the essay line now sits after trunk's texting line in Donna's persona, and both her earlier shipped personas (before texting, and with texting) are in OLD_DEFAULTS, so an unedited copy of either is refreshed. For 183, Gordon's turn markers wrap the review call inside trunk's rewritten check-first review gate; the hologram, phone and eval changes applied cleanly. The PRs' decision records and journals came across unchanged.",
+  "outcome": "Committed on the workshop branch, to be shipped as one replacement draft PR. PR 174 was not done.",
+  "hard": "The workshop cannot run git merge or push to another branch, so the old PR branches could not be updated in place and a replacement PR was the only route. PR 174 changes phone.js, which another job holds, so it was left; trunk has since changed FOX.md, so its persona pin and hashes will need recomputing when it is done. Node is not on the workshop PATH, so the phone's node evals were skipped.",
+  "relates_to": ["estate/runtime/personas/ORACLE.md", "estate/runtime/agents.py", "estate/runtime/review_gate.py", "estate/ops/command.py", "evals/deterministic/test_donna_essays.py", "evals/deterministic/test_gordon_gate.py"],
+  "lessons": []
+}

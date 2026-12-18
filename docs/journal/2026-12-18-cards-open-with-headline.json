@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-18",
+  "asked": "Gordon's check of PR 231 found the code-built card headline came after the old summary on the dashboard, was missing from the opened phone card and Donna's page, and fell back to the tool's name.",
+  "changed": "approvals.listing now gives each non-build card its headline as the summary and keeps the old line as detail; the dashboard row, phone opened card and Donna's waiting texts open with headline, reason, quote; every write tool has plain words; a test approves a redrafted text and checks the quote is byte for byte the body sent.",
+  "outcome": "Fixed on the job branch; make eval-changed green.",
+  "relates_to": ["estate/runtime/card_headline.py", "estate/ops/static/views/approvals.js", "estate/ops/static/phone/phone.js", "estate/ops/static/phone/donna.js", "evals/deterministic/test_separation_of_duties.py", "docs/decisions/0273-separation-of-duties-and-plain-cards.md"]
+}

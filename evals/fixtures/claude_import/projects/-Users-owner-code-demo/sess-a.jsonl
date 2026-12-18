@@ -1,0 +1,11 @@
+{"type": "summary", "summary": "Demo work", "leafUuid": "x1"}
+{"type": "user", "isMeta": true, "sessionId": "sess-a", "timestamp": "2026-06-01T09:00:00Z", "message": {"role": "user", "content": "Caveat: META WORDS from local commands."}}
+{"type": "user", "sessionId": "sess-a", "timestamp": "2026-06-01T09:00:01Z", "message": {"role": "user", "content": "<command-name>/clear</command-name>"}}
+{"type": "user", "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:00Z", "message": {"role": "user", "content": "I run every morning at six, so keep my calendar clear before eight."}}
+{"type": "assistant", "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:05Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You prefer swimming in the evening."}, {"type": "tool_use", "id": "t1", "name": "Read", "input": {}}]}}
+{"type": "user", "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:06Z", "message": {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t1", "content": "TOOL OUTPUT TEXT"}]}}
+this line is not JSON
+{"type": "user", "isCompactSummary": true, "isVisibleInTranscriptOnly": true, "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:20Z", "message": {"role": "user", "content": "This session is being continued from a previous conversation. COMPACT SUMMARY BY CLAUDE."}}
+{"type": "user", "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:25Z", "message": {"role": "user", "content": "<system-reminder>REMINDER WORDS</system-reminder>"}}
+{"type": "user", "isSidechain": true, "sessionId": "sess-a", "timestamp": "2026-06-01T09:01:30Z", "message": {"role": "user", "content": "SIDECHAIN WORDS"}}
+{"type": "user", "sessionId": "sess-a", "timestamp": "2026-06-01T09:02:00Z", "message": {"role": "user", "content": [{"type": "text", "text": "Book the dentist for Thursday."}]}}

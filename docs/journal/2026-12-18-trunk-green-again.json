@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner asked for Gordon, Fox and the cards to be reworked overnight; the trunk had to be green first so each new PR's CI means something.",
+  "changed": "Two trunk failures fixed. test_ship_phrasings pinned the old refuse-a-blocked-card rule that decision 0247 replaced, so it now pins that a stuck card ships on the owner's word. phSwipeCancel in phone.js now drops the click that follows a sideways drag cut short, so a cancelled swipe that began on Approve never also taps it (test_phone_swipe_ios).",
+  "outcome": "Fixed by the thread directly, not by Fox: small trunk repair ahead of the Gordon and cards jobs.",
+  "hard": "The swipe test runs only where node is installed, which is CI, not the Studio.",
+  "relates_to": ["evals/deterministic/test_ship_phrasings.py", "estate/ops/static/phone/phone.js", "evals/deterministic/test_phone_swipe_ios.py"],
+  "lessons": [
+    {"text": "When two decisions land in parallel, run the whole suite on the trunk after both merge; a test pinning the older rule turns the trunk red for every later PR.",
+     "evidence": "test_ship_phrasings failed on the trunk from decision 0248 merging beside 0247.",
+     "source": "test_result", "confidence": 0.8, "relates_to": ["evals/deterministic/test_ship_phrasings.py"]}
+  ]
+}

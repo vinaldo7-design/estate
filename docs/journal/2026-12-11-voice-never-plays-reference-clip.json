@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner reported that Alfred's voice stuttered on a phone call and then played the reference clip aloud, and asked that the clip can never be played as output: a lock so one request is open to the voice server at a time, a guard that refuses the clip and over-long lines with one retry, and deterministic evals.",
+  "changed": "A process-wide lock around the request in cloned_speech; a new voice_guard module that compares 20 ms loudness envelopes with the clip, bounds a line's length by its text and refuses unreadable audio or an unreadable clip; one retry with the next seed, then VoiceRefused (an OSError) and a voice_refused trace line holding no text; the dashboard and estate voice say the voice failed and show the text.",
+  "outcome": "Built in two rounds of slices on Sonnet (guard, lock, then wiring), all merged; the lock slice stepped up once from Haiku. The reviewer found the clip check was skipped for a reference that was not 16-bit, fixed by reading 8 to 32-bit clips and failing closed on an unreadable one. Committed and sent for review.",
+  "hard": "The thresholds are set from reasoning and synthetic audio only, and the pure-Python sliding comparison has not been timed on a real clip and line.",
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/gateway/voice.py", "estate/gateway/voice_guard.py", "estate/ops/dashboard.py",
+                 "docs/decisions/0152-voice-never-plays-the-reference-clip.md"],
+  "lessons": [
+    {"text": "A safety check that skips itself when its input cannot be read must fail closed instead: refuse, and name the reason.",
+     "evidence": "The reviewer of the voice-refusal slice found the reference-clip check was skipped for a 24-bit clip; test_a_24_bit_reference_clip_is_still_found and test_a_reference_clip_that_cannot_be_read_refuses_every_line now pass.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/gateway/voice_guard.py"]}
+  ]
+}

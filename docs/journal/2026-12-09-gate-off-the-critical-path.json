@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for the retrieval gate's small-model call to come off a turn's critical path where that is safe, without widening the skip rules (decision 0019) and without changing estate/loop/agent.py, measured first and pinned by a deterministic eval.",
+  "changed": "Memory.start_gate runs the gate's decision on a thread and gated_retrieve collects it, reporting the call on the turn's own thread in its old place. _run_full_turn starts it before the research read-first searches, the only work before the prompt that does not need the gate. Every other turn decides inline as before. Decision 0044 records the measurement and why the follow-up reuse and the triage overlap were not safe.",
+  "outcome": "A research turn with a 0.5 s gate and two 0.3 s searches went from 1.15 s to 0.62 s; memory the gate retrieves still reaches the prompt and the trace order is unchanged. An everyday turn is unchanged: nothing runs before its gate that the gate could overlap. make eval passed.",
+  "files": ["estate/memory/__init__.py", "estate/app.py", "evals/deterministic/test_gate_early.py", "docs/decisions/0044-gate-off-the-critical-path.md"],
+  "hard": "Most turn fixtures carry hand-written timestamps 1.5 s apart, so only one trace gave a real measurement. Overlapping the gate with triage looked like the bigger win until an existing eval showed quick turns must never touch retrieval, and the scripted model's answer order would have depended on thread timing.",
+  "retro": "Plain pytest and .venv/bin/python are refused in the workshop; uv run pytest works, and cost two tries to find. The first eval run failed on a fixture folder the test forgot to create.",
+  "lessons": [
+    {"text": "Before overlapping two model calls in a turn, check the scripted-client evals: they hand out answers in order, so concurrent calls make the order depend on thread timing.",
+     "evidence": "test_triage_workflow scripts triage then gate in order, and pins that quick turns never call the gate; decision 0044 chose not to overlap them for that reason.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["evals/helpers.py", "evals/deterministic/test_triage_workflow.py"]}
+  ],
+  "before": {"passed": 2887, "failed": 0},
+  "after": {"passed": 2896, "failed": 0}
+}

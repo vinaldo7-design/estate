@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner asked that PR 228 (decision 0270) be reapplied on current trunk, keeping PR 235's phone handling and bringing over only the server side and its evals.",
+  "changed": "voice_guard gains limit_seconds and max_tokens, sent by mlx_speech_request; speak_reply's refusal 503 carries refused; phone.py call timing logs through its own stderr handler; phone.js is unchanged; decision 0270 says how it fits with 0276; a gotcha on dropped log.info.",
+  "outcome": "Committed on the branch, waiting for review and the owner's ship.",
+  "hard": "PR 228's phone half duplicated 0276's PH_VOICE_SLOW, so it was dropped and its node tests replaced by a check that the phone keeps one hint. Trunk already fails test_a_known_prompt_is_on_the_card_and_said_on_the_call_at_once, because card headlines (PR 234) now come before 0276's prompt line.",
+  "before": {"passed": 5530, "failed": 0},
+  "after": {"passed": 5576, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-107",
+  "relates_to": [
+    "estate/gateway/voice_guard.py",
+    "estate/gateway/voice.py",
+    "estate/ops/dashboard.py",
+    "estate/ops/phone.py",
+    "evals/deterministic/test_voice_refusal_cost.py",
+    "docs/decisions/0270-a-refused-line-costs-little-and-is-not-voice-off.md"
+  ],
+  "lessons": []
+}

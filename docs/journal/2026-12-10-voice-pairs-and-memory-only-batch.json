@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner's reviewer asked for three fixes to commit 461e86a: one interview yes must settle memory writes only, two node tests in test_faster_calls.py must load the functions phCallSend and callWatcher now call, and the voice drift fix built from the measured numbers.",
+  "changed": "phHeldIds keeps only save_note, manage_memory and update_soul; during an interview phNextAsk still asks any other write at once; call_verdict with ids skips any id that is not a pending memory write and says so. test_faster_calls.py loads phBeforeNote and callBeforeNote. The phone and dashboard calls speak a reply's first line alone and later ones two to a request (phPair, callTake), cloned_speech normalises each chunk to -18 dBFS RMS with a -1 dBFS peak cap and a 24 dB gain cap, and the temperature is 0.15. voice_steadiness.py gained the 'new' variant and its A/B is old against new.",
+  "outcome": "Committed on the branch, waiting for review. The new voice path is not measured or heard; the workshop cannot run Python against the voice server.",
+  "hard": "Node is not installed, so every JavaScript change was checked by reading and by source checks only; the reviewer traced the node tests by hand. The review named update_fact and forget_fact and named phStopsInterview as the missing stub; the real tool is manage_memory and the missing functions were phBeforeNote and callBeforeNote. .env.example is protected, so its commented temperature still says 0.3.",
+  "before": {"passed": 3110, "failed": 0},
+  "after": {"passed": 3122, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/ops/static/js/call.js", "estate/ops/dashboard.py",
+                 "estate/gateway/voice.py", "scripts/voice_steadiness.py",
+                 "evals/deterministic/test_voice_pairs_and_level.py",
+                 "evals/deterministic/test_call_interview_asks.py", "evals/deterministic/test_faster_calls.py",
+                 "docs/decisions/0069-calls-listen-and-interview-asks-gaps.md"],
+  "lessons": [
+    {"text": "When a node test composes JavaScript from function bodies, add every function the body under test now calls in the same change; node is missing here, so the skip hides the break.",
+     "evidence": "The owner's reviewer ran test_faster_calls.py with node and two tests failed on phBeforeNote and callBeforeNote after 461e86a.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_faster_calls.py"]}
+  ]
+}

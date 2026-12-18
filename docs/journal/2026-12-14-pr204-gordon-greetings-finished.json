@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-14",
+  "asked": "Finish PR 204 after Fox's last round was blocked by held files: Gordon's call greetings in call.py and the phone.js fallback use the owner's first name, and drop the two unrelated lint edits.",
+  "changed": "Finished by Claude Code in the debug thread. call.GORDON_GREETINGS and the phone.js PH_HELLO gordon line now use the owner's first name. test_persona_address.py pins both, test_phone_calls_every_agent.py now expects the first name, and decision 0219 records it. test_fd_leak.py and test_phone_home_never_traps.py are back to trunk's copies.",
+  "outcome": "PR 204 carries all of PR 174 plus 175 and 183.",
+  "hard": "",
+  "relates_to": [
+    "estate/gateway/call.py",
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_persona_address.py",
+    "evals/deterministic/test_phone_calls_every_agent.py",
+    "docs/decisions/0219-persona-forms-of-address.md"
+  ],
+  "lessons": []
+}

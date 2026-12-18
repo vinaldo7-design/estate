@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a coding workflow for workshop turns, modelled on published Claude Code skills (domain model first, a short spec, vertical slices, red-green-refactor, guardrails) and written fresh: a playbook on every workshop turn's self card, two self-skills, and a checker the reflector runs after each workshop turn.",
+  "changed": "Added docs/workshop-playbook.md, whose 'On every turn' checklist self_card.note adds after the card under its own 1200-character cap (workshop.py untouched). Added estate/runtime/workshop_check.py: it reads one workshop turn's tool calls from the trace and flags code edited before any test, a file range read twice, more than one full make eval, and a commit of code with no test; the reflector turns each flag into a candidate lesson. Proposed two self-skills, frame-and-slice and tdd-slice, in this file. Decision 0011.",
+  "outcome": "Three commits on the branch (b6977ee playbook, 3fd7cbd checker, and the self-skills commit with this file), waiting for review.",
+  "lessons": [
+    {"text": "Cut an absolute trace path at the repo's own top folder, not the first folder with the same name.",
+     "evidence": "The reviewer found a checkout under a folder named alfred read every test as code; the new test went red, then green before the last commit.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/runtime/workshop_check.py", "evals/deterministic/test_workshop_check.py"]}
+  ],
+  "hard": "Measuring needed a throwaway test that failed on purpose to print the numbers, since only make targets run here. The checker had to share the reflector's many-full-evals sentence, or one habit would have proposed two lessons and broken the reflector's own tests.",
+  "before": {"workshop_note_chars": 1464, "playbook_rules_checked": 0, "reflector_rules": 4, "passed": 2123, "failed": 0},
+  "after": {"workshop_note_chars": 2221, "playbook_rules_checked": 4, "reflector_rules": 8, "passed": 2142, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "3fd7cbd",
+  "relates_to": ["docs/workshop-playbook.md", "estate/runtime/self_card.py", "estate/runtime/workshop_check.py", "estate/runtime/reflector.py", "docs/decisions/0011-workshop-playbook.md"],
+  "skills": [
+    {"name": "frame-and-slice",
+     "when_to_use": "A workshop task asks for more than one change, or its files are not yet known.",
+     "steps": [
+       "Record a baseline number for what the change should improve, before the first edit.",
+       "Write the task as one paragraph of spec per feature in the decision record, with the files it touches and what done means.",
+       "Find the files through the code map; ask the explorer subagent for anything the map does not answer.",
+       "Split each feature into vertical slices, each one test plus the code that passes it, and list them in build order.",
+       "Plan one commit per slice or feature."],
+     "evidence": "Used for decision 0011: three features framed in the decision record first, then built and committed one per commit (b6977ee, 3fd7cbd).",
+     "relates_to": ["docs/workshop-playbook.md", "docs/decisions/0011-workshop-playbook.md"]},
+    {"name": "tdd-slice",
+     "when_to_use": "Building one slice of a workshop change.",
+     "steps": [
+       "Write the failing test for the slice first.",
+       "Run make eval-changed and see it fail for the expected reason.",
+       "Write the least code that passes it, batching independent edits in one step.",
+       "Run make eval-changed until green, then tidy only what was just written.",
+       "Run make lint and commit the slice with its test."],
+     "evidence": "Each slice of decision 0011 went red under make eval-changed before its code and green after, then was committed with its test (b6977ee, 3fd7cbd).",
+     "relates_to": ["docs/workshop-playbook.md", "evals/deterministic/test_workshop_check.py"]}
+  ]
+}

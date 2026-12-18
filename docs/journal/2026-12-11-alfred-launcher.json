@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner picked the Alfred launcher so Full Disk Access goes to Alfred and not to Python, before iMessage can be read.",
+  "changed": "Built by Claude Code, not Fox (decision 0171, was 0124 on PR 64). Brought the launcher onto the estate trunk: the decision renumbered, build_launcher.sh finds the home by the installer's rule, and its eval reads the renamed supervisor plist.",
+  "outcome": "Draft PR 125 on branch claude/project-thread-vmgszg, superseding PR 64. 4618 deterministic evals pass. Nothing installed yet.",
+  "branch": "claude/project-thread-vmgszg",
+  "relates_to": ["scripts/launcher/alfred_launcher.c", "scripts/build_launcher.sh", "scripts/install_supervisor.sh", "evals/deterministic/test_launcher.py", "docs/decisions/0171-alfred-launcher.md"]
+}

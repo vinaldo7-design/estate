@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner asked for the five call and interview bugs from his 10:07 UTC call to be fixed: an early end of turn and dropped words, an interview that asked what was known, three approval prompts for one answer, no way to stop by voice on Speaker, and a voice that drifts between sentences.",
+  "changed": "A turn now ends early only on a Smart Turn score of 0.95, and from 700 ms of quiet on 0.5. On the phone, speech in progress when Alfred starts speaking becomes the next turn. The appended approval lines are never spoken on a call. The first-interview skill reads SOUL.md, YOU.md and the facts first and asks only about gaps. On the phone an interview holds its asks for one yes at the end, which call_verdict settles with a list of ids, and 'stop' ends it at once. The call screen says only a tap stops Alfred on Speaker. Two scripts were added: voice_steadiness.py measures the voice, and turn_scores.py sweeps the end-of-turn trace.",
+  "outcome": "Committed on the branch, waiting for review. Not tried on a real call. The voice script has not been run, so no voice setting changed.",
+  "hard": "The workshop could not read the traces, the chat log or the TTS library source, so the 700 ms and 0.95 bars rest on one known cut-off, not a sweep. Node is not installed, so the phone's JavaScript behaviour tests skip. The reviewer found a batch ask that could get stuck and block the queue; it is fixed.",
+  "before": {"passed": 3109, "failed": 0},
+  "after": {"passed": 3110, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/gateway/hearing.py", "estate/ops/static/phone/phone.js", "estate/ops/dashboard.py",
+                 "skills/first-interview/SKILL.md", "scripts/voice_steadiness.py", "scripts/turn_scores.py",
+                 "evals/deterministic/test_call_interview_asks.py",
+                 "docs/decisions/0069-calls-listen-and-interview-asks-gaps.md"],
+  "lessons": [
+    {"text": "Node is not installed here, so pair every node-run phone.js test with a source check or a Python run of the same pattern.",
+     "evidence": "make eval skipped 21 node tests in test_call_interview_asks.py; the Python pattern test ran and passed.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_call_interview_asks.py"]}
+  ]
+}

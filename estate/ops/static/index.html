@@ -1,0 +1,227 @@
+<!doctype html><html data-theme-default="dark" data-theme-lock="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The Estate is dark only (decision 0086): the theme is set before anything
+     paints, and a stored alfred-theme is no longer read (js/theme.js honours
+     data-theme-lock). -->
+<script>document.documentElement.dataset.theme="dark"</script>
+<title>The Estate</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/design/type.css">
+<link rel="stylesheet" href="/static/design/controls.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/design/motion.css">
+<link rel="stylesheet" href="/static/views/ledger.css">
+<link rel="stylesheet" href="/static/views/interchange.css">
+<link rel="stylesheet" href="/static/views/alfred.css">
+<link rel="stylesheet" href="/static/views/approvals.css">
+<link rel="stylesheet" href="/static/views/inbox.css">
+<link rel="stylesheet" href="/static/views/nudges.css">
+<link rel="stylesheet" href="/static/views/people.css">
+<link rel="stylesheet" href="/static/views/fox.css">
+<link rel="stylesheet" href="/static/views/builds.css">
+<link rel="stylesheet" href="/static/design/estate.css">
+<link rel="stylesheet" href="/static/views/talkpick.css">
+<link rel="stylesheet" href="/static/views/command.css">
+<link rel="stylesheet" href="/static/views/logbook.css">
+<link rel="stylesheet" href="/static/views/buildboard.css">
+<link rel="stylesheet" href="/static/views/wiring.css">
+<link rel="stylesheet" href="/static/views/rooms.css">
+<link rel="stylesheet" href="/static/views/memorybook.css">
+<link rel="stylesheet" href="/static/views/switchboard.css">
+<link rel="stylesheet" href="/static/design/room-tokens.css">
+<link rel="stylesheet" href="/static/views/indepth.css">
+<link rel="stylesheet" href="/static/views/indepth-precinct.css">
+<link rel="stylesheet" href="/static/views/indepth-precinct-works.css">
+<link rel="stylesheet" href="/static/views/indepth-wing.css">
+<link rel="stylesheet" href="/static/views/indepth-wing-works.css">
+<link rel="stylesheet" href="/static/views/indepth-manor.css">
+<link rel="stylesheet" href="/static/views/indepth-manor-works.css">
+<link rel="stylesheet" href="/static/views/indepth-library.css">
+<link rel="stylesheet" href="/static/views/indepth-library-works.css">
+<link rel="stylesheet" href="/static/views/centre.css">
+<link rel="stylesheet" href="/static/views/centre-manor.css">
+<link rel="stylesheet" href="/static/views/centre-wing.css">
+<link rel="stylesheet" href="/static/views/centre-precinct.css">
+<link rel="stylesheet" href="/static/views/centre-library.css"></head><body>
+<!-- The Estate's shell (decision 0086): the bar on every page. A tab whose own
+     page is not built yet opens the old page that covers it, and the rail
+     below lists the old pages of the current tab (each link's data-tab). The
+     agents' box and the clock are filled by views/estate.js with real values,
+     and stay empty without them. After the tabs come the four rooms (decision
+     0145), each with its icon disc; a room's link opens its command centre
+     (decision 0200), which links on to its in-depth page. -->
+<header id="estate-top" class="est-top">
+  <div class="est-mark">THE ESTATE</div>
+  <nav class="est-tabs" id="estate-tabs" aria-label="Sections"><a href="#command" data-tab="command">Command</a><a href="#builds" data-tab="builds">Builds</a><a href="#logbook" data-tab="traces">Traces</a><a href="#memorybook" data-tab="memory">Memory</a><a href="#overview" data-tab="overview">Overview</a><a href="#graph" data-tab="graph">Graph</a><a href="#switchboard" data-tab="settings">Settings</a></nav>
+  <nav class="est-rooms" id="estate-rooms" aria-label="Rooms"><a href="#centre/manor" data-room="manor"><svg class="est-disc" viewBox="0 0 22 22" aria-hidden="true"><circle class="est-disc-ground" cx="11" cy="11" r="10.5"/><path class="est-disc-mark" d="M5 7.5l5 3.5-5 3.5zM17 7.5l-5 3.5 5 3.5zM9.8 9.8h2.4v2.4H9.8z"/></svg>The Manor</a><a href="#centre/wing" data-room="wing"><svg class="est-disc" viewBox="0 0 22 22" aria-hidden="true"><circle class="est-disc-ground" cx="11" cy="11" r="10.5"/><path class="est-disc-mark" d="M11 4.6l5.5 3.2v6.4L11 17.4l-5.5-3.2V7.8z"/><circle class="est-disc-hole" cx="11" cy="11" r="2.4"/></svg>The Wing</a><a href="#centre/library" data-room="library"><svg class="est-disc" viewBox="0 0 22 22" aria-hidden="true"><circle class="est-disc-ground" cx="11" cy="11" r="10.5"/><path class="est-disc-mark" d="M6 9.5V4.8l3.2 3Q11 7.3 12.8 7.8L16 4.8v4.7Q16.8 16.2 11 16.8 5.2 16.2 6 9.5z"/></svg>The Library</a><a href="#centre/precinct" data-room="precinct"><svg class="est-disc" viewBox="0 0 22 22" aria-hidden="true"><circle class="est-disc-ground" cx="11" cy="11" r="10.5"/><path class="est-disc-mark" d="M11 4.4l5.6 2v4.6q0 4.6-5.6 6.6-5.6-2-5.6-6.6V6.4z"/></svg>The Precinct</a></nav>
+  <div class="est-agents" id="estate-agents" aria-label="Agents" hidden></div>
+  <time class="est-clock" id="estate-clock" aria-label="Time"></time>
+</header>
+<nav id="nav" class="rail">
+  <div class="r-top"><a class="r-home" href="#command"><span
+      class="r-name">Alfred</span></a>
+    <button id="nav-collapse" class="r-chev" aria-label="Collapse the sidebar" aria-expanded="true">&#8249;</button></div>
+  <!-- Decision 0088: Command, the landing page. The old pages it draws from
+       (Approvals, Gateway, Inbox, Nudges, Lucius Fox) stay on the rail below. -->
+  <a href="#command" data-v="command" data-short="C" aria-label="Command" data-tab="command"><span class="lbl">Command</span></a>
+  <div class="r-grp">System</div>
+  <!-- Decision 0091: Overview and Graph are the Estate's pages. The pages
+       that had those addresses stay on the rail as Harness and Workflows. -->
+  <a href="#overview" data-v="overview" data-short="O" aria-label="Overview" data-tab="overview"><span class="lbl">Overview</span></a>
+  <a href="#harness" data-v="harness" data-short="H" aria-label="Harness" data-tab="overview"><span class="lbl">Harness</span></a>
+  <a href="#gateway" data-v="gateway" data-short="G" aria-label="Gateway" data-tab="command"><span class="lbl">Gateway</span><span class="n" id="n-gw"></span></a>
+  <a href="#loop" data-v="loop" data-short="L" aria-label="Loop" data-tab="traces"><span class="lbl">Loop</span><span class="n" id="n-loop"></span></a>
+  <a href="#graph" data-v="graph" data-short="G" aria-label="Graph" data-tab="graph"><span class="lbl">Graph</span></a>
+  <a href="#workflows" data-v="workflows" data-short="W" aria-label="Workflows" data-tab="graph"><span class="lbl">Workflows</span><span class="n" id="n-graph"></span></a>
+  <!-- Decision 0092: Memory is the Estate's page, at #memorybook. The page
+       that was Memory keeps #memory and its sub-pages, as Memory pillars. -->
+  <a href="#memorybook" data-v="memorybook" data-short="M" aria-label="Memory" data-tab="memory"><span class="lbl">Memory</span></a>
+  <a href="#memory" data-v="memory" data-short="M" aria-label="Memory pillars" data-tab="memory"><span class="lbl">Memory pillars</span><span class="n" id="n-mem"></span></a>
+  <a href="#tools" data-v="tools" data-short="T" aria-label="Tools" data-tab="traces"><span class="lbl">Tools</span><span class="n" id="n-tools"></span></a>
+  <a href="#database" data-v="database" data-short="D" aria-label="Database" data-tab="memory"><span class="lbl">Database</span><span class="n" id="n-db"></span></a>
+  <a href="#observability" data-v="observability" data-short="O" aria-label="Observability" data-tab="traces"><span class="lbl">Observability</span><span class="n" id="n-obs"></span></a>
+  <a href="#evals" data-v="evals" data-short="E" aria-label="Evals" data-tab="builds"><span class="lbl">Evals</span></a>
+  <div class="r-grp">Alfred</div>
+  <a href="#approvals" data-v="approvals" data-short="A" aria-label="Approvals" data-tab="command"><span class="lbl">Approvals</span><span class="n" id="n-appr"></span></a>
+  <a href="#inbox" data-v="inbox" data-short="I" aria-label="Inbox" data-tab="command"><span class="lbl">Inbox</span></a>
+  <a href="#nudges" data-v="nudges" data-short="N" aria-label="Nudges" data-tab="command"><span class="lbl">Nudges</span><span class="n" id="n-nudge"></span></a>
+  <a href="#people" data-v="people" data-short="P" aria-label="People" data-tab="memory"><span class="lbl">People</span></a>
+  <a href="#whatsnew" data-v="whatsnew" data-short="W" aria-label="What's new" data-tab="builds"><span class="lbl">What's new</span></a>
+  <!-- Fox's own space (Mr Nair, 2026-12-10): the builder's page, his job
+       board, his memory of building and his build times. -->
+  <div class="r-grp r-grp-fox">Fox</div>
+  <a href="#fox" data-v="fox" data-short="L" aria-label="Lucius Fox" data-tab="command"><span class="lbl">Lucius Fox</span></a>
+  <a href="#builds" data-v="builds" data-short="B" aria-label="Builds" data-tab="builds"><span class="lbl">Builds</span><span class="n" id="n-builds"></span></a>
+  <a href="#jobs" data-v="jobs" data-short="J" aria-label="Job table" data-tab="builds"><span class="lbl">Job table</span></a>
+  <a href="#alfred" data-v="alfred" data-short="S" aria-label="Self-memory" data-tab="memory"><span class="lbl">Self-memory</span></a>
+  <a href="#workshop" data-v="workshop" data-short="W" aria-label="Workshop stats" data-tab="builds"><span class="lbl">Workshop stats</span></a>
+  <div class="r-grp">Instruments</div>
+  <a href="#interchange" data-v="interchange" data-short="I" aria-label="Interchange" data-tab="graph"><span class="lbl">Interchange</span></a>
+  <a href="#logbook" data-v="logbook" data-short="T" aria-label="Traces" data-tab="traces"><span class="lbl">Traces</span></a>
+  <a href="#estatelog" data-v="estatelog" data-short="E" aria-label="Estate log" data-tab="traces"><span class="lbl">Estate log</span></a>
+  <a href="#turns" data-v="turns" data-short="T" aria-label="Turns" data-tab="traces"><span class="lbl">Turns</span></a>
+  <a href="#traces" data-v="traces" data-short="T" aria-label="Trace search" data-tab="traces"><span class="lbl">Trace search</span></a>
+  <a href="#ledger" data-v="ledger" data-short="M" aria-label="Memory ledger" data-tab="memory"><span class="lbl">Memory ledger</span></a>
+  <a href="#gate" data-v="gate" data-short="G" aria-label="Gate audit" data-tab="traces"><span class="lbl">Gate audit</span></a>
+  <a href="#search" data-v="search" data-short="S" aria-label="Search" data-tab="traces"><span class="lbl">Search</span></a>
+  <a href="#skills" data-v="skills" data-short="S" aria-label="Skill trace" data-tab="traces"><span class="lbl">Skill trace</span></a>
+  <a href="#cost" data-v="cost" data-short="C" aria-label="Cost by block" data-tab="traces"><span class="lbl">Cost by block</span></a>
+  <div class="r-grp">Setup</div>
+  <!-- Decision 0093: Settings is the Estate's page, at #switchboard. Models,
+       Connections and Behaviour keep their addresses below it. -->
+  <a href="#switchboard" data-v="switchboard" data-short="S" aria-label="Settings" data-tab="settings"><span class="lbl">Settings</span></a>
+  <a href="#models" data-v="models" data-short="M" aria-label="Models" data-tab="settings"><span class="lbl">Models</span></a>
+  <a href="#connections" data-v="connections" data-short="C" aria-label="Connections" data-tab="settings"><span class="lbl">Connections</span></a>
+  <a href="#settings" data-v="settings" data-short="B" aria-label="Behaviour" data-tab="settings"><span class="lbl">Behaviour</span></a>
+  <div class="r-bottom">
+    <button id="theme-toggle" onclick="cycleTheme()"></button>
+  </div>
+</nav>
+<main>
+  <header class="pagehead">
+    <div class="ph-row"><h1 id="title">Overview</h1><div id="ph-actions" class="ph-actions"></div></div>
+    <div class="sub" id="sub"></div>
+  </header>
+  <div id="view"></div>
+</main>
+<div class="resizer" id="dock-resizer" title="Drag to resize chat"></div>
+<aside id="dock">
+  <div class="dockhead">
+    <span class="dt">Chat</span>
+    <span class="arch-status"></span>
+    <button id="dock-close" title="Collapse chat">&rsaquo;</button>
+  </div>
+  <div class="sesshead" style="padding:8px 2px 0">
+    <button class="btn btn-secondary btn-sm sessbtn" onclick="newChat()">+ New chat</button>
+    <button class="btn btn-secondary btn-sm sessbtn" onclick="toggleSessMenu(event)">History &#9662;</button>
+    <button class="btn btn-secondary btn-sm sessbtn teletoggle" id="teletoggle" onclick="toggleTele()" title="Show/hide per-turn stats: gate decision, seconds, iterations, tools">stats</button>
+    <button class="modelchip" id="modelchip" onclick="toggleModelMenu(event)" title="House default: the model a chat with no talk pick runs on">&hellip;</button>
+    <span class="recoff" id="recoff" hidden title="New turns are not kept in the training record. Type /record on to start again.">Recording off</span>
+  </div>
+  <div class="chatlog" id="docklog"></div>
+  <div class="chatbar">
+    <!-- A <textarea>, not an <input>: an input is a single line by definition,
+         so a long message scrolled out of sight sideways. rows="1" starts it at
+         one line and autogrow() in render.js grows it. No whitespace inside the
+         tags - a textarea's content IS its value, so a newline here would make
+         the box open pre-filled and two rows tall. -->
+    <textarea id="dmsg" rows="1" placeholder="Message Alfred&hellip;" autocomplete="off"></textarea>
+    <!-- Grouped so the two buttons stretch to EACH OTHER, not to the composer.
+         #mic carries no vertical padding while .btn gives Send 10px, so left to
+         their natural heights the mic comes out half the size. -->
+    <div class="chatbar-actions">
+      <button id="mic" class="btn btn-secondary" title="Click to talk, click again to send. Alfred answers out loud when his voice is on. Local Parakeet, no cloud"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button id="call" class="btn btn-secondary" title="Call Alfred: talk hands-free, he answers out loud"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+      <button id="dsend" class="btn btn-primary">Send</button>
+    </div>
+  </div>
+</aside>
+<button id="dock-reopen" class="btn btn-primary" title="Open chat">&lsaquo; Chat</button>
+<!-- Frontend is split into focused classic scripts sharing one global scope
+     (no build step, no modules). Order matters only in that main.js runs the
+     bootstrap and must load LAST. See static/README.md for the file map. -->
+<script src="/static/js/util.js"></script>
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/ui.js"></script>
+<script src="/static/js/blocks.js"></script>
+<script src="/static/js/memory.js"></script>
+<script src="/static/js/models.js"></script>
+<script src="/static/js/render.js"></script>
+<script src="/static/js/diagram.js"></script>
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/views.js"></script>
+<script src="/static/js/observe.js"></script>
+<script src="/static/views/kit.js"></script>
+<script src="/static/views/turn.js"></script>
+<script src="/static/views/trace-search.js"></script>
+<script src="/static/views/context-ledger.js"></script>
+<script src="/static/views/ablation.js"></script>
+<script src="/static/views/skill-trace.js"></script>
+<script src="/static/views/gate-audit.js"></script>
+<script src="/static/views/search-audit.js"></script>
+<script src="/static/views/memory-ledger.js"></script>
+<script src="/static/views/cost-blocks.js"></script>
+<script src="/static/views/interchange.js"></script>
+<script src="/static/views/alfred.js"></script>
+<script src="/static/views/whatsnew.js"></script>
+<script src="/static/views/approvals.js"></script>
+<script src="/static/views/inbox.js"></script>
+<script src="/static/views/nudges.js"></script>
+<script src="/static/views/people.js"></script>
+<script src="/static/views/fox.js"></script>
+<script src="/static/views/builds.js"></script>
+<script src="/static/views/workshop-stats.js"></script>
+<script src="/static/views/command-estate.js"></script>
+<script src="/phone/holo.js"></script>
+<script src="/phone/estate.js"></script>
+<script src="/static/views/command-holo.js"></script>
+<script src="/static/views/talkpick.js"></script>
+<script src="/static/views/command.js"></script>
+<script src="/static/views/logbook.js"></script>
+<script src="/static/views/estatelog.js"></script>
+<script src="/static/views/buildboard.js"></script>
+<script src="/static/views/wiring.js"></script>
+<script src="/static/views/rooms-estate.js"></script>
+<script src="/static/views/rooms.js"></script>
+<script src="/static/views/memorybook.js"></script>
+<script src="/static/views/switchboard.js"></script>
+<script src="/static/views/indepth.js"></script>
+<script src="/static/views/indepth-precinct.js"></script>
+<script src="/static/views/indepth-precinct-works.js"></script>
+<script src="/static/views/indepth-wing.js"></script>
+<script src="/static/views/indepth-wing-works.js"></script>
+<script src="/static/views/indepth-manor.js"></script>
+<script src="/static/views/indepth-manor-works.js"></script>
+<script src="/static/views/indepth-library.js"></script>
+<script src="/static/views/indepth-library-works.js"></script>
+<script src="/static/views/centre.js"></script>
+<script src="/static/views/centre-manor.js"></script>
+<script src="/static/views/centre-wing.js"></script>
+<script src="/static/views/centre-precinct.js"></script>
+<script src="/static/views/centre-library.js"></script>
+<script src="/static/views/estate.js"></script>
+<script src="/static/js/setup.js"></script>
+<script src="/static/js/dock.js"></script>
+<script src="/static/js/call.js"></script>
+<script src="/static/js/main.js"></script></body></html>

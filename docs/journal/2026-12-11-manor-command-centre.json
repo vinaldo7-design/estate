@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for each room's command centre to be built from the approved designs, the Manor and the Wing in this thread.",
+  "changed": "Built by Claude Code, not Fox (decisions 0200 and 0201). A shared shell for the four rooms (GET /api/centre/<room>, /estate/<room>, views/centre.js and centre.css: head, chat with the room's agent through the dock's sendChat, the Call frame on the existing call pipeline), the top bar's room links now open it, and the Manor's centre: today's threads and search, one thread with waiting requests inline, Now, Needs you, Next and four numbers with 7-day lines, all read-only from chat_log, approvals.db, inbox.db and the trace.",
+  "outcome": "Draft PR on branch claude/centre-manor, waiting for the owner's ship.",
+  "hard": "The route eval only accepts literal path checks, so each room's path is written out.",
+  "branch": "claude/centre-manor",
+  "relates_to": ["estate/ops/centre.py", "estate/ops/centre_manor.py", "estate/ops/static/views/centre.js", "estate/ops/static/views/centre-manor.js", "evals/deterministic/test_centre_manor.py", "docs/decisions/0200-command-centre-shell.md", "docs/decisions/0201-manor-command-centre.md"]
+}

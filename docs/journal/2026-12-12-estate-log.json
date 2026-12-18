@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked for the Estate log: one append-only record every agent writes and reads, with per-agent read rules in code, the journal and port log absorbed once, a tool and a dashboard view.",
+  "changed": "Added estate/runtime/estate_log.py (append-only table with UPDATE and DELETE triggers, supersession, Donna's private-row wall in SQL, idempotent imports of the journal, port log, decisions and Gordon's verdicts), the estate_log tool, the #estatelog view with agent and kind filters, writes from job status changes, merged PRs, Donna's filed requests and Alfred's turn end, and decision 0215.",
+  "outcome": "Built in four slices on Sonnet and joined by Fox. make eval-changed green; full make eval run before commit.",
+  "hard": "The wiring slice made Gordon write state.db, which broke his wall (decision 0111) and two of his evals. gordon/store.py was held by job 41, so the fix went into estate_log instead: a direct gordon row is refused before state.db opens, and his verdicts are pulled read-only by import_checks.",
+  "branch": "claude/project-thread-yhmc9f-job-40",
+  "relates_to": ["0215", "0111"],
+  "lessons": [
+    {
+      "text": "A hook that makes Gordon write outside <home>/gordon/ fails the drills and in-depth wing evals; pull his verdicts read-only from gordon.db instead.",
+      "source": "test_result",
+      "evidence": "test_gordon_drills and the in-depth wing evals failed while gordon/store.py wrote state.db, and passed once the row was pulled by import_checks.",
+      "confidence": 0.8
+    }
+  ]
+}

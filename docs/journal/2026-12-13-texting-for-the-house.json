@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner asked that Alfred, Fox and Donna can each text anyone from his iMessage, Gordon never, with every send waiting for his approval card, and that five repeated texting mistakes stop.",
+  "changed": "Added a texting skill, per-agent prefixes and self-introduction cutting in imessage.py, you/them labels oldest first in local time, a draft check that refuses texts speaking as the owner, the three iMessage tools on Fox's and Donna's talk turns behind an approval hook, an always-ask rule for send_imessage in the approvals gate whatever a rule says, Donna's full card with a warning, decision 0230, deterministic evals on a synthetic thread and a separate judge eval.",
+  "outcome": "Committed on the branch with make eval green, waiting for the owner's ship.",
+  "hard": "The name pin keeps the old persona names out of every prompt, so Fox signs as Fox, and the reviewer found that Alfred's own sends could still run on an allow rule until the gate itself always queued them.",
+  "branch": "claude/project-thread-yhmc9f-job-54",
+  "relates_to": [
+    "estate/runtime/texting.py",
+    "estate/tools/imessage.py",
+    "estate/runtime/approvals.py",
+    "skills/texting/SKILL.md",
+    "evals/deterministic/test_texting.py",
+    "evals/judge/test_texting_voice.py",
+    "docs/decisions/0230-texting-for-the-house.md"
+  ],
+  "lessons": [
+    {"text": "A rule that every call of one tool must wait belongs in approvals.Gate itself, not only in one caller's hook, or other turns skip it.",
+     "evidence": "The reviewer found Alfred's send ran on an allow rule; test_alfreds_send_waits_even_when_a_rule_would_allow_it passes after the gate change.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/approvals.py"]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner said Gordon spewed his answer unintelligibly on a call when asked what was going wrong, and asked that Donna and Gordon speak plainly on calls.",
+  "changed": "Written by Claude Code, not Fox. The call flag now reaches Donna's and Gordon's turns. On a call their prompt gets CALL_NOTE (lead with one thing, no ids, paths, hashes or code), and an answer from the records longer than one short line is retold by a talk turn instead of being read out. Decision 0209.",
+  "outcome": "6 new cases in evals/deterministic/test_peer_calls_plain.py. Draft PR for the owner's ship.",
+  "branch": "claude/project-thread-soctk6-gordon-plain",
+  "relates_to": ["docs/decisions/0209-peers-speak-plainly-on-calls.md", "estate/runtime/peers.py", "estate/ops/dashboard.py", "evals/deterministic/test_peer_calls_plain.py"],
+  "lessons": [
+    {"text": "An answer composed by code for a screen must not be spoken as it stands on a call; retell anything longer than one short line for the ear.",
+     "evidence": "Gordon's failing list was read aloud with file paths and code on the 12 Dec call, and the owner could not follow it.",
+     "source": "owner_words", "confidence": 0.8,
+     "relates_to": ["estate/runtime/peers.py"]}
+  ]
+}

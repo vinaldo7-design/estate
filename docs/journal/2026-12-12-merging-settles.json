@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "asked": "Fox told the owner that PRs 164 and 165 still waited for his ship, though 165 had been merged by hand the night before and GitHub had refused 164's merge for a conflict.",
+  "changed": "ship.settle now resolves a job left in merging: merged in the live checkout's history, it moves to restarting and on to live once the running commit contains the merge; not merged, with its card's merge refused, it goes back to in review with GitHub's reason. ship.merge also moves the job back to in review the moment GitHub refuses, and the route allows merging to in review.",
+  "outcome": "Committed on the branch, waiting for the owner's review.",
+  "hard": "A job merged outside the card never passed through restarting, so settle's supervisor matching could not see it; it now checks whether the running commit contains the merge.",
+  "branch": "claude/project-thread-soctk6-merging",
+  "relates_to": ["estate/runtime/ship.py", "estate/runtime/jobs.py", "evals/deterministic/test_merging_settles.py"],
+  "lessons": [
+    {
+      "text": "Every state a job enters needs a way out that is read from the records; a refused merge left two jobs in merging and Fox reported them as waiting.",
+      "evidence": "test_a_refused_merge_goes_back_to_review_with_githubs_reason and the two merged-by-hand cases pass.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["estate/runtime/ship.py"]
+    }
+  ]
+}

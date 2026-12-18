@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for six eval upgrades from Anthropic's 'Demystifying evals for AI agents': regression and capability suites with a graduation list, a flaky detector on the scoreboard, pass^k for judge evals, judge calibration with Cohen's kappa, golden trajectories saved from a trace and replayed, and an outcome grader helper.",
+  "changed": "A capability marker that evals/conftest.py deselects unless --capability is given, a suite and passing column on eval_runs, a graduation list after 5 passing capability runs, short file hashes per failing test and a flaky list, the Alfred page panels for both, scripts/judge_k.py (make judge-k), 30 synthetic labelled turns with scripts/judge_calibration.py and a judge-side kappa warning below 0.6, alfred golden save with a replay eval and one synthetic fixture, and calendar_rows, facts and approval_rows in evals/helpers.py used by four test files.",
+  "outcome": "Seven commits on alfred/scoreboard (one per feature and one of review fixes), waiting for the owner's review. make eval: 2177 passed, 0 failed, 212 skipped, 1 deselected.",
+  "hard": "The workshop shell has no bare python or pytest and refuses make eval-capability, so the capability suite was run as uv run pytest --capability. The judge-side scripts could not be run: there is no key in the workshop, so pass^k and kappa have code and arithmetic tests but no real number yet.",
+  "before": {"passed": 2142, "failed": 0, "make_eval_seconds": 65.8, "suites": 1, "capability_tests": 0,
+             "flaky_detection": "none", "judge_runs_per_case": 1, "calibration_cases": 0,
+             "golden_fixtures": 0, "test_files_using_outcome_grader": 0},
+  "after": {"passed": 2177, "failed": 0, "make_eval_seconds": 64.9, "suites": 2, "capability_tests": 1,
+            "capability_pass_rate": "0 of 1",
+            "flaky_detection": "file hash per failing test, about 50 characters per failing file per run",
+            "judge_runs_per_case": "K", "calibration_cases": 30, "golden_fixtures": 1,
+            "test_files_using_outcome_grader": 4},
+  "why": "Deselecting capability tests in conftest keeps CI green without touching the protected .github/ and costs no run time; hashing failing files finds a flake from stored history instead of re-running every red test.",
+  "branch": "alfred/scoreboard",
+  "commit": "2a438ef",
+  "relates_to": [
+    "docs/decisions/0012-eval-suites-flaky-passk-calibration-golden.md",
+    "evals/conftest.py",
+    "evals/scoreboard.py",
+    "estate/runtime/selfmem.py",
+    "estate/ops/golden.py",
+    "scripts/judge_k.py",
+    "scripts/judge_calibration.py",
+    "evals/helpers.py"
+  ],
+  "lessons": [
+    {"text": "Read a pytest option from evals/conftest.py with a default: a bare pytest from the repo root loads that conftest too late to register it.",
+     "evidence": "The reviewer found getoption('capability') unguarded; fixed with a test in test_self_scoreboard.py at commit 2a438ef.",
+     "source": "commit", "confidence": 0.7,
+     "relates_to": ["evals/conftest.py"]},
+    {"text": "When a change makes the regression suite deselect tests, check that make eval-changed does not read pytest's exit 5 as a failure.",
+     "evidence": "The reviewer found eval_changed.py returned 5 when it picked only a capability test; fixed with a test in test_workshop_speed.py at commit 2a438ef.",
+     "source": "commit", "confidence": 0.6,
+     "relates_to": ["scripts/eval_changed.py"]}
+  ]
+}

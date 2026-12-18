@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked for two passed PRs, 182 (a verdict while a turn runs, keeping Gordon's lock-race fix) and 184 (one talk-model picker next to Send in every chat composer), to be reapplied on current trunk as new work, since the old branches could not be updated from the workshop.",
+  "changed": "Two commits on the job branch, one per old PR, applied by hand from trunk. PR 182: the dashboard, phone and approvals changes with test_verdict_while_busy.py. PR 184: the shared talkpick.js and talkpick.css, the talk payload on the room centres, and the Command and room composers moved to the shared picker, with test_talk_picker.py. Decision 0253 records the reapply.",
+  "outcome": "Committed, and the full deterministic suite is green; waiting for the blind review and the owner's ship.",
+  "hard": "Trunk's decision 0223 keeps the room Send enabled and only aria-disabled, where PR 184 set a real disabled; trunk won, and ctrSend now refuses while a pick saves.",
+  "after": {"passed": 5295, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-77",
+  "commit": "a3ae5f7",
+  "relates_to": ["docs/decisions/0253-reapply-prs-182-and-184-on-trunk.md", "docs/decisions/0229-one-talk-model-picker.md", "estate/ops/static/views/talkpick.js", "evals/deterministic/test_talk_picker.py", "evals/deterministic/test_verdict_while_busy.py"],
+  "lessons": [
+    {"text": "When reapplying an old PR on trunk, check later decisions on the same element; decision 0223 overrode PR 184's disabled Send and needed a ctrSend guard instead.",
+     "evidence": "test_talk_picker.py asserts tpkSaving() in ctrSend, and make eval passed 5295 at commit a3ae5f7.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/static/views/centre.js"]}
+  ]
+}

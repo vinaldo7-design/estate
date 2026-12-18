@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "asked": "Resolve the merge conflicts on PR 188 (Gordon performs) after PR 180 merged first, keeping both changes and one test rule set, rerun the suite, push, and leave the merge card to the owner. Second try after job 64 stopped without pushing.",
+  "changed": "Merged PR 188's head onto trunk by hand from git show output. testrules.py and review_gate.py take PR 188's whole-diff versions; review.py keeps PR 180's flags and notes structure but both now call testrules.check, so lost_tests is gone and there is one rule set. ship.py, estate.py, scheduler.py, the Gordon evals and docs take PR 188's hunks. test_gordon_review.py goes back to the same-file deleted test: PR 180 had moved it to another file to suit its per-file rules, and under the whole-diff rules a new test elsewhere covers that loss. Two new evals hold the single rule set: test_the_rule_set_is_defined_once and test_review_flags_and_notes_come_from_testrules. Decision 0242.",
+  "outcome": "make eval-changed green (1043 passed, 11 skipped). The workshop can push only to its own branch, so this ships as a new PR that supersedes PR 188; nothing was merged.",
+  "lessons": [
+    {"text": "When two PRs rewrite one rule module, check the other PR's evals for fixtures shaped to the old rules.",
+     "evidence": "test_a_deleted_or_skipped_test_is_flagged failed after the merge until PR 180's moved fixture was put back.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/gordon/testrules.py", "evals/deterministic/test_gordon_review.py"]}
+  ]
+}

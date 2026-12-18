@@ -1,0 +1,45 @@
+/* The Wing's command centre (decision 0202). views/centre-wing.js draws it;
+   every class starts with ctw-. Colours are the shell's --ctr-* tokens, which
+   views/centre.css sets from the Wing's room tokens. The chat takes 42%; the
+   workbench the rest. The panels inside the bench are the Builds page's
+   (bb-), so the bench sets the variables buildboard.css reads. */
+
+.ctr[data-room="wing"]{--ctr-cover-w:42%}
+.ctr[data-room="wing"] .ctr-body{grid-template-rows:minmax(0,1fr)}
+.ctw-grid{display:grid;grid-template-columns:42% minmax(0,1fr);gap:var(--space-3);min-height:0}
+.ctw-bench{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--ctr-line)}
+.ctw-tabs{display:flex;gap:var(--space-2);padding:var(--space-2) var(--space-3) 0;border-bottom:1px solid var(--ctr-line)}
+.ctw-tab{display:flex;align-items:baseline;gap:var(--space-2);font-family:var(--face-sans);color:var(--ctr-ink);background:transparent;
+  border:1px solid var(--ctr-line);border-bottom:0;min-height:var(--ctr-ctl);padding:var(--space-2) var(--space-4);cursor:pointer;text-align:left}
+.ctw-tab b{font-family:var(--face-sans);font-size:var(--text-base);font-weight:var(--font-weight-bold)}
+.ctw-tab span{font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--ctr-muted)}
+.ctw-tab[aria-selected="true"]{color:var(--room-white);background:var(--ctr-fill);border-color:var(--ctr-fill);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--space-2)),calc(100% - var(--space-2)) 100%,0 100%)}
+.ctw-tab[aria-selected="true"] span{color:var(--room-white)}
+.ctw-tab:hover,.ctw-tab:focus-visible{color:var(--ctr-accent)}
+
+/* the bench holds the Builds page's panels: its variables, not its grid */
+.ctw-panel.bb-page{display:flex;flex-direction:column;gap:var(--space-3);height:auto;min-height:0;flex:1;padding:var(--space-3);
+  --bb-tick:var(--ctr-tick);--bb-c:var(--ctr-ink);color:var(--ctr-ink)}
+.ctw-jobhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2) var(--space-3)}
+.ctw-jobhead .ctr-cap{flex-basis:100%;margin:0}
+.ctw-jobtitle{margin:0;font-family:var(--face-display);font-size:var(--text-lg);font-weight:400;letter-spacing:var(--tracking-display);text-transform:uppercase;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ctw-word{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--ctr-accent);border:1px solid var(--ctr-accent);padding:0 var(--spacing)}
+.ctw-sub{flex-basis:100%;margin:0;font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--ctr-muted)}
+.ctw-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(320 * var(--estate-px)),1fr));gap:var(--space-3)}
+.ctw-titleblock{display:grid;grid-template-columns:repeat(6,1fr);margin:0;border:1px solid var(--ctr-line)}
+.ctw-titleblock div{padding:var(--spacing) var(--space-2);border-right:1px solid var(--ctr-line)}
+.ctw-titleblock dt{font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ctr-muted)}
+.ctw-titleblock dd{margin:0;font-family:var(--face-mono);font-size:var(--text-xs)}
+.ctw-recipes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3)}
+.ctw-recipes p{margin:var(--spacing) 0 0}
+
+/* Fox's scope: a ranging reticle with a slow sweep */
+.ctw-ring{fill:none;stroke:var(--room-wing-line-strong);stroke-width:1.2}
+.ctw-thin{stroke:var(--ctr-line)}
+.ctw-cross,.ctw-ticks{fill:none;stroke:var(--ctr-accent);stroke-width:1.2}
+.ctw-sweep{transform-origin:100px 100px;animation:ctw-turn var(--motion-sweep) linear infinite}
+.ctw-sweep path{fill:var(--ctr-accent);opacity:.18}
+.ctw-dot{fill:var(--ctr-accent)}
+@keyframes ctw-turn{to{transform:rotate(360deg)}}

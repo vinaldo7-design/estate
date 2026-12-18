@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked to finish the Oracle to Donna rename everywhere a person can see it: Donna's chat lines showed the sender 'oracle', a '[oracle wildcards]' tag with a BEGIN DATA wrapper, and her wild cards as a raw JSON list.",
+  "changed": "command.py gains display_name, chat_text, lane_label and wildcard_text; channel lines carry name and to_name, Donna's lane turns make no owner line except wild cards as 'Wild card: topic, angle', every line's text is cleaned of data wrappers, lane tags and raw JSON, and a line cleaned to nothing is dropped. groupchat._line cleans its text too. Donna's trace label is '[Donna <label>]'. The phone Estate chat maps oracle to Donna and both views draw the line's name. New test test_chat_donna.py; decision 0217; PORT_LOG entry.",
+  "outcome": "Committed on the branch and shipped for review. The stored agent key 'oracle' was kept everywhere (traces, estate log, chat_log source, the oracle store and package, tool names, the voice route); old rows render as Donna through the display map. Runtime data was not searched or rewritten, and the phone and desktop were not checked by eye: the workshop cannot run the dashboard, so the test covers the channel data both read.",
+  "hard": "Three separate causes made one symptom: a missing phone name entry, Donna's lane turns counted as owner turns because they carry no channel, and no cleaning of line text.",
+  "before": {"passed": 5021, "failed": 1},
+  "after": {"passed": 5027, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-42",
+  "relates_to": ["estate/ops/command.py", "estate/ops/groupchat.py", "estate/runtime/oracle/turns.py", "estate/ops/static/phone/estate_chat.js", "estate/ops/static/views/command.js", "evals/deterministic/test_chat_donna.py", "docs/decisions/0217-donna-in-every-chat-line.md"],
+  "lessons": [
+    {"text": "A Donna lane turn has no channel, so _owner_turn lets it into the owner channel; check the turn_start 'oracle' label before treating a turn as the owner's.",
+     "evidence": "test_chat_donna.py fails without the lane_label check in command._owner_lines and passes with it in make eval.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/command.py"]}
+  ]
+}

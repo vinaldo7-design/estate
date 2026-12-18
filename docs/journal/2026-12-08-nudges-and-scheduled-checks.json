@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for nudges and scheduled checks, so Alfred can tell him something without being asked, on the Mac only, with decision record 0008 first.",
+  "changed": "Added estate/runtime/scheduler.py: checks from <home>/checks.json or four built-ins (events soon, approvals waiting over an hour, mail that needs a reply, a red eval scoreboard), nudges in <home>/nudges.db deduplicated by source and key, an optional osascript notification behind ALFRED_NOTIFY, and one daemon thread in the dashboard behind ALFRED_SCHEDULER. Ask checks run one agent turn only when agent_lock is free. Added alfred checks and make checks, the /nudges chat command, GET /api/nudges and POST /api/nudges/seen, the Nudges page (views/nudges.js and nudges.css) with a rail count, two integrations registry entries with logos, and 30 deterministic evals on a fake clock.",
+  "outcome": "Committed on the branch, waiting for review. The owner must regenerate .env.example, which is protected, before CI passes.",
+  "hard": "The first suite run failed five pins outside the new code: the route list, the frontend route check, the rail link count, the status.md line cap and the connection logos. The reviewer found that marking every nudge seen could hide one that arrived meanwhile, and that an ask turn borrows the shared agent's session. No baseline was run before the change, so the before count is not measured.",
+  "after": {"passed": 2058, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/runtime/scheduler.py", "evals/deterministic/test_scheduler.py", "docs/decisions/0008-nudges-and-scheduled-checks.md", "estate/ops/static/views/nudges.js"],
+  "lessons": [
+    {"text": "A new dashboard page or integration also needs the rail link count, the route pins and a connection logo updated in the evals.",
+     "evidence": "The first make eval-changed run failed five pinned checks in test_dashboard_routes, test_design_system, test_rulebook and test_static_assets, all fixed by those updates.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_dashboard_routes.py", "evals/deterministic/test_design_system.py", "evals/deterministic/test_static_assets.py"]}
+  ]
+}

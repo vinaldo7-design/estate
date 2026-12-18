@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner found typed phone replies cut short with a 'Shortened here' marker, even after a saved rule never to shorten them; he asked for the whole reply on the phone, the voice cap kept for calls, whole draft bodies on approval cards and a phone that never clips a reply; the card clamp in phone.css was held by another job.",
+  "changed": "style.SHORT keeps only the voice cap; a new PLAIN set makes a typed phone reply plain and whole; for_channel takes spoken so a call on the phone stays capped; app.py passes spoken; approvals.SENDERS shows the whole body on every message card; new eval test_phone_full_reply.py; decision 0237, a note on 0019 and a PORT_LOG section.",
+  "outcome": "make eval-changed: 1585 passed, 77 skipped. The phone's approval card body is still clamped to two lines in phone.css, held by another job and left for it.",
+  "hard": "A call on the phone runs as source 'phone', so dropping phone from SHORT alone would have uncapped calls; the cap had to key on the spoken flag.",
+  "branch": "claude/project-thread-yhmc9f-job-60",
+  "relates_to": ["0019", "0230", "0237"],
+  "lessons": [
+    {
+      "text": "A cut made to a reply after the model has finished cannot be stopped by any rule the model saves; shape length in the prompt, and keep only a safety-net cut for spoken replies.",
+      "evidence": "The owner's bug report of 2026-12-13 and test_phone_full_reply.py passing after the change.",
+      "source": "owner_words",
+      "confidence": 0.7,
+      "relates_to": ["0237"]
+    }
+  ]
+}

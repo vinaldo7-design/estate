@@ -1,0 +1,14 @@
+PR 185 (commit 8fdf140), evals/judge/test_texting_voice.py trimmed.
+diff --git a/evals/judge/test_texting_voice.py b/evals/judge/test_texting_voice.py
+new file mode 100644
+--- /dev/null
++++ b/evals/judge/test_texting_voice.py
+@@ -0,0 +1,40 @@
++import pytest
++from evals.helpers import HAS_KEY
++pytestmark = pytest.mark.skipif(not HAS_KEY, reason="the writer and the judge need a key")
++@pytest.fixture
++def thread(tmp_path, monkeypatch):
++    ...
++def test_the_reply_to_sana_is_alfreds_and_only_what_was_asked(thread):
++    ...

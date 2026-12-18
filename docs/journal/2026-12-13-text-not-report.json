@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner asked that texts be written to the person who receives them, in a real text register rather than as a report, and that a send_imessage without to and body be refused before an approval card.",
+  "changed": "The texting skill gained a second-person step, a text-register step, bad and good pairs and a 'tell her X' edge case. imessage.refusal now refuses a send with no target or body, and a new register_problem refuses lists of more than three items, report phrases, and the single recipient written about as 'her'. A fixture rebuilt from approvals request 73, a deterministic eval and a judge eval.",
+  "outcome": "Committed on the job branch, waiting for review. Not stacked on the open texting rework branch, which the workshop shell cannot check out.",
+  "hard": "Keeping the third-person rule narrow: code cannot know who 'her' is, so it needs two phrases and no 'you' anywhere.",
+  "before": {"passed": 5118, "failed": 0},
+  "relates_to": ["skills/texting/SKILL.md", "estate/tools/imessage.py", "evals/rosa_fixture.py", "evals/deterministic/test_texting_register.py", "evals/judge/test_texting_register.py", "docs/decisions/0238-a-text-not-a-report.md"],
+  "lessons": [],
+  "skills": []
+}

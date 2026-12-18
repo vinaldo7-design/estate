@@ -1,0 +1,43 @@
+/* The Manor's command centre (decision 0201). views/centre-manor.js draws it;
+   every class starts with ctm-. Colours are the shell's --ctr-* tokens, which
+   views/centre.css sets from the Manor's room tokens. Columns 300, flexible
+   and 360 design pixels. */
+
+.ctr[data-room="manor"] .ctr-body{grid-template-rows:minmax(0,1fr)}
+.ctm-grid{display:grid;grid-template-columns:calc(300 * var(--estate-px)) minmax(0,1fr) calc(360 * var(--estate-px));gap:var(--space-3);min-height:0}
+.ctm-rail{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.ctm-search{width:100%}
+.ctm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--spacing)}
+.ctm-thread{display:grid;grid-template-columns:auto 1fr;column-gap:var(--space-2);width:100%;text-align:left;font:inherit;color:var(--ctr-ink);
+  background:transparent;border:1px solid transparent;padding:var(--spacing) var(--space-2);cursor:pointer}
+.ctm-thread time{grid-row:span 2;font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--ctr-muted)}
+.ctm-thread:hover,.ctm-thread:focus-visible{border-color:var(--ctr-line)}
+.ctm-thread.ctm-on{border-color:var(--ctr-accent);background:var(--ctr-well)}
+.ctm-title{margin:0;overflow-wrap:anywhere}
+.ctm-sub{font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--ctr-muted);margin:0}
+.ctm-older{margin:var(--space-2) 0 0;color:var(--ctr-muted);font-size:var(--text-xs)}
+.ctm-doing{margin:0;font-size:var(--text-base)}
+.ctm-facts{display:flex;gap:var(--space-3);flex-wrap:wrap;margin:var(--space-2) 0 0;font-size:var(--text-xs);color:var(--ctr-muted)}
+.ctm-facts b{color:var(--ctr-ink)}
+.ctm-req{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2);padding:var(--space-2) 0;border-top:1px solid var(--ctr-line)}
+.ctm-n{font-family:var(--face-mono);color:var(--ctr-accent)}
+.ctm-btns{display:flex;gap:var(--space-2);margin-top:var(--spacing)}
+.ctm-btns a.ctr-bt{text-decoration:none}
+.ctm-yes{background:var(--ctr-fill);border-color:var(--ctr-fill);color:var(--room-white)}
+.ctm-next{display:grid;grid-template-columns:calc(48 * var(--estate-px)) 1fr;gap:var(--space-2)}
+.ctm-next time{font-family:var(--face-mono);color:var(--ctr-accent)}
+.ctm-nums{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.ctm-num{display:flex;flex-direction:column;gap:var(--spacing)}
+.ctm-big{font-family:var(--face-display);font-size:var(--text-lg);color:var(--ctr-ink)}
+.ctm-spark{width:100%;height:calc(24 * var(--estate-px))}
+.ctm-spark polyline{fill:none;stroke:var(--ctr-accent);stroke-width:1.5}
+.ctm-spark circle{fill:var(--ctr-accent)}
+.ctm-depth{margin-top:auto}
+.ctm-card{align-self:flex-start}
+
+/* Alfred's orb: always glowing, a slow breath */
+.ctm-halo{fill:none;stroke:var(--ctr-line);stroke-width:1}
+.ctm-ring{fill:none;stroke:var(--ctr-accent);stroke-width:1;stroke-dasharray:4 6;transform-origin:100px 100px;animation:ctm-turn calc(4 * var(--motion-sweep)) linear infinite}
+.ctm-orb{transform-origin:100px 100px;animation:ctm-breathe calc(2 * var(--motion-pulse)) var(--motion-ease) infinite;filter:drop-shadow(0 0 calc(18 * var(--estate-px)) var(--ctr-accent))}
+@keyframes ctm-breathe{0%,100%{transform:scale(.92);opacity:.85}50%{transform:scale(1.04);opacity:1}}
+@keyframes ctm-turn{to{transform:rotate(360deg)}}

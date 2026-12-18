@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 4 of 7 of The Estate: Builds, with the job board by group, this week's figures, the builders, the selected job's contract, steps, files and the right column with each slice of the build tree, built as slices, every figure real or hidden.",
+  "changed": "Added estate/ops/buildboard.py and GET /api/buildboard (one key per panel, null when its source cannot be read; nothing new stored: the board and week from the jobs table, the contract and checks from the brief, slices from the slices table, the merge card from approvals.db, steps, log and cost from the trace turns that carry the job) and the Builds page (views/buildboard.js, buildboard.css) at #builds. The old Builds page is the Job table at #jobs, still on the rail.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The first run of both slices came back with nothing changed in about a minute each: the brief told the workers to read the decision record, and it was written but not committed, so their worktrees did not hold it. Committing it and sending the same slices again merged both. Several mockup panels have no source (busy slice workers, lines added and removed, three of the checks, worker cost) and are hidden and listed in the decision. The page has not been opened in a browser.",
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/buildboard.py", "estate/ops/static/views/buildboard.js", "evals/deterministic/test_buildboard_data.py", "evals/deterministic/test_buildboard_wiring.py", "docs/decisions/0090-estate-builds.md"],
+  "lessons": [
+    {"text": "Commit the decision record before calling build_slices: a worker's worktree is cut from the branch's last commit, so a file that is only written or staged is not there for it to read.",
+     "evidence": "Both slices of step 4 came back 'the worker changed nothing' while decision 0090 was staged but not committed; after commit 1c6aa63 the same two slices merged.",
+     "source": "commit", "confidence": 0.7,
+     "relates_to": ["estate/runtime/tree.py", "estate/runtime/pool.py"]}
+  ]
+}

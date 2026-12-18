@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 6 of 7 of The Estate: the Memory page (Alfred's strongroom and Fox's library by store, the searchable list, the selected entry with its original words, date and source, the sorting and the needs-your-word queue), built as slices, every figure real or hidden, old pages kept reachable.",
+  "changed": "Added estate/ops/memorybook.py with GET /api/memorybook (read-only, nothing new stored; store sizes come from the Graph page's own function) and the Memory page (views/memorybook.js, memorybook.css) at #memorybook, which the Memory tab now opens. Its writes go through routes that already existed. The old Memory page keeps #memory and is Memory pillars on the rail.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The first run of both slices came back unbuilt: the decision record they were told to read was written but not committed, so their worktrees did not hold it. The reviewer then found that the search box was blanked by an answer one search behind, that a failed save lost the typed correction, and that times with no zone were read as local; no text check had seen any of them. The page has not been opened in a browser.",
+  "before": {"passed": 3681, "failed": 5},
+  "after": {"passed": 3720, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/memorybook.py", "estate/ops/static/views/memorybook.js", "estate/ops/static/views/memorybook.css", "evals/deterministic/test_memorybook_wiring.py", "docs/decisions/0092-estate-memory.md"],
+  "lessons": [
+    {"text": "Commit the decision record before calling build_slices: a slice's worktree is cut from the branch's last commit, so a record that is only written is not there for the worker or the slice reviewer to read.",
+     "evidence": "Both step 6 slices were refused on the first run with 'docs/decisions/0092-estate-memory.md is not in this worktree'; after commit 4986977 held the record, the same two briefs merged.",
+     "source": "commit", "confidence": 0.8,
+     "relates_to": ["docs/decisions/0092-estate-memory.md", "estate/runtime/tree.py"]}
+  ]
+}

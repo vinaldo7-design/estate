@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "asked": "Build step 1 of 5 of the Estate's in-depth pages: the shared shell. One route per room, the room links in the top bar, the seven-section frame, the not recorded convention and each room's colours as tokens, built as slices with the build tree.",
+  "changed": "estate/ops/indepth.py gives each room its seven sections, every one marked not recorded until a later step reads it. views/indepth.js and indepth.css draw the frame; design/room-tokens.css holds the four rooms' colours. dashboard.py serves /api/indepth/<room> and sends /estate/<room>/in-depth to the page. index.html and estate.js add the four room links to the top bar and light the open room. Decision 0145, four new eval files, and status, architecture, PORT_LOG and the two static READMEs updated.",
+  "outcome": "Three slices merged through the build tree without a retry (two on Sonnet, one on Opus), then the wiring by hand. make lint is clean. The scoreboard's last whole run shows 4518 passed and 0 failed, up from 4477. make eval still exits 2 with no failing test in the output that could be read; the cause was not found in this session.",
+  "hard": "The end of make eval's output is buried under skip notices for tests that need node, so the summary line cannot be read from the workshop shell. The verdict had to come from the scoreboard.",
+  "before": {"passed": 4477, "failed": 0},
+  "after": {"passed": 4518, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["docs/decisions/0145-estate-in-depth-shell.md"],
+  "lessons": []
+}

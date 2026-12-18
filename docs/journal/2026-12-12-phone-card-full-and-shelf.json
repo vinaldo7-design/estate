@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner could not expand a phone approval card to read its whole message or Gordon's full reason, and wanted to shelve a card to the back so he could approve others first.",
+  "changed": "An ask card has Read it all (or a tap on the card), which shows every argument in full and opens Gordon's whole verdict; Shelve moves it to the back of the queue, kept on the phone, without declining. The card's button handler no longer sends every act to the peer pages first, which had made Next, More and Approve do nothing.",
+  "outcome": "Merged and live; checked in a stubbed phone page at 390 px.",
+  "hard": "The root of 'cannot expand' was a handler order bug: one branch took every button with an action, so the later branches never ran.",
+  "branch": "claude/project-thread-soctk6-cards",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/ops/static/phone/phone.css", "evals/deterministic/test_phone_card_full_and_shelf.py"],
+  "lessons": [
+    {
+      "text": "An else-if chain with a catch-all branch must let that branch say whether it took the event, or every later branch is dead.",
+      "evidence": "test_card_buttons_are_not_swallowed_by_the_peer_handler pins the fixed order.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["estate/ops/static/phone/phone.js"]
+    }
+  ]
+}

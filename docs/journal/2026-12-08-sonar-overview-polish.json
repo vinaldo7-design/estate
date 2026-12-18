@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner restarted the dashboard on the Sonar redesign and asked for three small overview fixes: a compact token count in the today tile, a Consolidation label that names the trigger that runs, and a reply wire label that is not clipped.",
+  "changed": "The today tile shows lgTokShort (570.4M) with the full figure in a title attribute through a new optional title on uiStatBand; collect() serves consolidate_trigger and the Consolidation box reads 'when it is worth keeping' by default and 'every N exchanges' under the count trigger; the reply label moved above the Reply box. The archSVG hash pin moved with a note.",
+  "outcome": "Three commits on the branch, waiting for review.",
+  "hard": "Node is not installed on this machine, so the evals that render the SVG and the stat band skip here; static checks and a collect() check carry the proof locally.",
+  "branch": "alfred/scoreboard",
+  "relates_to": [
+    "estate/ops/static/js/views.js",
+    "estate/ops/static/js/ui.js",
+    "estate/ops/static/js/diagram.js",
+    "estate/ops/dashboard.py",
+    "evals/deterministic/test_overview_polish.py",
+    "evals/deterministic/test_observability.py",
+    "docs/decisions/0024-sonar-redesign.md"
+  ]
+}

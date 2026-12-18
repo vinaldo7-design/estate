@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked for the path from asking Fox for a build to shipping it to be redone: watch Fox build, see how Gordon checks and why he fails something, have failures go back to Fox before any approval card, and have Approve always ship.",
+  "changed": "Built in the project thread, not by Fox, because it changes Gordon's gate and the approval path themselves. Merge cards start as 'checking' and are released only on Gordon's pass. New check_run.py runs the suite at the PR head, at the trunk when something fails, and reads GitHub CI, logging each step. review_gate.decide splits problems from notes; verify gives each failed Done means line an independent second look; a fail requeues the job with a fix brief (rounds and fix columns, in_review to queued); three rounds or no progress hands the owner a stuck card. ship.merge no longer checks Gordon; ship.hold removed. Builds page gains a live 'Gordon's check' panel and a 60-step log; the phone job card shows his steps.",
+  "outcome": "Committed on the branch and opened as a pull request for the owner's ship.",
+  "hard": "A held or blocked card from before the change still exists in the store; it is now approvable as it is. approvals.py sat one line under the 800-line cap, so release and drop live in ship.py.",
+  "branch": "claude/project-thread-7n7pra",
+  "relates_to": [
+    "estate/runtime/review_gate.py",
+    "estate/runtime/check_run.py",
+    "estate/runtime/ship.py",
+    "estate/runtime/jobs.py",
+    "estate/ops/buildboard.py",
+    "estate/ops/phone.py",
+    "evals/deterministic/test_gordon_first.py",
+    "docs/decisions/0247-gordon-checks-first.md"
+  ],
+  "lessons": []
+}

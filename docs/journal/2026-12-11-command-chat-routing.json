@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner reported that messages sent from the Command page's chat did not go through.",
+  "changed": "Built by Claude Code, not Fox (decision 0174). The Command page sends to Alfred unless the message starts with Fox's name or Fox is picked on the chip, as agents.route does on every other door. A send that cannot go, or a reply the channel does not draw, is shown under the command line.",
+  "outcome": "Draft PR on branch claude/project-thread-vmgszg-command-chat, waiting for the owner's ship. 4637 deterministic evals pass. Checked in a browser: routed by keyword, a test message became a queued Fox job and never showed in the log.",
+  "hard": "Fox's job briefs are logged as the owner's turns to Fox, so the routing rule that followed the last person spoken to nearly always chose Fox.",
+  "branch": "claude/project-thread-vmgszg-command-chat",
+  "relates_to": ["estate/ops/command.py", "estate/ops/static/views/command.js", "estate/ops/static/views/command.css", "evals/deterministic/test_command_data.py", "evals/deterministic/test_command_page.py", "docs/decisions/0174-command-chat-sends-to-alfred-unless-you-name-fox.md"]
+}

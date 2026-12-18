@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked why Fox sat idle after the restart; the fix is to make the queue restart itself and lift the open-file limit.",
+  "changed": "Written by Claude Code, not Fox. The supervisor lifts its open-file limit to 4096, the launchd template sets it, and a dashboard watchdog restarts a queue left stalled for five minutes. Decision 0193.",
+  "outcome": "Draft PR waiting for the owner's ship.",
+  "hard": "The shared venv had also lost claude-agent-sdk at about 18:00, so a restart alone would have crashed Fox's next job; it was reinstalled by hand.",
+  "branch": "claude/project-thread-61mnfi-fox-watchdog",
+  "relates_to": ["scripts/supervisor.py", "estate/ops/dashboard.py", "scripts/launchd/com.estate.supervisor.plist", "evals/deterministic/test_fox_watchdog.py"],
+  "lessons": [
+    {"text": "A background start thread that can die needs a watchdog, or a queued job waits forever without a word.",
+     "evidence": "Job 30's start thread died on Errno 24 at 18:30 SGT and Fox stayed idle for 50 minutes.",
+     "source": "owner_words", "confidence": 0.85,
+     "relates_to": ["estate/ops/dashboard.py"]},
+    {"text": "Reinstalling dev tools into the shared venv can drop the plan extra, so check claude-agent-sdk imports before any restart.",
+     "evidence": "On 2026-12-11 the shared venv lost claude-agent-sdk around 18:00 SGT and had to be reinstalled before Fox could run.",
+     "source": "owner_words", "confidence": 0.8,
+     "relates_to": ["pyproject.toml"]}
+  ]
+}

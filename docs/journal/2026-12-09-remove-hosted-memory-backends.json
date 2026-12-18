@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Audit cut 2 of 3: remove the hosted semantic-memory backends left from the upstream port (Mem0, Zep, LangMem, Supabase), their branches, settings, Connections cards, logos, extras, docs and evals, keeping the local memory path, Notion, Shared Memory and every connector the owner uses. The owner deleted the store files and logos with git rm; the workshop does the rest as one commit.",
+  "changed": "Memory always builds SqliteFactStore (_make_fact_store removed); Settings.semantic_store, the four integrations entries, the arena and supabase extras, FactStore.settle, SqliteFactStore.settle and env_or are gone. The interchange hosted_store flag reads the episodic store only. The conformance suite runs on SQLite alone and gains an eval that memory loads and searches with no hosted backend and a stale ALFRED_SEMANTIC_STORE set; test_unused_extras pins that no hosted memory package comes back; the Zep tests left test_swallowed_failures. README, CONTRIBUTING, roadmap, architecture, docs/README, the playbook (cut to a retired note), PORT_LOG and decision 0052 updated.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/memory/__init__.py", "estate/config.py", "estate/integrations.py", "estate/ops/interchange.py", "estate/memory/semantic/base.py", "estate/memory/semantic/store.py", "pyproject.toml", "evals/deterministic/test_fact_store_conformance.py", "evals/deterministic/test_unused_extras.py", "docs/PORT_LOG.md", "docs/decisions/0052-remove-hosted-memory-backends.md"],
+  "hard": "The workshop cannot delete files or edit .env.example, so sql/init_supabase.sql, docs/memory-backends-playbook.md and the .env.example blocks are left for the owner. A new test first scanned examples/, which the rulebook forbids evals to read, and the first journal draft used the wrong field names.",
+  "retro": "brain.py and consolidation.py had no backend branches: their Mem0 and Zep mentions are research subjects in examples, so they stayed. The reviewer found two PORT_LOG lines from cut 1 that this cut made false.",
+  "lessons": [],
+  "before": {"passed": 2842, "failed": 0},
+  "after": {"passed": 2838, "failed": 0}
+}

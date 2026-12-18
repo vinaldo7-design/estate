@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner approved the round-3 phone mockup and asked for it built: one skeleton for both agents, every mark wired to real data.",
+  "changed": "Redrew the phone app as one page with an agent switch and three states. Added core.js (the dial, token arc, orb and radar as plain functions), a read-only home route, two audio analysers on the call, a shared card on the existing approvals route, and the round-3 evals. Wrote each removal in the port log.",
+  "outcome": "Committed on the branch, waiting for the blind review. The node-run drawing evals skip on this machine, and nothing has run in a browser or on a real phone.",
+  "hard": "Most existing phone evals pin markup and function bodies, so the call machinery was kept in place and only the view layer was replaced. The new faces are declared before their files exist, which needed a narrow allowance in the font eval.",
+  "before": {"passed": 3381, "failed": 5},
+  "after": {"passed": 3397, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/static/phone/core.js", "estate/ops/static/phone/phone.js", "estate/ops/phone.py",
+                 "evals/deterministic/test_phone_round3.py", "docs/decisions/0083-phone-round-3.md"],
+  "lessons": [
+    {"text": "A new file under static/phone needs its path in PHONE_FILES, in phone.FILES and in the pinned routes of test_dashboard_routes.py in the same change.",
+     "evidence": "test_every_route_in_the_handler_is_pinned failed on /phone/core.js until all three were added.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_dashboard_routes.py", "estate/ops/phone.py"]}
+  ]
+}

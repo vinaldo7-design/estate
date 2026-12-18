@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for phone calls that feel like a conversation: Alfred finishes speaking instead of cutting himself off on his own echo, mute silences only the owner, and call turns are prompted to answer in a spoken register.",
+  "changed": "phone.js is half-duplex: phChunk ignores the mic while Alfred speaks, has lines queued, or within a 700 ms tail, and the talk-over barge-in is gone; a tap on the circle interrupts. phMute no longer disables the mic track. style.SPOKEN is added to the system prompt (label system.spoken) when Alfred.respond(spoken=True), set by the phone call, the Mac call mode and alfred voice. Decision 0032, status, port log.",
+  "outcome": "Committed on the branch, waiting for review. Not tried on a real iPhone.",
+  "hard": "The decision number the owner named, 0031, was taken, so the record is 0032. The reviewer caught that a reply queued after a tap could lose its echo tail; the drain now reads the cut per line.",
+  "before": {"passed": 2718, "failed": 0},
+  "after": {"passed": 2730, "failed": 0},
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/runtime/style.py", "estate/runtime/session.py", "estate/app.py", "estate/ops/phone.py", "estate/ops/dashboard.py", "estate/gateway/voice.py", "evals/deterministic/test_spoken_style.py", "evals/deterministic/test_phone.py", "docs/decisions/0032-phone-call-half-duplex-and-spoken-style.md"],
+  "lessons": []
+}

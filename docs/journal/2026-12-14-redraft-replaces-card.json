@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner asked that a redrafted text replace its pending card at once, that the chat line about it be true, and that speech on a call never wait behind a card, with timing logged.",
+  "changed": "send_imessage queued for the same recipient and signer now declines the earlier pending card as replaced, and the tool text says so only when it happened. The voice is sent the reply alone. The phone drops an ask on a withdrawn card and logs call timing through the speak endpoint. Decision 0250.",
+  "outcome": "Gordon failed the first PR. The second pass adds a conversation column so a redraft replaces only within one thread, makes the dashboard redraw its approvals on approval_queued, bounds the phone's speak request at 20 seconds, and adds evals for Lucius, Donna, the talk-turn hook, other conversations and audio with a card open. The third pass drops the 30 minute window, passes the talk turn's notify to its Gate, redraws the dashboard's approvals on the 450 ms event poll for a card from any channel, adds an end-to-end eval of two phone turns on one Alfred, and replaces two string checks with node tests. The phone.js items (a line held past 20 seconds, timing mid-turn) wait on job 56. Waiting for the owner's ship.",
+  "hard": "The first record guessed a suspended iOS AudioContext. phPlay already caps resume and decode, so the hang had to be the unbounded speak request in phSay. Gordon was right to ask for the cause. Older evals pinned the exact speak call text and were updated.",
+  "branch": "claude/project-thread-yhmc9f-job-74",
+  "relates_to": [
+    "estate/runtime/approvals.py",
+    "estate/gateway/voice.py",
+    "estate/ops/phone.py",
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_approvals_redraft.py",
+    "evals/deterministic/test_call_card_and_timing.py",
+    "docs/decisions/0250-redraft-replaces-and-speech-not-behind-card.md"
+  ],
+  "lessons": [
+    {"text": "A change to a phone.js speak request must update the source pins in test_call_memory, test_fox_voice and test_phone_calls_every_agent, which quote the call exactly.",
+     "evidence": "make eval-changed failed those three tests until their pins were updated in job 74.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_phone_calls_every_agent.py"]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "asked": "Fix Gordon's failed check on the texts-introduce-themselves pull request: personas and texting.py docstring not updated, four test_texting evals read as deleted, and Alfred's config hash pin failing.",
+  "changed": "FOX.md and ORACLE.md ask for a natural introduction in a text, with their previous shas added to agents.OLD_DEFAULTS; texting.py docstring no longer describes the prefix; call.py notes that ask_line never relied on it; test_call_sends uses natural introductions; the four test_texting names are restored with bodies for the new rule; FOX_TEXT_PIN and Alfred's PINNED hash move with history notes; PORT_LOG and decision 0262 updated.",
+  "outcome": "Full make eval: 5367 passed, 0 failed. render.js, call.js and phone.js were left untouched because they hold no prefix, only spoken greetings to the owner.",
+  "hard": "A persona edit moves three pins at once: OLD_DEFAULTS, FOX_TEXT_PIN in two tests, and Alfred's config hash, which make eval-changed does not pick up unless its test file is touched.",
+  "before": {"passed": 5363, "failed": 1},
+  "after": {"passed": 5367, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-87",
+  "relates_to": ["estate/runtime/personas/FOX.md", "estate/runtime/personas/ORACLE.md", "estate/runtime/agents.py", "evals/deterministic/test_texting.py", "evals/deterministic/test_alfred_unchanged_by_fox.py"],
+  "lessons": [
+    {"text": "When renaming an eval, keep the old name if the behaviour it names still holds; the blind review reads a missing name as a deleted test.",
+     "evidence": "Gordon's check on the pull request failed four renamed test_texting evals as deletions.",
+     "source": "decline", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_texting.py"]},
+    {"text": "A change to Alfred's texting skill or tool descriptions moves PINNED in test_alfred_unchanged_by_fox; run the full make eval, since make eval-changed may not select it.",
+     "evidence": "Gordon's check failed test_alfreds_config_hash_is_the_one_measured_before_fox on the first commit, which eval-changed had not run.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_alfred_unchanged_by_fox.py"]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for eight trace and observability upgrades, modelled on the OpenTelemetry GenAI conventions, Langfuse and Phoenix: GenAI names on llm and tool lines, the gate and memory retrieval as trace events, a config hash on turn_start, trace search, a slow-turn explainer, Promote to eval, failure signals on the Turns list, and a By config table.",
+  "changed": "gen_ai.request.model, gen_ai.usage.input_tokens and output_tokens on llm lines and gen_ai.tool.name on tool lines beside the old keys; the gate event carries its query and new memory_query and memory_injected events record hit ids (a 10-digit hash of each memory's text); turn_start carries config_hash and model; estate/ops/trace_search.py with GET /api/traces/search and a Trace search page; observability.time_split with GET /api/turns/<id>/time and a bar on the turn page; POST /api/turns/<id>/promote writing golden/pending/ candidates; loop_guard, tool_errors, declined and thumb on each /api/turns row with filters; by_config on the Observability payload with a table on its Turns tab.",
+  "outcome": "Eleven commits on alfred/scoreboard, waiting for the owner's review. make eval: 2202 passed, 0 failed, 213 skipped, 1 deselected.",
+  "hard": "The first full make eval found 11 failures that make eval-changed had not selected: the Interchange census needs every new event kind placed, and the decision checker needs Chosen, Why and Second choice headings. A test of the gate event's exact shape also needed the new query field. The dashboard's route guards (pinned routes, literal self.path checks, design tokens, rail link count) each needed a matching change.",
+  "before": {"passed": 2177, "failed": 0, "make_eval_seconds": 64.9, "genai_keys_llm_line": 1, "genai_keys_tool_line": 3,
+             "memory_hit_ids_in_trace_manifest_off": 0, "turn_start_fields": 3, "steps_to_keep_a_turn_as_fixture": 2,
+             "failure_signals_on_turns_list": 0, "trace_search": "none"},
+  "after": {"passed": 2202, "failed": 0, "make_eval_seconds": 66.6, "genai_keys_llm_line": 4, "genai_keys_tool_line": 4,
+            "memory_hit_ids_in_trace_manifest_off": "one per hit", "turn_start_fields": 5, "steps_to_keep_a_turn_as_fixture": 1,
+            "failure_signals_on_turns_list": 4, "trace_search": "one query over every day file"},
+  "why": "Adding the semconv names beside the old keys keeps every existing trace reader working at about 120 characters a line, and hashing memory text for hit ids needed no change to any of the five fact stores.",
+  "branch": "alfred/scoreboard",
+  "commit": "fb68ce1",
+  "relates_to": [
+    "docs/decisions/0013-trace-and-observability-upgrades.md",
+    "estate/ops/tracing.py",
+    "estate/ops/observability.py",
+    "estate/ops/trace_search.py",
+    "estate/ops/ledger.py",
+    "estate/ops/golden.py",
+    "estate/ops/dashboard.py",
+    "estate/memory/__init__.py",
+    "estate/ops/interchange.py"
+  ],
+  "lessons": [
+    {"text": "A new trace event kind must be placed in interchange.py EVENT_STATION or NO_STATION; make eval-changed does not pick test_interchange.py for a change in estate/memory, so run the full make eval before calling it done.",
+     "evidence": "The full make eval failed 10 interchange tests on memory_query and memory_injected after make eval-changed passed; fixed in the Interchange commit after fb68ce1.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/interchange.py", "scripts/eval_changed.py"]}
+  ]
+}

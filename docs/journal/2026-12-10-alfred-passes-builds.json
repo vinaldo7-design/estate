@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner asked for Phase 5 of the Fox plan: three tools for Alfred to hand a build over, relay the builder's report and read the job board; a typed brief that keeps the owner's wording intact; a read-back and a go before work starts; a gate on Done; a view of the logs and health for the builder; and a guard so that wording from messages or logs stays out of commits, lessons and self.db.",
+  "changed": "brief.py holds the nine-field contract, the filter, the logged handoff that can refuse, the go, check binding, the fixed-field report and the Done gate. jobs.py stores the contract, checks and report, and refuses in_review until the checks passed. fox_desk.py gives Alfred pass_to_fox, forward and builds, appends the read-back and the report to his reply as stored, and corrects an unbacked merged claim. health.py gives the builder a numbers-only summary and a logs reader. quotes.py records what the logs reader showed, and the self.db write gate and the Done gate refuse a text that repeats eight words in a row from it.",
+  "outcome": "Committed on the branch, not pushed, waiting for the blind review. Nothing here has run on a real builder turn: the evals use a stub turn, a stub check runner and a fixture trace.",
+  "hard": "The model must never get the chance to retype the wording, so the pass tool takes no wording argument at all and the harness copies the turn's message. The Done refusal had to sit in jobs.move, since the dashboard and the ship path both move jobs.",
+  "before": {"passed": 3291, "failed": 0},
+  "after": {"passed": 3353, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/brief.py", "estate/runtime/quotes.py", "estate/runtime/jobs.py",
+                 "estate/ops/health.py", "estate/tools/fox_desk.py", "estate/ops/dashboard.py",
+                 "evals/deterministic/test_brief.py", "evals/deterministic/test_fox_desk.py",
+                 "evals/deterministic/test_health.py", "evals/deterministic/test_fox_go.py",
+                 "docs/decisions/0078-alfred-passes-builds.md"],
+  "lessons": [
+    {"text": "A new tool in Alfred's default registry needs a row in interchange.TOOLS and TOOL_LEGS, a source in corpus.SOURCES or OWN, and a new pinned hash in test_alfred_unchanged_by_fox.",
+     "evidence": "make eval-changed failed test_alfred_unchanged_by_fox and test_corpus_tags after three tools were registered, and passed once the pin and the sources were added.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/interchange.py", "estate/ops/corpus.py",
+                    "evals/deterministic/test_alfred_unchanged_by_fox.py"]}
+  ]
+}

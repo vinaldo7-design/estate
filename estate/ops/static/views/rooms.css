@@ -1,0 +1,129 @@
+/* The Estate, step 5 of 7: the Overview page (decision 0091). views/rooms.js
+   draws it and views/rooms-estate.js its canvas; every class starts with rm-.
+
+   One colour family, from design/estate.css: pale ice on near-black, Fox the
+   darker blue. Who is in a room is said in words. Square panels with corner
+   ticks. The board is 1440 x 900: columns 320, flexible and 390 design pixels,
+   the canvas 694 x 636, and --estate-px scales them down to a 13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, as views/buildboard.css does, so the rules below keep to
+   the shared tokens (evals/deterministic/test_design_system.py) and still scale
+   with the board. evals/deterministic/test_rooms_page.py pins this file. */
+
+.rm-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --rm-chrome:calc(96 * var(--estate-px));
+  --rm-tick:calc(10 * var(--estate-px));
+  --rm-c:var(--estate-ink);
+  display:grid;
+  grid-template-columns:minmax(calc(200 * var(--estate-px)),0.8fr) minmax(calc(280 * var(--estate-px)),1.6fr) minmax(calc(220 * var(--estate-px)),1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--rm-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.rm-page [hidden]{display:none}
+
+/* who: Fox the darker blue */
+.rm-page [data-agent="fox"]{--rm-c:var(--estate-fox)}
+.rm-page [data-agent="alfred"]{--rm-c:var(--estate-alfred)}
+
+.rm-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the three columns, each scrolling on its own ------------------------- */
+.rm-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.rm-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.rm-mod::before,.rm-mod::after{content:"";position:absolute;width:var(--rm-tick);height:var(--rm-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.rm-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.rm-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+.rm-rooms{flex-shrink:1;min-height:calc(240 * var(--estate-px));overflow-y:auto;scrollbar-width:thin}
+
+.rm-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.rm-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--estate-ink)}
+.rm-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.rm-cap{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.rm-sub{color:var(--estate-dim);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.rm-num{font-family:var(--face-display);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;
+  color:var(--estate-ink)}
+.rm-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--estate-ink)}
+.rm-here{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--spacing) * 0.5)}
+.rm-who{font-family:var(--face-display);font-weight:var(--font-weight-medium);color:var(--rm-c);
+  letter-spacing:var(--tracking-display);font-size:var(--text-2xs);white-space:nowrap}
+
+/* ---- lists and rows ---------------------------------------------------------- */
+.rm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rm-grp{margin:var(--space-3) 0 var(--spacing);font-family:var(--face-display);font-size:var(--text-2xs);
+  font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--estate-muted)}
+.rm-mh+.rm-grp{margin-top:0}
+
+.rm-page button{border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);
+  color:var(--estate-ink);background:transparent;border:0;border-bottom:1px solid var(--estate-rule-soft)}
+.rm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2);
+  width:100%;padding:calc(var(--spacing) * 1.5) 0;text-align:left;cursor:pointer;
+  transition:background var(--motion-fast) var(--motion-ease)}
+.rm-row:hover{border-bottom-color:var(--estate-rule)}
+.rm-page .rm-on{border-left:2px solid var(--estate-highlight);padding:calc(var(--spacing) * 1.5) var(--space-2);
+  background:var(--estate-sheen)}
+
+/* a label-and-value row */
+.rm-ro{display:grid;grid-template-columns:calc(110 * var(--estate-px)) minmax(0,1fr);align-items:baseline;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.rm-k{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.rm-v{min-width:0;color:var(--estate-ink);overflow-wrap:anywhere}
+
+/* a room's visits today: name, visits, time inside */
+.rm-visit{display:grid;grid-template-columns:minmax(0,1fr) calc(48 * var(--estate-px)) calc(72 * var(--estate-px));
+  align-items:baseline;gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.rm-page button:focus-visible,.rm-row:focus-visible,.rm-canvas:focus-visible,.rm-page :focus-visible{
+  outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* ---- figures ------------------------------------------------------------------ */
+.rm-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-2)}
+.rm-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5);min-width:0}
+.rm-stat .rm-num{font-size:var(--text-xl);line-height:1}
+
+/* ---- the Estate ------------------------------------------------------------- */
+.rm-estate{display:flex;flex-direction:column}
+.rm-canvas{display:block;margin:0 auto;width:calc(694 * var(--estate-px));max-width:100%;height:auto}
+
+/* ---- the picked room -------------------------------------------------------- */
+.rm-big{margin:0;font-family:var(--face-display);font-size:var(--text-xl);font-weight:var(--font-weight-medium);
+  line-height:var(--leading-tight);color:var(--estate-ink);overflow-wrap:anywhere}
+.rm-wing{margin:var(--spacing) 0 0;font-family:var(--face-display);font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--estate-muted)}
+.rm-about{margin:var(--space-2) 0;color:var(--estate-ink);overflow-wrap:anywhere}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .rm-page,.rm-page *,.rm-page *::before,.rm-page *::after{animation:none !important;transition:none !important}
+}

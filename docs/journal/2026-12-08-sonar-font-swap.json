@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner approved the font licence and asked to swap the dashboard to Barlow Condensed, IBM Plex Sans and IBM Plex Mono, remove the old faces, add an eval that every @font-face is a local file with its licence, and check for overflow in the browser.",
+  "changed": "tokens.css now has one @font-face per static weight (outer weights take a range so a missing weight maps to the nearest file) and the three --face-* tokens name the new faces; the --face-mono-width token and its font-stretch uses went; PORT_LOG, decision 0024, type.css, tokens.css and the static README name the new faces; test_design_system.py checks every @font-face src is on disk under /static/design/fonts/ with a licence beside it, that each face token starts with a bundled face, and that nothing loads a font or url from the network; the e2e suite checks the three faces load and no overview text or diagram label overflows its box.",
+  "outcome": "Four commits on the branch, waiting for review. The six old font and licence files are still on disk: workshop mode refuses git rm, so the owner deletes them.",
+  "hard": "make e2e is not on the workshop allow-list, so the same suite ran through uv run pytest; and a first overflow check that passed proved nothing until it also counted the labels it measured.",
+  "before": {"passed": 2586, "failed": 0},
+  "after": {"passed": 2589, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "9c28968",
+  "relates_to": [
+    "estate/ops/static/design/tokens.css",
+    "estate/ops/static/style.css",
+    "evals/deterministic/test_design_system.py",
+    "evals/e2e/test_dashboard.py",
+    "docs/decisions/0024-sonar-redesign.md",
+    "docs/PORT_LOG.md"
+  ],
+  "lessons": [
+    {"text": "A browser check that finds no problem should also assert how many things it measured, or it can pass by measuring nothing.",
+     "evidence": "The overflow e2e passed first time; commit 9c28968 adds a floor of 10 diagram labels measured.",
+     "source": "commit", "confidence": 0.6,
+     "relates_to": ["evals/e2e/test_dashboard.py"]}
+  ]
+}

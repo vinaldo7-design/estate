@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for faster phone and dashboard calls: call turns on Sonnet 5.5 through the model router's tiers with ALFRED_CALL_MODEL to change it and a step up when the router says so, the first sentence of a reply sent to speech as soon as it streams, and the end-of-speech wait and Whisper settings shortened where safe, each delay listed in a decision record.",
+  "changed": "model_router.decide takes call=True: the call model (ALFRED_CALL_MODEL, default the standard tier) answers unless the sizer or an escalation says deep, even in shadow mode, never sticky, with the quick effort (no thinking). app.py passes call=spoken. call.js and phone.js cut the streamed text at each finished sentence and queue it for speech at once, the rest on the loop's end_turn. The phone's end-of-speech wait went from 900 ms to 700 ms, the dashboard's value. Whisper decodes without timestamps and is warmed in the background when a phone call fetches its greeting. Decision 0046 lists every delay on the call path.",
+  "outcome": "Committed on the branch, not pushed. make eval passed. Not timed on a real call; the JavaScript behaviour evals skip in the workshop because node is not installed.",
+  "files": ["estate/runtime/model_router.py", "estate/app.py", "estate/ops/dashboard.py", "estate/ops/static/js/call.js", "estate/ops/static/phone/phone.js", "evals/deterministic/test_faster_calls.py", "evals/deterministic/test_phone.py", "evals/deterministic/test_call_mode.py", "docs/decisions/0046-faster-calls.md", "docs/status.md"],
+  "hard": "Speaking as the text streams changes who owns the reply's speech: the end-of-turn paths used to clear waiting lines and speak the whole reply, and both now have to speak only what is left without dropping sentences already queued. .env.example is protected in the workshop, so ALFRED_CALL_MODEL is documented in the router's docstring and docs/status.md only.",
+  "retro": "The JavaScript behaviour evals skip here because node is not installed, so one of them shipped broken at first (it cut 'async' off phCallSend) and only a read caught it. The first full make eval failed twice: an existing eval pinned whisper_hints as an exact dict, and docs/status.md has a 120-line cap that one added line crossed. The reviewer found that a talk-over or a tap still let the end-of-turn path speak the reply on both pages, and that a bare '1.' list marker reached speech on the dashboard; all were fixed with evals.",
+  "lessons": [
+    {"text": "Before adding a line to docs/status.md, count its lines: test_rulebook caps it at 120.",
+     "evidence": "make eval failed test_status_is_short_and_dated at 121 lines in this change.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["docs/status.md", "evals/deterministic/test_rulebook.py"]}
+  ],
+  "before": {"passed": 2910, "failed": 0},
+  "after": {"passed": 2928, "failed": 0}
+}

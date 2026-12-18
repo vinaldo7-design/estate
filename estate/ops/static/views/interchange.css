@@ -1,0 +1,180 @@
+/* Interchange (views/interchange.js): the route map. Every class starts with
+   ic-. A line's colour is a --route-N token, put on its elements as --c. A
+   state (drift, off, unused) is an outline or a dash, never a line colour.
+   Every value is a token from design/tokens.css. */
+
+.ic{gap:var(--space-4)}
+.ic-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);align-items:start}
+.ic-map{position:relative;background:var(--plate-deep);border:var(--rule-width) solid var(--plate-edge);
+        background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+        background-size:24px 24px;overflow-x:auto;min-width:0}
+.ic-map svg{display:block;width:100%;height:auto}
+.ic-map.is-portrait svg{max-width:440px;margin:0 auto}
+.ic-map text{font-family:var(--face-mono);user-select:none}
+
+/* The live strip above the map: a dot while a turn runs, and its last stop. */
+.ic-now{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);
+        border-bottom:var(--rule-width) solid var(--rule);font-family:var(--face-mono);font-size:var(--text-xs);
+        color:var(--text-muted);min-width:0}
+.ic-now b{color:var(--text-ink);font-weight:var(--font-weight-medium);text-transform:uppercase;letter-spacing:var(--tracking-label)}
+.ic-now .ic-now-msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ic-pip{width:9px;height:9px;border-radius:var(--shape-circle);background:var(--blocked);flex-shrink:0}
+.ic-now.is-live .ic-pip{background:var(--accent);box-shadow:var(--glow-live);animation:ic-pulse var(--motion-pulse) ease-in-out infinite}
+.ic-now.is-live b{color:var(--accent-fg)}
+
+/* Fare zones: one band per decider, lit a little more for each rung. */
+.ic-zone{fill:var(--text-ink);fill-opacity:0;stroke:var(--rule);stroke-width:1;stroke-dasharray:2 5;transition:fill-opacity var(--motion-slow) var(--motion-ease)}
+.ic-zone.z-decision{fill-opacity:.035}
+.ic-zone.z-small{fill-opacity:.07}
+.ic-zone.z-main{fill-opacity:.115}
+.ic-zone.is-on{fill:var(--accent);fill-opacity:.1}
+.ic-zone-label{font-size:var(--text-2xs);text-transform:uppercase;fill:var(--text-muted);
+               paint-order:stroke;stroke:var(--surface-bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+
+/* Track: the bed every line runs on, then one coloured path per line. */
+.ic-bed{fill:none;stroke:var(--text-ink);stroke-opacity:.13;stroke-width:1.2;stroke-dasharray:1 6;stroke-linecap:round}
+.ic-leader{fill:none;stroke:var(--text-ink);stroke-opacity:.16;stroke-width:1;stroke-dasharray:1 4}
+.ic-line{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round;
+         filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 75%,transparent));
+         transition:opacity var(--motion-fast) var(--motion-ease)}
+.ic-line.is-other{stroke-dasharray:2 5;filter:none}
+.ic-line.is-sel{filter:drop-shadow(0 0 7px var(--c)) drop-shadow(0 0 2px var(--c))}
+.ic-line.is-dim,.ic-dot.is-dim,.ic-badge.is-dim{opacity:.14}
+/* The selected line's direction of travel: light running along it. */
+.ic-flow{fill:none;stroke:var(--text-ink);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:2 14;opacity:.85;pointer-events:none;
+         animation:ic-flow var(--motion-pulse) linear infinite}
+@keyframes ic-flow{to{stroke-dashoffset:-16}}
+.ic-hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+/* A stop mark that falls outside its station's ring is tied to it. */
+.ic-link{fill:none;stroke:var(--text-ink);stroke-width:1.3;stroke-opacity:.8;pointer-events:none;transition:opacity var(--motion-fast) var(--motion-ease)}
+.ic-link.is-dim{opacity:.12}
+.ic-dot{fill:var(--surface-bg);stroke:var(--c);stroke-width:1.8;pointer-events:none;transition:opacity var(--motion-fast) var(--motion-ease)}
+.ic-badge{cursor:pointer;transition:opacity var(--motion-fast) var(--motion-ease)}
+.ic-badge circle{fill:var(--surface-bg);stroke:var(--c);stroke-width:2}
+.ic-badge.is-other circle{stroke-dasharray:2 3}
+.ic-badge.is-other text{font-weight:var(--font-weight-medium)}
+.ic-badge text{font-size:var(--text-2xs);font-weight:var(--font-weight-bold);fill:var(--text-ink);text-anchor:middle}
+
+/* A station: its shape says who decides there, its size how many lines stop. */
+.ic-st{cursor:pointer}
+.ic-st .ic-shape{fill:var(--surface-bg);stroke:var(--text-ink);stroke-width:1.7;
+                 transition:stroke var(--motion-fast) var(--motion-ease),fill var(--motion-fast) var(--motion-ease)}
+.ic-st .ic-bar{stroke:var(--text-ink);stroke-width:1.7;stroke-linecap:round}
+.ic-st.s-off .ic-shape,.ic-st.s-stub .ic-shape,.ic-st.s-unused .ic-shape{stroke:var(--text-faint);stroke-opacity:.75;stroke-dasharray:2.5 3;stroke-width:1.2}
+.ic-st.s-off .ic-bar,.ic-st.s-stub .ic-bar,.ic-st.s-unused .ic-bar{stroke:var(--text-faint);stroke-opacity:.5;stroke-width:1}
+.ic-st.s-no_line .ic-shape{stroke:var(--text-muted);stroke-width:1.3}
+.ic-st.s-no_line .ic-bar{stroke:var(--text-muted);stroke-width:1.2}
+.ic-st:hover .ic-shape{stroke:var(--accent)}
+.ic-st.is-sel .ic-shape{stroke:var(--accent);stroke-width:2.6;filter:drop-shadow(0 0 6px var(--accent))}
+.ic-st.is-seen .ic-shape{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 22%,var(--surface-bg));fill-opacity:1}
+.ic-st.is-hot .ic-shape{stroke:var(--accent);stroke-width:3;fill:var(--accent);fill-opacity:.55;filter:drop-shadow(0 0 10px var(--accent))}
+.ic-st.is-drift .ic-ring{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:3 2}
+.ic-driftn{font-size:var(--text-2xs);font-weight:var(--font-weight-bold);fill:var(--warn)}
+.ic-label{font-size:var(--text-sm);fill:var(--text-muted);cursor:pointer}
+.ic-label.is-tool,.ic-map.is-portrait .ic-label{font-size:var(--text-xs)}
+.ic-label.s-off,.ic-label.s-stub,.ic-label.s-unused{fill:var(--text-faint)}
+.ic-label.is-sel,.ic-label.is-seen{fill:var(--accent-fg)}
+.ic-tag{font-size:var(--text-2xs);fill:var(--text-faint);letter-spacing:var(--tracking-label);text-transform:uppercase}
+
+/* The live turn: the trail it has ridden, and the train at its head. */
+.ic-trail{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;
+          filter:drop-shadow(0 0 6px var(--accent));pointer-events:none}
+.ic-trail.is-on{opacity:.95}
+.ic-map.has-pick:not(.is-running) .ic-trail.is-on{opacity:.22}
+.ic-train{opacity:0;pointer-events:none}
+.ic-train.is-on{opacity:1}
+.ic-train-core{fill:var(--text-ink);stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 0 9px var(--accent)) drop-shadow(0 0 3px var(--accent))}
+.ic-train-halo{fill:none;stroke:var(--accent);stroke-width:1.5;animation:ic-halo var(--motion-pulse) ease-out infinite}
+@keyframes ic-halo{from{r:6px;opacity:.9}to{r:20px;opacity:0}}
+@keyframes ic-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Legend, under the map. */
+.ic-legend{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);align-items:center;padding:var(--space-3) var(--space-4);
+           border-top:var(--rule-width) solid var(--rule);font-family:var(--face-mono);font-size:var(--text-2xs);
+           letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-faint)}
+.ic-legend span{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap}
+.ic-legend svg{width:18px;height:18px;flex-shrink:0}
+.ic-legend .ic-shape{fill:none;stroke:var(--text-muted);stroke-width:1.6}
+.ic-legend .ic-shape.is-ghost{stroke:var(--text-faint);stroke-dasharray:2.5 3}
+.ic-legend .ic-shape.is-drift{stroke:var(--warn);stroke-dasharray:3 2}
+.ic-key-line{fill:none;stroke:var(--text-muted);stroke-width:2}
+.ic-key-dot{fill:var(--surface-bg);stroke:var(--text-muted);stroke-width:1.8}
+.ic-key-other{fill:none;stroke:var(--route-9);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round}
+
+/* The panels beside or under the map. */
+.ic-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);align-items:start;min-width:0}
+.ic-stack{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.ic-panel{background:var(--plate);border-top:var(--rule-width) solid var(--plate-edge);padding:var(--space-4);
+          display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.ic-panel.is-on{box-shadow:var(--glow-select);grid-column:1 / -1}
+.ic-panel.is-on .ic-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-4) var(--space-6);align-items:start}
+.ic-panel .ic-col{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.ic-panel h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:0;font-family:var(--face-display);font-size:var(--text-lg);
+             font-weight:var(--font-weight-bold);letter-spacing:var(--tracking-display);text-transform:uppercase;
+             line-height:var(--leading-tight);overflow-wrap:anywhere}
+.ic-panel p{margin:0;font-size:var(--text-sm);line-height:var(--leading-snug);color:var(--text-muted)}
+.ic-roundel{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;
+            border:3px solid var(--c);border-radius:var(--shape-circle);font-family:var(--face-mono);font-size:var(--text-2xs);
+            font-weight:var(--font-weight-bold);color:var(--text-ink);line-height:1}
+.ic-roundel.is-other{border-style:dotted}
+.ic-sig{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-ink);overflow-wrap:anywhere;line-height:var(--leading-snug)}
+.ic-rows{display:flex;flex-direction:column;min-width:0}
+.ic-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-3);align-items:center;
+        padding:var(--space-2);border-bottom:var(--rule-width) solid var(--rule);color:inherit;text-decoration:none;
+        font-size:var(--text-sm);cursor:pointer;min-width:0}
+.ic-row:hover{background:var(--surface-raised)}
+.ic-row.is-on{box-shadow:var(--glow-accent)}
+.ic-row > *{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic-row .ic-wrap{white-space:normal;overflow-wrap:anywhere}
+.ic-fare{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--space-3)}
+.ic-fare div{display:flex;flex-direction:column;gap:var(--spacing);min-width:0}
+.ic-fare b{font-family:var(--face-mono);font-size:var(--text-lg);font-weight:var(--font-weight-medium);line-height:1;
+           letter-spacing:var(--tracking-tight);white-space:nowrap}
+.ic-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.ic-leg{font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;
+        padding:var(--spacing) var(--space-2);border:var(--rule-width) solid var(--rule-hard);color:var(--text-muted);white-space:nowrap}
+.ic-leg.is-on{border-color:var(--text-ink);color:var(--text-ink)}
+.ic-leg.is-off{border-style:dashed;color:var(--text-faint)}
+.ic-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.ic-name{flex:1 1 100%;min-width:0}
+
+/* The departure board: one row per trace event of the live turn. */
+.ic-board{display:flex;flex-direction:column;font-family:var(--face-mono);font-size:var(--text-xs);min-width:0}
+.ic-board-row{display:grid;grid-template-columns:52px minmax(0,auto) minmax(0,1fr);gap:var(--space-3);padding:var(--spacing) 0;
+              border-bottom:var(--rule-width) solid var(--rule);align-items:baseline}
+.ic-board-row > *{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic-board-row .ic-at{color:var(--text-faint);text-align:right;font-variant-numeric:tabular-nums}
+.ic-board-row .ic-stop{color:var(--accent-fg);text-transform:uppercase;letter-spacing:var(--tracking-label)}
+.ic-board-row .ic-what{color:var(--text-muted)}
+.ic-board-row:last-child .ic-stop{color:var(--text-ink)}
+.ic-board-row.is-end{grid-template-columns:52px minmax(0,1fr)}
+.ic-board-row.is-end > *{white-space:normal;overflow-wrap:anywhere}
+.ic-board-row.is-end .ic-what{grid-column:2}
+
+/* Every route, drawn or not. */
+.ic-route{display:grid;grid-template-columns:34px minmax(0,1fr) 64px auto;gap:var(--space-3);align-items:center;
+          padding:var(--space-2) 0;border-bottom:var(--rule-width) solid var(--rule);font-size:var(--text-sm);min-width:0}
+.ic-route.is-head{border-bottom-color:var(--rule-hard)}
+.ic-route > *{min-width:0;overflow-wrap:anywhere}
+.ic-foot{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-faint);line-height:var(--leading-normal)}
+
+@media (min-width:1500px){
+  .ic-stage{grid-template-columns:minmax(0,1fr) 360px}
+  .ic-side{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .ic-route{grid-template-columns:30px minmax(0,1fr) 44px}
+  .ic-route > :nth-child(4){grid-column:2 / -1}
+  .ic-route.is-head > :nth-child(4){display:none}
+}
+
+/* ghost lines: routes turns would have taken. Hollow, dashed, under the real lines. */
+.ic-ghostline{fill:none;stroke:var(--c,var(--text-faint));stroke-width:2.2;stroke-dasharray:5 5;stroke-linecap:round;
+  stroke-linejoin:round;opacity:.55}
+.ic-ghostline.k-ablation{stroke:var(--warn);stroke-dasharray:1 5}
+.ic-ghostline.k-before{stroke:var(--text-faint);stroke-dasharray:8 4}
+.ic-ghostline.is-sel{opacity:1;stroke-width:3}
+.ic-ghostline.is-dim{opacity:.12}
+.ic-key-ghost{fill:none;stroke:var(--text-faint);stroke-width:1.6;stroke-dasharray:3 3;stroke-linecap:round}
+.ic-ghostmark{display:inline-block;width:18px;height:0;border-top:2px dashed var(--text-faint);vertical-align:middle;margin-right:var(--space-2)}
+.ic-ghostmark.k-ablation{border-top-style:dotted;border-top-color:var(--warn)}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 2 of 5 of the Estate's in-depth pages, the Precinct's charge sheet, read-only from what the Estate keeps and built as slices with the build tree.",
+  "changed": "estate/ops/indepth_precinct.py fills the seven sections from the inspector's verdict store, his report and scorecard names, the review gate's merge cards, the traces and the usage ledger, all opened read-only. estate/ops/indepth.py hands the precinct to it and takes a pick. The dashboard answers GET /api/indepth/precinct?pick=<id>. views/indepth.js gained a drawing registry and a picker listener, and four new view files draw the Precinct. Decision 0146, status, architecture, the views README and the port log were updated.",
+  "outcome": "Three slices were built in parallel by the build tree, each passed its reviewer first time and was merged, and the wiring was done by hand after them. The page has run only in the evals, never in a browser or against the live store.",
+  "hard": "The route guard normalises a prefix by stripping its question mark, so pinning the prefix with the question mark was a stale pin, and the dashboard imports urllib.parse inside each branch, not at module level.",
+  "before": {"passed": 4518, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": [
+    "docs/decisions/0146-estate-in-depth-precinct.md",
+    "estate/ops/indepth_precinct.py",
+    "estate/ops/indepth.py"
+  ],
+  "lessons": [
+    {
+      "text": "A dashboard route matched with startswith on a path ending in a question mark is pinned without the question mark, because the route scanner strips it.",
+      "evidence": "test_every_route_in_the_handler_is_pinned failed on a stale pin until the pin with the question mark was removed.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": ["evals/deterministic/test_dashboard_routes.py"]
+    },
+    {
+      "text": "After build_slices merges view slices the suite stays red until index.html links the new files and the shell calls them, so plan that wiring as a last step of your own.",
+      "evidence": "The suite after the merges failed and passed once the shell, the page and the route were wired.",
+      "source": "test_result",
+      "confidence": 0.6,
+      "relates_to": ["estate/ops/static/index.html"]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a read-only Gmail reader and an inbox sorter, tested only against a fake Gmail service because no live sign-in was possible, with decision record 0007 first.",
+  "changed": "Added estate/tools/gmail.py (list_mail and read_mail, gmail.readonly, own token file, registered only once connected), estate/runtime/inbox_sorter.py (rules first, optional model pass for leftovers, inbox.db with ids, categories, reasons and links only), the /inbox chat command, GET /api/inbox and the Inbox page, a gmail extra, and a shared sign_in in google_calendar.py.",
+  "outcome": "Committed on the branch, waiting for review. Never run against a live Gmail account.",
+  "hard": "Keeping mail text out of the stored reason: every reason is built from the sorter's own word and domain lists, never from the message. The status page has a 120-line cap, so adding a paragraph meant trimming two others.",
+  "before": {"passed": 2005, "failed": 0},
+  "after": {"passed": 2026, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": [
+    "estate/tools/gmail.py",
+    "estate/runtime/inbox_sorter.py",
+    "estate/tools/google_calendar.py",
+    "evals/deterministic/test_gmail_inbox.py",
+    "docs/decisions/0007-gmail-reader-and-inbox-sorter.md"
+  ],
+  "lessons": [
+    {"text": "A new dashboard rail link needs the pinned link count in test_design_system.py raised in the same change.",
+     "evidence": "make eval-changed failed test_rail_links_carry_their_letter (expected 24, found 25) until the pin was raised.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_design_system.py", "estate/ops/static/index.html"]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner approved the Estate design and asked for step 1 of 7: the shell, the tokens, the seven tabs and the top bar, with every old page kept under a tab and every figure real or hidden.",
+  "changed": "Added a top bar to the dashboard (the name, seven tabs, each agent's state with the model of his newest loop call read from the trace, a clock), the Estate token block in design/estate.css, views/estate.js, estate/ops/housekeeping.py behind GET /api/estate, and data-tab on every rail link so each old page sits under one tab. Locked the dashboard to dark and hid the theme toggle. Decision 0086 lists the old pages the approved design has no place for.",
+  "outcome": "Committed on the branch, not pushed. The shell was checked by evals only: it was not opened in a browser, and the Orbitron and Exo 2 files are not bundled, so the bar shows the bundled faces.",
+  "hard": "This turn could not download a file or open a browser. An @font-face whose file is missing fails test_design_system, so the faces are named in tokens with bundled fallbacks and no @font-face is declared. No clean run was taken before the change; the five failures after it are plan-route tests that need a module this environment does not have.",
+  "after": {"passed": 3459, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/housekeeping.py", "estate/ops/static/design/estate.css", "estate/ops/static/views/estate.js",
+                 "estate/ops/static/index.html", "evals/deterministic/test_estate_shell.py",
+                 "docs/decisions/0086-estate-shell.md"],
+  "lessons": [
+    {"text": "In the workshop copy, five plan-route tests in test_fox.py fail with ModuleNotFoundError for claude_agent_sdk when the plan extra is not installed; that is the environment, not the change.",
+     "evidence": "make eval on 2026-12-10 failed only those five tests, each at the import in plan_route.post_tool_use.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_fox.py"]}
+  ]
+}

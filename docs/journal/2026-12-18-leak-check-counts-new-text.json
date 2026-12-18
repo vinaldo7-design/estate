@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-18",
+  "asked": "The owner's overnight thread asked that the leak check stop refusing a push whose only quoted runs are on removed or context lines, which blocked jobs 95 and 96.",
+  "changed": "brief.split_log splits git log -p into new text (commit messages, added lines) and old text (removed and context lines); brief.leak refuses only a quoted run that is new and not old. The PR title and summary are still checked whole. Decision 0274.",
+  "outcome": "Committed on the job branch with eight deterministic evals, waiting for the blind review and the owner's ship.",
+  "hard": "The draft in the brief was sound and needed only the evals around it. The blind review then reported the CI skills-and-evals check failed on PR 232, but on this head make lint is clean and make eval gives 5514 passed, 0 failed, and the change touches no skill, no integration and no lockfile, so nothing was changed in the code; the branch was pushed again so the check reruns. A second review found split_log put header lines (commit, Author, Date, diff, index, ---, +++) and the no-newline marker into new, against the brief's definition; they now go into neither part, with an eval pinning it.",
+  "branch": "claude/project-thread-yhmc9f-job-97",
+  "relates_to": ["estate/runtime/brief.py", "evals/deterministic/test_brief_leak_new_text.py", "docs/decisions/0274-leak-check-counts-new-text.md"]
+}

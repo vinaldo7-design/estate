@@ -1,0 +1,21 @@
+/* The talk-model picker: one chip and its list in every chat composer
+   (decision 0229). views/talkpick.js draws it; views/centre.js and
+   views/command.js place it next to Send. Tokens only: every class starts
+   with tpk-. */
+
+.tpk{position:relative;display:inline-flex;align-items:stretch;flex-shrink:0}
+.tpk[hidden]{display:none}
+.tpk-chip{display:inline-flex;align-items:center;max-width:calc(200 * var(--estate-px));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--face-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;
+  color:inherit;background:transparent;border:1px solid var(--estate-rule);padding:0 var(--space-3);cursor:pointer}
+.tpk-chip:hover,.tpk-chip:focus-visible,.tpk-chip[aria-expanded="true"]{border-color:var(--estate-line)}
+.tpk-chip:disabled{cursor:progress;color:var(--estate-muted)}
+.tpk-menu{position:absolute;z-index:20;bottom:100%;right:0;display:flex;flex-direction:column;min-width:calc(180 * var(--estate-px));
+  margin-bottom:var(--spacing);background:var(--estate-ground-colour);border:1px solid var(--estate-line)}
+.tpk-menu[hidden]{display:none}
+.tpk-opt{text-align:left;font-family:var(--face-mono);font-size:var(--text-xs);color:inherit;background:transparent;border:0;
+  padding:var(--space-2) var(--space-3);cursor:pointer}
+.tpk-opt:hover,.tpk-opt:focus-visible{background:var(--estate-sheen)}
+.tpk-opt[aria-selected="true"]{border-left:2px solid var(--estate-line)}
+.tpk-note{margin:var(--space-2) 0 0;color:var(--estate-muted);font-size:var(--text-xs)}
+.tpk-note.tpk-bad{color:var(--bad)}

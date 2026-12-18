@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15",
+  "asked": "Jobs 82 and 84 sat in review with no pull request, and the trunk's validate workflow had failed on every merge since at least PR 202, so every Fox PR showed red.",
+  "changed": "Jobs 82 and 84: the push gate (brief.leak) refused each branch because its first commit repeated chat text. Fox's second commit reworded the text, but the first stayed in the history, and Fox may not rewrite history. Each branch was squashed to one commit and rebased onto the trunk. brief.leak then passed, and PRs 218 and 219 were opened and linked to the jobs. CI: the node evals in test_centre_send.py loaded centre.js alone. Its last statement assigns VIEWS.centre through lgView, both from js/views.js, and since PR 184's reapply it draws the talk-model picker from views/talkpick.js. The prelude now stubs VIEWS and lgView and loads the real talkpick.js.",
+  "outcome": "On the squashed branches, brief.leak returns None and the deterministic evals pass (5381 and 5378). The send-box fix is checked only by CI, because node is not installed on this Mac.",
+  "hard": "A gate that reads every commit on a branch cannot be cleared by a later commit that removes the text. Only a squash clears it, and Fox is not allowed to squash. Until he can, a refused push needs a hand from outside the workshop. The node evals skip locally, so a page script that gains a new global breaks CI without any local signal.",
+  "relates_to": [
+    "estate/runtime/brief.py",
+    "estate/runtime/quotes.py",
+    "evals/deterministic/test_centre_send.py",
+    "estate/ops/static/views/centre.js"
+  ],
+  "lessons": [
+    {
+      "text": "When the push gate refuses a branch because an earlier commit quoted the owner's words, rewording in a new commit does not clear it: the branch has to be squashed.",
+      "evidence": "brief.leak refused jobs 82 and 84 with two commits each, and returned None after each was squashed to one commit.",
+      "source": "test_result",
+      "confidence": 0.9
+    },
+    {
+      "text": "A node eval that loads one dashboard script alone has to stub every global that script reads at load time.",
+      "evidence": "test_centre_send failed in CI with 'VIEWS is not defined' at centre.js line 449, the view's registration.",
+      "source": "test_result",
+      "confidence": 0.9
+    }
+  ]
+}

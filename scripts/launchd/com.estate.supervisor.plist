@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The restart supervisor (decision 0072). A template: scripts/install_supervisor.sh
+     fills in __PYTHON__, __REPO__ and __HOME__ and copies it to
+     ~/Library/LaunchAgents. Nothing in this repo installs or loads it. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.estate.supervisor</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>__REPO__/scripts/supervisor.py</string>
+        <string>--repo</string>
+        <string>__REPO__</string>
+        <string>--home</string>
+        <string>__HOME__</string>
+        <string>--python</string>
+        <string>__PYTHON__</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <!-- decision 0193: the default 256 open files ran out at a startup -->
+    <key>SoftResourceLimits</key>
+    <dict><key>NumberOfFiles</key><integer>4096</integer></dict>
+    <key>HardResourceLimits</key>
+    <dict><key>NumberOfFiles</key><integer>4096</integer></dict>
+    <key>StandardOutPath</key>
+    <string>__HOME__/logs/supervisor.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/logs/supervisor.err.log</string>
+</dict>
+</plist>

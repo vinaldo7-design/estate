@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner saw Fox's ship card and seven of Alfred's approvals on Donna's phone page, and asked why Donna gets them.",
+  "changed": "phOwner in phone.js decides whose a waiting request is (Fox for merge_pr and pass_to_fox, else the signer, else Alfred; Gordon none). phPendingFor(face) feeds the card, Next, Shelve, the swipe, the header counts, the Files count and sheet, Fox's merge id and the tab badges; the Estate face shows everyone's, labelled so. donna.js uses phOwner. The Approve and Decline row sticks to the bottom of the card's scroll box. Decision 0269.",
+  "outcome": "Committed on the branch with a node eval per face; waiting for review and the owner's ship.",
+  "hard": "Node is not on the workshop PATH, so the three node evals skip here; three older pins named the replaced functions.",
+  "after": {"passed": 5366, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-93",
+  "relates_to": [
+    "estate/ops/static/phone/phone.js",
+    "estate/ops/static/phone/donna.js",
+    "estate/ops/static/phone/phone.css",
+    "evals/deterministic/test_phone_approvals_by_owner.py",
+    "docs/decisions/0269-phone-approvals-by-owner.md"
+  ],
+  "lessons": []
+}

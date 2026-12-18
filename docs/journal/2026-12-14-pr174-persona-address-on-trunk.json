@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "asked": "Gordon failed the replacement PR for 174, 175 and 183 because PR 174 was missing. Carry PR 174 (Fox answers to Lucius or Fox, Gordon calls the owner by first name) onto trunk on the same branch, rerun the tests and ship again.",
+  "changed": "FOX.md gains 'Yourself: Lucius or Fox, interchangeably. You answer to either.' after trunk's texting change. GORDON.md's Address line uses the owner's first name. agents.OLD_DEFAULTS lists both earlier FOX.md hashes (before and with texting) and the old GORDON.md hash, so unedited live copies refresh. call.js fallback hellos follow the personas. New eval test_persona_address pins each address, the cap and the refresh for both files. test_team_greetings no longer bans 'Lucius'; the Gordon persona test and FOX_TEXT_PIN were updated. Decision 0219 and its journal from the PR, a PORT_LOG entry and the note on decision 0216 came across. CI's skills-and-evals job failed at its ruff step on two lint errors already on trunk (test_fd_leak.py and test_phone_home_never_traps.py); each got a one-line fix so CI reaches the evals.",
+  "outcome": "Committed on the workshop branch and shipped to the same replacement PR. PR 174 is done apart from the two pieces below.",
+  "hard": "phone.js and test_phone_calls_every_agent.py are held by another job, and that test pins Gordon's call greetings to the formal address, so call.GORDON_GREETINGS and the phone.js fallback were left as they are. A throwaway hash-reading test file could not be deleted from the workshop shell; it was emptied to a docstring and not committed. Node is not on the workshop PATH, so the phone's node evals were skipped again.",
+  "relates_to": ["estate/runtime/personas/FOX.md", "estate/runtime/personas/GORDON.md", "estate/runtime/agents.py", "estate/ops/static/js/call.js", "evals/deterministic/test_persona_address.py"],
+  "lessons": []
+}

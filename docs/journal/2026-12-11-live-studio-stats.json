@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked to see the Mac's stats live on the dashboard.",
+  "changed": "The Studio panel now shows memory pressure, GPU use, the models loaded with their sizes and the running build job, read by a new stdlib-only module with every read time-boxed.",
+  "outcome": "Committed on the branch, to be shipped as a pull request that waits for the owner.",
+  "hard": "The build tree refused the job because it ran on Sonnet, so it was built in one thread. A new CSS class first collided with an existing one, and older evals began reading the real machine until a shared fixture stubbed the readers; the reviewer caught both.",
+  "before": {"passed": 4736, "failed": 1},
+  "after": {"passed": 4761, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-36",
+  "relates_to":["estate/ops/macstats.py", "evals/conftest.py", "docs/decisions/0159-live-studio-stats.md"]
+}

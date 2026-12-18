@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked the phone call to stop sitting on Thinking for a minute: speak the reply when the loop's last call ends, not after memory consolidation.",
+  "changed": "phCallSend speaks on an llm event with stop_reason end_turn and an iteration, marks the reply spoken, and leaves Thinking while the stream stays open; done speaks only if nothing was spoken or on error. Replies go through phPlain (markdown stripped) and phSentences (a sentence at a time).",
+  "outcome": "Committed on the branch, waiting for review. Not run on a real phone.",
+  "hard": "No browser or node on the machine, so the JavaScript replace chains were checked by running them in Python inside the eval.",
+  "before": {"passed": 2715, "failed": 0},
+  "after": {"passed": 2718, "failed": 0},
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": [
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_phone.py",
+    "docs/decisions/0031-phone-call-speaks-on-end-turn.md"
+  ]
+}

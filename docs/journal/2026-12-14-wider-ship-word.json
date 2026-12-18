@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner's typed ship with a trailing agent name was not recognised; widen the match to take an agent name, several PR numbers and an approve-anyway override, and reply in one line.",
+  "changed": "ship.MR now accepts several PRs joined by commas or 'and', a trailing fox, lucius or alfred, and 'approve anyway' or 'override'; the new ship_word module (parse, card_for_pr, answer) runs each named PR's card in order through the dashboard's approve and build a one-line reply. dashboard.mr_reply passes the message through. Decision 0248.",
+  "outcome": "Gordon failed the first PR: voice was not caught and no test drove chat_stream. Added tests on chat_stream for Alfred's chat, Fox's chat and the phone, and on mr_reply's override. The voice gate is one line in estate/ops/dashboard.py, held by another job, so it is left and the decision record says so. Gordon's second check repeated both points: voice is still left (dashboard.py now held by job 74), and test_two_lanes::test_a_failed_opus_build_fails_and_waits_never_stepping_to_fable passed in a full make eval on this branch (5277 passed), so it was not changed. On the third check the dashboard.py edit was tried and refused again (job 74 holds it); the voice gap is now pinned by a strict xfail, test_a_spoken_ship_on_a_call_is_caught_and_answered_in_one_line, and the full make eval gives 5277 passed and 1 xfailed. On the fourth check dashboard.py was free: chat_stream now catches the word on a call (source voice, spoken), the xfail marker is gone and the voice test passes.",
+  "hard": "Keeping the match strict: the whole message stays anchored, a question mark never matches, and a bare 'mr' takes no tail so 'mr fox' stays a name.",
+  "branch": "claude/project-thread-yhmc9f-job-73",
+  "relates_to": ["estate/runtime/ship.py", "estate/ops/dashboard.py", "evals/deterministic/test_ship_phrasings.py", "docs/decisions/0248-wider-ship-word.md"],
+  "lessons": []
+}

@@ -1,0 +1,12 @@
+/* The Nudges page (views/nudges.js): what the scheduled checks found. Every
+   class starts with nd-. Every value is a token from design/tokens.css. */
+
+.nd-actions{display:flex;justify-content:flex-end;margin-bottom:var(--space-2)}
+.nd-list{display:flex;flex-direction:column;gap:var(--space-2)}
+.nd-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing);
+        padding:var(--space-2) var(--space-4);background:var(--plate)}
+.nd-seen .nd-text{color:var(--text-muted)}
+.nd-text{font-size:var(--text-base);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.nd-meta{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);
+         line-height:var(--leading-snug);overflow-wrap:anywhere}
+.nd-checks{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-snug)}

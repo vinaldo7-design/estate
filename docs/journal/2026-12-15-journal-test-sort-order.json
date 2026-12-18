@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-15",
+  "asked": "Fix Gordon's second failed check on the texts-introduce-themselves pull request: the journal import test failed on the branch.",
+  "changed": "test_every_journal_file_in_the_repo_imports now sorts file stems on both sides; it sorted paths, which order a file whose stem extends another's before it, while the imported keys sort after.",
+  "outcome": "No journal file was refused; the two lists held the same keys in different orders. The journal test file passes.",
+  "hard": "The assertion message read like a refused import; the diff at one index was an ordering difference.",
+  "before": {"passed": 5366, "failed": 1},
+  "after": {"passed": 5367, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-87",
+  "relates_to": ["evals/deterministic/test_self_journal.py"],
+  "lessons": [
+    {"text": "Compare sorted stems with sorted stems, never sorted paths, since a path sorts a-b.json before a.json while its stem sorts after.",
+     "evidence": "test_every_journal_file_in_the_repo_imports failed on two journal files whose stems shared a prefix and passed once both sides sorted stems.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_self_journal.py"]}
+  ]
+}

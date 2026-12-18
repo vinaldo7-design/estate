@@ -1,0 +1,40 @@
+# Helper services Alfred starts when he needs them and stops once they have sat
+# idle (estate/services.py, decision 0034). Nothing here runs unless
+# ESTATE_ON_DEMAND=on.
+#
+# Each table is one service:
+#   url           a loopback address that answers once the service is up
+#   start, stop   commands, run without a shell; ~ is expanded
+#   warm          optional: a loopback address POSTed once the service is up,
+#                 so a model loads before the first real request needs it
+#   idle_minutes  stop after this long unused (default 30)
+#
+# The cheap services (the dashboard, SearXNG, Tailscale) are not listed: they
+# stay up.
+
+[voice]
+url = "http://127.0.0.1:8880/docs"
+start = "scripts/voice_server.sh start"
+stop = "scripts/voice_server.sh stop"
+warm = "http://127.0.0.1:8880/v1/models?model_name=mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
+idle_minutes = 30
+
+[crawl4ai]
+url = "http://127.0.0.1:11235/health"
+start = "docker start alfred-crawl4ai"
+stop = "docker stop alfred-crawl4ai"
+idle_minutes = 30
+
+# When Valhalla lands, uncomment and match the container name:
+# [valhalla]
+# url = "http://127.0.0.1:8002/status"
+# start = "docker start alfred-valhalla"
+# stop = "docker stop alfred-valhalla"
+# idle_minutes = 30
+
+# A local model on MLX, for example Qwen3.6-35B-A3B at 4-bit (about 20 GB):
+# [local_llm]
+# url = "http://127.0.0.1:8080/v1/models"
+# start = "scripts/local_llm.sh start"
+# stop = "scripts/local_llm.sh stop"
+# idle_minutes = 30

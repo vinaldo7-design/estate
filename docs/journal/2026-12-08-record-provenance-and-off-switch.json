@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked that memory facts sourced from someone else's email or messages count as third party in the training record and its export, and for an off switch: ALFRED_RECORD=0 in .env, /record off and /record on in chat, and a dashboard sign when recording is off.",
+  "changed": "Added an origin column to facts, set when a turn read mail (save_note and consolidation). Memory writes after a mail read are tagged third party with from: mail, and remembered mail facts read in later turns are recorded under context and cut by the export unless --include mail. Added Settings.record (ALFRED_RECORD), estate/ops/record_switch.py for /record, a record flag in the dashboard settings and a Recording off tag in the chat dock. Decision 0003 and two new evals.",
+  "outcome": "Committed on the branch, waiting for review. make eval: 1927 passed, 0 failed.",
+  "hard": "On the plan route a tool's event can arrive after the next tool has run, so the origin had to be set when the mail tool runs, not when its event is reported. The reviewer caught this. .env.example is protected, so ALFRED_RECORD is not listed there.",
+  "after": {"passed": 1927, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["docs/decisions/0003-record-provenance-and-off-switch.md", "estate/ops/corpus.py", "estate/ops/corpus_export.py", "estate/ops/record_switch.py", "estate/app.py", "evals/deterministic/test_corpus_provenance.py", "evals/deterministic/test_corpus_switch.py"],
+  "lessons": [
+    {"text": "New dashboard CSS must use the spacing and radius tokens the design-system eval allows; read SPACING_PART before choosing a padding.",
+     "evidence": "test_design_system.py failed twice on the .recoff padding before var(--space-2) passed in make eval.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_design_system.py", "estate/ops/static/style.css"]}
+  ]
+}

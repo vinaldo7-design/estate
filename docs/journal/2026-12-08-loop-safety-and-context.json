@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for feature batch 1 of 5, loop safety and context: a loop guard, big tool results saved to a file, old tool outputs cleared from history, sticky model routing, and a secrets guard, with one decision record (0010) and one commit per feature.",
+  "changed": "Added estate/runtime/loop_guard.py (3rd identical call warned, 5th refused, polling tools exempt, a plan-route hook that runs the approval hook after it), estate/tools/results.py (Spill saves results over 6000 characters to <home>/results/ and keeps JSON objects as JSON; the read_result tool pages on), tool_note.clear_old (outputs older than three turns become one stub per call), sticky routing in model_router.py (on-mode only, same session, applied pick, 30 minutes; session and sticky in the ledger), and estate/runtime/secrets_guard.py (outermost wrapper and first hook; refusals name the kind, never the value; the history note drops arguments that hold a key). app.py stacks them: secrets, loop guard, charter, approval queue, spill, registry. read_result has an Interchange station and a corpus source; loop_guard and secret_block are in NO_STATION.",
+  "outcome": "Five commits on the branch, waiting for review. No integrations setting was added, so .env.example is untouched.",
+  "hard": "Three plan-route tests had no hook stub because a plan turn used to have no hook without a charter or approvals; the loop guard always adds one. The big-result spill broke reports.py, which parses Shared Memory's JSON output, so those tools are kept whole. A receipt test passed a key-shaped api_key to treg and the new secrets guard refused it, which was correct. The reviewer found that a refused key still reached the history note, a spilled treg result lost its cost, and a loop-guard note could land on the wrong call when the approval hook denied; all three were fixed and tested. The first commit did not register the loop_guard event in NO_STATION; the second commit carries that fix.",
+  "before": {"passed": 2080, "failed": 0},
+  "after": {"passed": 2123, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/runtime/loop_guard.py", "estate/tools/results.py", "estate/memory/tool_note.py", "estate/runtime/model_router.py", "estate/runtime/secrets_guard.py", "estate/app.py", "docs/decisions/0010-loop-safety-and-context.md"],
+  "lessons": [
+    {"text": "A new notify event kind must be added to interchange.EVENT_STATION or NO_STATION in the same commit, or test_interchange fails.",
+     "evidence": "make eval-changed failed test_every_event_kind_the_harness_emits_has_a_place with loop_guard until it was added to NO_STATION.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/interchange.py", "evals/deterministic/test_interchange.py"]},
+    {"text": "A wrapper that rewrites tool output must keep any output the harness parses afterwards, such as Shared Memory's JSON in reports.py and treg's cost in receipt.py.",
+     "evidence": "make eval-changed failed test_a_report_the_model_did_save_is_the_turns_report when Shared Memory's remember output was cut, and the reviewer found the treg cost lost on the receipt.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/tools/results.py", "estate/memory/reports.py", "estate/ops/receipt.py"]}
+  ]
+}

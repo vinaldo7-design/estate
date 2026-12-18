@@ -1,0 +1,33 @@
+name: release
+
+# Each merge to the trunk gets a version tag and a GitHub release, made by
+# scripts/release.py (decision 0143). Nothing is committed: only a tag.
+on:
+  push:
+    branches: [claude/project-thread-u075po]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "estate-release"
+          git config user.email "estate-release@users.noreply.github.com"
+          tag=$(python scripts/release.py --commit "$GITHUB_SHA" --tag --notes notes.md)
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "$tag is already released"; exit 0
+          fi
+          git push origin "refs/tags/$tag"
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md

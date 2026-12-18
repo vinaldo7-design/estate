@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for the Sonar redesign across the dashboard (tokens, frames, motion, overview A1) and the approved overview A2: live numbers on the wires and a Self panel wired apart from the personal memory pillars, keeping today's fonts until a licence yes.",
+  "changed": "tokens.css moves to the Sonar palette (black ground under a 24px accent grid, accent #7CCBFF, new --approve, --ground-dense, motion and bracket tokens) with colder block and route hues. style.css gains a Sonar section: thin edges, corner brackets only on cards with an action and on approval requests, no grid on dense views, capitals only for panel names, the receipt as one mono line, Approve and Confirm in --approve, and the overview's square hairline boxes, dotted harness and glowing live path. design/motion.css holds the sweep, the brackets drawing in and the number flash, all off under prefers-reduced-motion; main.js sonarMark drives them. diagram.js gains archWireNums and a Self panel of four boxes (scoreboard, journal, lessons and the card the workshop reads) with five wires; the archSVG hash pin moved once.",
+  "outcome": "Five commits on alfred/scoreboard, waiting for review. The palette eval passes in both themes. The rendered-SVG checks skip on this machine because node is not installed; the hash pin and a source-level Self panel test run.",
+  "hard": "The first Sonar block hues failed the colour-blindness eval three ways: --bad #FF4438 and an orange tool_use collapsed under deuteranopia, and fact and brain came within 3.3. Darkening tool_use and tool_result and lightening fact cleared it.",
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/ops/static/design/tokens.css", "estate/ops/static/design/motion.css", "estate/ops/static/style.css", "estate/ops/static/js/diagram.js", "estate/ops/static/js/main.js", "evals/deterministic/test_design_system.py", "evals/deterministic/test_block_palette.py", "evals/deterministic/test_observability.py", "docs/decisions/0024-sonar-redesign.md"],
+  "lessons": [
+    {"text": "When a state colour is fixed by the brief, move the block hues away from it in lightness, not hue, to pass the deuteranopia check.",
+     "evidence": "test_block_palette failed bad against tool_use at 4.8 with tool_use #E0893F and passed once tool_use was darkened to #A85A1C.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["evals/deterministic/test_block_palette.py", "estate/ops/static/design/tokens.css"]}
+  ]
+}

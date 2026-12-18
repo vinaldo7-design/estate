@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for the stage plan to be kept in decision 0001, then for stage 3, the Alfred page, and stage 4, the self-memory graph.",
+  "changed": "Added a Stages table to decision 0001. Added estate/ops/self_view.py with GET /api/self, GET /api/self/graph and two POST routes that confirm and retire a lesson. Added views/alfred.js and views/alfred.css, an Alfred group in the sidebar, and a self-memory cluster on the Graph page.",
+  "outcome": "Committed on the branch in four commits, waiting for the owner's review. Neither page has been opened in a browser.",
+  "hard": "The stage plan was not in the repo, so only stages 1 to 4 could be recorded. The workshop machine has no node, so the new script was read by eye and not parsed.",
+  "before": {"passed": 1817, "failed": 0},
+  "after": {"passed": 1834, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "commit": "0b241d5",
+  "relates_to": [
+    "estate/ops/self_view.py",
+    "estate/ops/dashboard.py",
+    "estate/ops/static/views/alfred.js",
+    "estate/ops/static/views/alfred.css",
+    "docs/decisions/0001-self-memory.md",
+    "evals/deterministic/test_self_page.py",
+    "evals/deterministic/test_self_graph.py"
+  ],
+  "lessons": [
+    {
+      "text": "Keep the plan for a build that spans sessions in a file inside the repo, because a workshop session cannot read anything outside the workshop copy.",
+      "evidence": "The owner's words: add your stage plan to docs/decisions/0001-self-memory.md so you never lose it again. Commit 041ec68 added it.",
+      "source": "owner_words",
+      "confidence": 0.8,
+      "relates_to": ["docs/decisions/0001-self-memory.md"]
+    },
+    {
+      "text": "A new dashboard script is not syntax-checked by make eval on a machine without node, so it needs a look in a browser before it is trusted.",
+      "evidence": "make eval skipped 207 tests before views/alfred.js existed and 208 after it, at commit 26d5527. The extra skip is the parse check of that file.",
+      "source": "test_result",
+      "confidence": 0.6,
+      "relates_to": ["estate/ops/static/views/alfred.js", "evals/deterministic/test_static_js_parses.py"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "add-dashboard-view",
+      "when_to_use": "A new dashboard page needs its own route and its own view module.",
+      "steps": [
+        "Put the payload in its own module under estate/ops/ and call it from a small handler in estate/ops/dashboard.py.",
+        "Pin the route in evals/deterministic/test_dashboard_routes.py and add the handler to that file's list of callables.",
+        "Write the view under estate/ops/static/views/ with lgView and lgFetch, and a stylesheet whose values are all design tokens.",
+        "Add the rail link to index.html, the title to js/main.js and the view to lgSelfDrawn in views/kit.js, and raise the link count in evals/deterministic/test_design_system.py.",
+        "Fix the docs the page makes false, then run make eval and make lint."
+      ],
+      "evidence": "Worked at commits 26d5527 and 0b241d5.",
+      "relates_to": ["estate/ops/static/views/README.md", "evals/deterministic/test_dashboard_routes.py"]
+    }
+  ]
+}

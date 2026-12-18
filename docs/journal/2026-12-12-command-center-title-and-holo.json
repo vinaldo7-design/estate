@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "asked": "During a demo the owner asked for the Command page to be titled Command Center, with its live line kept, and for the new Estate hologram from the phone to be on the website too.",
+  "changed": "TITLES gets command: Command Center. A new view module, views/command-holo.js, loaded after command-estate.js, replaces its cmdEstMount and cmdEstSet so the 'The Estate, live' panel draws with the phone's /phone/holo.js and /phone/estate.js, from /api/command's agents and waiting count, in the phone's --ph-est-* colours read from /phone/phone.css. Static files only, so it went live with no restart.",
+  "outcome": "Live on the owner's dashboard, checked in the browser.",
+  "hard": "The colours load asynchronously; drawing before they arrive threw on an empty gradient colour and stopped the frame loop, so the loop now waits for the tokens and survives a bad frame.",
+  "branch": "claude/project-thread-soctk6-cmdhead",
+  "relates_to": ["estate/ops/static/views/command-holo.js", "estate/ops/static/js/main.js", "estate/ops/static/index.html"],
+  "lessons": [
+    {
+      "text": "When a design is built for one surface, ask where else it belongs; the owner expected the Estate hologram on the website as well as the phone.",
+      "evidence": "The owner asked mid-demo why the website still showed the old wireframe.",
+      "source": "owner_words",
+      "confidence": 0.8,
+      "relates_to": ["estate/ops/static/views/command-holo.js"]
+    }
+  ]
+}

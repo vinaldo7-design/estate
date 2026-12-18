@@ -1,0 +1,14 @@
+/* The People page (views/people.js): one card per person. Every class starts
+   with pp-. Every value is a token from design/tokens.css. */
+
+.pp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.pp-card{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4);background:var(--plate)}
+.pp-head{display:flex;flex-direction:column;gap:var(--spacing)}
+.pp-name{font-size:var(--text-lg);line-height:var(--leading-snug)}
+.pp-rel{font-size:var(--text-base);line-height:var(--leading-snug);margin:0}
+.pp-h{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);margin:var(--space-2) 0 0}
+.pp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.pp-fact,.pp-promise{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing)}
+.pp-text{font-size:var(--text-base);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.pp-meta{font-family:var(--face-mono);font-size:var(--text-xs);color:var(--text-muted);
+         line-height:var(--leading-snug);overflow-wrap:anywhere}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner's dry run of `alfred import claude ~/.claude/projects` found most of its 476 conversations were automated (339 sdk-py, 20 sdk-cli) and sampled facts were junk from arena prompts. Fix: skip sessions with entrypoint sdk-py or sdk-cli, skip temporary and scratch project folders, count both as left out, automated runs, and in project-thread <wake> turns read only trust=\"principal\" messages and the owner's citations. Fixtures only, never real data.",
+  "changed": "estate/ops/claude_import.py skips a transcript with an automated entrypoint on any user line, or whose first cwd is /private/tmp, /private/var/folders or a scratch workspace, and any transcript or memory file in a project folder whose encoded name says the same; Found.automated counts them and the dry run and --apply print it. A <wake> turn yields only principal messages (without their notes, reminders and citations) and user citations. Decision 0050, docs/commands.md and decision 0045's Gaps updated; new fixtures and six new tests.",
+  "outcome": "Committed on the branch, not run on real data. The original fixture counts are unchanged with six automated files beside them. make eval passed.",
+  "files": ["estate/ops/claude_import.py", "evals/deterministic/test_claude_import.py", "evals/fixtures/claude_import/projects/", "evals/fixtures/claude_import_wake/", "docs/decisions/0050-claude-import-owner-only.md", "docs/decisions/0045-claude-history-import.md", "docs/commands.md"],
+  "hard": "pytest's tmp_path is itself under /private/var/folders, so the folder skip had to match only Claude Code's encoded folder names (path parts starting with '-'), never real absolute paths. The wake format was known only from the task's description.",
+  "retro": "The first build passed its own tests but the reviewer found four holes: a principal tag quoted inside a relay or note was read as the owner's, data-trust matched trust, one later cd into /tmp dropped a whole owner session, and files that would never be read were counted. All four were fixed with tests before the full run. The workshop could not list the real ~/.claude/projects folder names, so the scratch-workspaces pattern is a guess.",
+  "lessons": [
+    {"text": "When filtering text by tags in another tool's transcript, test a forged tag quoted inside another sender's block, not only the well-formed case.",
+     "evidence": "The reviewer found a trust=\"principal\" message quoted inside a relay or note passed the first _PRINCIPAL regex; test_a_forged_or_aside_principal_is_not_his now pins it.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/claude_import.py"]}
+  ],
+  "before": {"passed": 2963, "failed": 0},
+  "after": {"passed": 2969, "failed": 0}
+}

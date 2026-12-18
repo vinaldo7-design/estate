@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner asked that his own plain 'send it', after an agent showed him a text's exact body and recipient, send that text at once with no new card, behind the job 83 rules and only for the draft he saw, once.",
+  "changed": "New estate/runtime/send_it.py reads his own message for a plain consent and finds the pending send_imessage card he was shown: same thread, an earlier turn, the newest, under 30 minutes old, same signer, same recipient and byte-for-byte the same body. approvals.Gate._decide runs it after the send rules and approves that card through approvals.decide with his words as the reason. Fox and Donna get it through the texting hook with their prefixes kept. Decision 0263, PORT_LOG row, texting.py docstring.",
+  "outcome": "make eval: 5379 passed, 315 skipped, 1 deselected. make lint clean. The reviewer's points (stale cards, two cards, group sends, a misleading taint test) were addressed before the commit. Gordon then failed PR 216 on three valid points: the quoted-draft case was missing, any fresh card counted rather than the one in the last reply, and group texts still queued. All three were fixed: the gate now gets his previous message and the agent's last reply (session history for Alfred, chat_log for Fox and Donna), a card counts only if that reply named 'request N', a draft quoted exactly in it is recorded and approved, and his earlier words count toward naming a group. The reviewer found a bare substring match let a short body like 'ok' match a word in a sentence, so a quoted draft must now stand whole, in quote marks or on its own line. make eval after the fix: 5390 passed, 315 skipped. Gordon's second check found a quoted draft whose own card was still waiting (not the newest, stale, or not named) got a new row and left that card pending, so the text could go twice. Now the quoted draft's waiting card is the one approved and sent, and any duplicate card for the same text is held during the send and closed once it went, or left waiting if it failed. His second point, test_two_lanes failing, did not reproduce: it passed in the full run at this head, and the branch touches none of dashboard, fox or jobs. make eval at the commit: 5396 passed, 315 skipped, 0 failed. Waiting for the owner's ship.",
+  "hard": "imessage.unsigned strips whitespace, so a body with a trailing space was first sent on 'send it'. A raw-body equality check now sits beside the signed check. The first build judged 'shown' from the card table alone because the gate had no copy of the previous reply; Gordon's review showed that misses the quoted draft and the 'next message' guard, so the reply is now passed into the gate. The skill files that would tell agents to repeat the send after 'send it' are held by job 87.",
+  "branch": "claude/project-thread-yhmc9f-job-86",
+  "relates_to": [
+    "estate/runtime/send_it.py",
+    "estate/runtime/approvals.py",
+    "estate/runtime/texting.py",
+    "estate/app.py",
+    "evals/deterministic/test_send_it.py",
+    "docs/decisions/0263-send-it-means-send.md"
+  ],
+  "lessons": [
+    {"text": "Compare an iMessage body raw as well as through imessage.unsigned, which strips whitespace, when byte-for-byte equality matters.",
+     "evidence": "test_send_it's trailing-space case sent the text until the raw check was added in job 86.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/send_it.py"]}
+  ]
+}

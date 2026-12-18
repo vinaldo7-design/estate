@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked that Donna and Gordon show a centre animation on the call screen, driven by the call's real audio, as Alfred has his orb and Fox his radar.",
+  "changed": "Written by Claude Code, not Fox. core.js gained phBands, phBlink, phDrawDonna (a cat's eye: fibres by band, slit by loudness, blink on a pause) and phDrawGordon (a sight in a shield: segments by band, sweep while thinking, crosshair by loudness). phone.js keeps a smoothed spectrum and draws by face; donna.css shows the canvas on their call screen. Decision 0210.",
+  "outcome": "Deterministic suite green with the new test_call_faces.py. Pushed on a branch, no PR.",
+  "branch": "claude/project-thread-soctk6-call-faces",
+  "relates_to": ["docs/decisions/0210-donna-gordon-call-faces.md", "estate/ops/static/phone/core.js", "estate/ops/static/phone/phone.js", "estate/ops/static/phone/donna.css", "evals/deterministic/test_call_faces.py"],
+  "lessons": [
+    {"text": "Node is not installed on this Mac, but JavaScriptCore's jsc runs the same drawing tests with a small shim.",
+     "evidence": "The 10 node-gated cases of test_call_faces.py ran and passed locally through a wrapper around jsc.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_call_faces.py"]}
+  ]
+}

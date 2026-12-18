@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner noticed Alfred did not mention iMessages and Fox did not mention building and maintaining Donna and Gordon when asked who they are.",
+  "changed": "Added self_desc.py, which builds a short What you can do section from the live tool registry (Alfred) or the acts table (Donna, Gordon) plus a fixed role line, and put it in every agent's system prompt.",
+  "outcome": "Committed on the branch with a deterministic eval, not yet merged.",
+  "hard": "Fox's prompt may not name Alfred's tools and ask_oracle is in both registries, so Fox gets the role line only.",
+  "relates_to": ["estate/runtime/self_desc.py", "evals/deterministic/test_self_description.py", "docs/decisions/0212-self-description-from-live-tools.md"],
+  "lessons": [
+    {"text": "Build an agent's self-description from its live registry, not from persona text that goes stale.",
+     "evidence": "test_self_description lists send_imessage when registered and drops it when not.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_self_description.py"]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "asked": "While the owner talks to the agents, the hologram should show them doing their real work, not running around at random.",
+  "changed": "An agent talked to in the last three minutes stays at his post, marked listening. Fox's label names the job and the step he is on, Donna's names her run, and Gordon's names the PR he is reviewing. Gordon's review now writes turn markers so the house can see it. On the phone, idle agents stroll only among their own rooms and are labelled idle, never with a destination.",
+  "outcome": "Committed and shipped as a draft PR; waiting for the owner's ship.",
+  "hard": "Donna's and Gordon's turns were counted as Alfred's, both in where Alfred stood and in which open turn picked up a line with no turn id. The reviewer caught the second problem, and that open-turn slot is now kept per speaker. Gordon's marker leaves out the job number because per-job views count Fox's turns by it. Node is not on the workshop PATH, so the phone's node evals were skipped here. The dashboard was not checked by eye.",
+  "branch": "claude/project-thread-yhmc9f-job-52",
+  "relates_to": ["estate/ops/command.py", "estate/runtime/review_gate.py", "estate/ops/static/phone/estate.js", "estate/ops/static/phone/holo.js", "evals/deterministic/test_command_data.py", "evals/deterministic/test_gordon_gate.py", "evals/deterministic/test_phone_estate_holo.py", "docs/decisions/0227-hologram-shows-real-work.md"],
+  "lessons": [
+    {
+      "text": "Only Fox's turn_start markers may carry a job field, because buildboard, job_spend and indepth_wing count any marker with one as Fox's turn on that job.",
+      "evidence": "The reviewer found that buildboard._job_turns, job_spend and indepth_wing._spend key on job with no agent filter; test_gordon_gate now asserts that Gordon's marker has no job.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": ["estate/runtime/review_gate.py", "estate/ops/buildboard.py"]
+    }
+  ]
+}

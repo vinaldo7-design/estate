@@ -1,0 +1,172 @@
+/* The Estate, step 3 of 7: the Traces page (decision 0089). views/logbook.js
+   draws it; every class starts with lk-.
+
+   One colour family, from design/estate.css: pale ice on near-black, Alfred
+   white, Fox the darker blue. Nothing is marked by colour alone: a failed
+   step carries the word, and a cached piece of context is a fuller tint of
+   the same ink. Square panels with corner ticks. The board is 1440 x 900:
+   columns 420, flexible and 340 design pixels, and --estate-px scales them
+   down to a 13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, as views/command.css does, so the rules below keep to the
+   shared tokens (evals/deterministic/test_design_system.py) and still scale
+   with the board. evals/deterministic/test_logbook_page.py pins this file. */
+
+.lk-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --lk-chrome:calc(96 * var(--estate-px));
+  --lk-tick:calc(10 * var(--estate-px));
+  --lk-c:var(--estate-ink);
+  display:grid;
+  grid-template-columns:minmax(calc(252 * var(--estate-px)),1.1fr) minmax(calc(280 * var(--estate-px)),1.6fr) minmax(calc(204 * var(--estate-px)),0.85fr);
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--lk-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.lk-page [hidden]{display:none}
+
+/* who: Alfred white, Fox the darker blue */
+.lk-page [data-agent="alfred"]{--lk-c:var(--estate-alfred)}
+.lk-page [data-agent="fox"]{--lk-c:var(--estate-fox)}
+
+.lk-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the three columns, each scrolling on its own ------------------------- */
+.lk-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.lk-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.lk-mod::before,.lk-mod::after{content:"";position:absolute;width:var(--lk-tick);height:var(--lk-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.lk-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.lk-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+.lk-logbook{flex-shrink:1;min-height:calc(240 * var(--estate-px));overflow-y:auto;scrollbar-width:thin}
+
+.lk-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.lk-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--estate-ink)}
+.lk-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.lk-cap{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.lk-sub{color:var(--estate-dim);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lk-num{font-family:var(--face-display);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;
+  color:var(--estate-ink)}
+.lk-empty{margin:0;color:var(--estate-muted);font-size:var(--text-xs)}
+.lk-who{font-family:var(--face-display);font-weight:var(--font-weight-medium);color:var(--lk-c);
+  letter-spacing:var(--tracking-display);font-size:var(--text-xs)}
+.lk-time{color:var(--estate-dim);font-variant-numeric:tabular-nums;font-size:var(--text-xs);white-space:nowrap}
+.lk-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--estate-ink)}
+.lk-room{color:var(--estate-muted);font-size:var(--text-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* tags: a hairline box, and a fuller one for a word that must stand out */
+.lk-tag{color:var(--estate-line);font-size:var(--text-2xs);letter-spacing:var(--tracking-display);
+  border:1px solid var(--estate-rule-soft);padding:0 calc(var(--spacing) * 1.5);line-height:var(--leading-snug)}
+.lk-tago{color:var(--estate-on-fill);background:var(--estate-highlight);font-size:var(--text-2xs);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;padding:0 calc(var(--spacing) * 1.5);line-height:var(--leading-snug)}
+
+/* ---- lists and rows ---------------------------------------------------------- */
+.lk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+
+.lk-page button{border-radius:0;font-family:var(--face-sans);font-size:var(--text-sm);
+  color:var(--estate-ink);background:transparent;border:0;border-bottom:1px solid var(--estate-rule-soft)}
+.lk-row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2);
+  width:100%;padding:calc(var(--spacing) * 1.5) 0;text-align:left;cursor:pointer;
+  transition:background var(--motion-fast) var(--motion-ease)}
+.lk-row:hover{border-bottom-color:var(--estate-rule)}
+.lk-on{border-left:2px solid var(--estate-highlight);padding:calc(var(--spacing) * 1.5) var(--space-2);
+  background:var(--estate-sheen)}
+.lk-end{display:flex;gap:var(--space-2);justify-content:flex-end}
+.lk-slow{grid-template-columns:auto minmax(0,1fr) calc(60 * var(--estate-px)) auto}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.lk-page button:focus-visible,.lk-page :focus-visible{
+  outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* a bar relative to the largest in its panel */
+.lk-bar{display:block;height:calc(4 * var(--estate-px));background:var(--estate-rule-soft)}
+.lk-bar i{display:block;height:100%;width:var(--w);background:var(--lk-c)}
+.lk-cx,.lk-path{display:grid;grid-template-columns:minmax(0,1fr) calc(80 * var(--estate-px)) auto;align-items:center;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.lk-path{grid-template-columns:minmax(0,1fr) auto}
+/* a context piece has four cells: what, source, the cached tag, tokens */
+.lk-px{grid-template-columns:minmax(0,1fr) calc(120 * var(--estate-px)) calc(58 * var(--estate-px)) calc(48 * var(--estate-px))}
+.lk-px>:last-child{text-align:right}
+
+/* ---- the picked turn -------------------------------------------------------- */
+.lk-turn{flex-shrink:0}
+.lk-big{margin:0;font-family:var(--face-display);font-size:var(--text-xl);font-weight:var(--font-weight-medium);
+  line-height:var(--leading-tight);color:var(--estate-ink);overflow-wrap:anywhere}
+.lk-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);margin:var(--space-2) 0 0}
+
+/* a loop row: number, label, room, timing bar, tokens, time */
+.lk-lp{display:grid;grid-template-columns:calc(22 * var(--estate-px)) minmax(0,1fr) calc(96 * var(--estate-px))
+    calc(140 * var(--estate-px)) calc(80 * var(--estate-px)) calc(56 * var(--estate-px));
+  align-items:center;gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.lk-lp .lk-sub,.lk-lp .lk-time{text-align:right}
+.lk-n{display:inline-flex;align-items:center;justify-content:center;height:calc(18 * var(--estate-px));
+  font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-medium);
+  color:var(--estate-on-fill);background:var(--estate-line);line-height:1}
+.lk-n.lk-none{background:transparent}
+.lk-tool{padding:var(--spacing) 0 var(--spacing) var(--space-6)}
+.lk-tool .lk-text{color:var(--estate-muted)}
+.lk-track{position:relative;overflow:hidden;display:block;height:calc(6 * var(--estate-px));background:var(--estate-rule-soft)}
+.lk-wf i{position:absolute;top:0;bottom:0;left:var(--x);width:var(--w);min-width:calc(2 * var(--estate-px));
+  background:var(--estate-line)}
+
+/* the context: one stacked bar, cached pieces at full tint */
+.lk-stack{display:flex;gap:calc(var(--spacing) * 0.5);height:calc(10 * var(--estate-px));margin:0 0 var(--space-2)}
+.lk-seg{display:block;min-width:calc(2 * var(--estate-px));background:var(--estate-line);opacity:.35}
+.lk-seg.lk-cached{opacity:1}
+.lk-reply{margin:0;color:var(--estate-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* workers: one group each */
+.lk-grp{margin:var(--space-3) 0 0}
+.lk-grp:first-of-type{margin:0}
+.lk-gh{display:flex;align-items:baseline;gap:var(--space-2);margin:0 0 var(--spacing);font-family:var(--face-display);
+  font-size:var(--text-xs);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-display)}
+
+/* ---- today in numbers -------------------------------------------------------- */
+.lk-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.lk-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5);min-width:0}
+.lk-stat .lk-num{font-size:var(--text-lg);line-height:1}
+
+/* ---- turns by hour ---------------------------------------------------------- */
+.lk-leg{display:inline-flex;align-items:center;gap:var(--spacing);margin:0 0 0 var(--space-2)}
+.lk-leg::before{content:"";width:calc(8 * var(--estate-px));height:calc(8 * var(--estate-px));background:var(--lk-c)}
+.lk-bars{display:flex;align-items:stretch;gap:calc(var(--spacing) * 0.5);height:calc(96 * var(--estate-px))}
+.lk-bl{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5)}
+.lk-col-stack{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;
+  border-bottom:1px solid var(--estate-rule)}
+.lk-col-stack i{display:block;height:var(--h)}
+.lk-bar-alfred{background:var(--estate-alfred)}
+.lk-bar-fox{background:var(--estate-fox)}
+.lk-hour{height:calc(12 * var(--estate-px));font-size:var(--text-2xs);color:var(--estate-dim);line-height:1;white-space:nowrap}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .lk-page,.lk-page *,.lk-page *::before,.lk-page *::after{animation:none !important;transition:none !important}
+}

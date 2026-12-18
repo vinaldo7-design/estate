@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for Donna and Gordon to speak in their own cloned voices, on the phone and the dashboard, each behind a consent button only the owner presses.",
+  "changed": "fox_voice resolves donna, oracle and gordon to each agent's own reference and refuses every line until RECORDED_WITH_CONSENT.txt exists; the dashboard gained a voice block on the Library and the Precinct with the reference, transcript, play control, status and consent button, served by GET /api/voice/<agent>, GET /api/voice/<agent>/ref and POST /api/voice/consent; the phone gained play buttons on Donna's and Gordon's readouts and chat replies. Fox's voice path is unchanged.",
+  "outcome": "Committed on the branch with decision 0157, waiting for the blind review and the owner's ship.",
+  "hard": "The in-depth page eval pinned exactly one lgFetch and no postJSON, so the voice block's slice merged green on its own and failed the suite until that pin was widened.",
+  "before": {"passed": 4655, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-34",
+  "relates_to": [
+    "estate/runtime/fox_voice.py",
+    "estate/ops/dashboard.py",
+    "estate/ops/static/views/indepth.js",
+    "evals/deterministic/test_peer_voice.py",
+    "evals/deterministic/test_dashboard_peer_voice.py",
+    "evals/deterministic/test_phone_peer_voice.py",
+    "evals/deterministic/test_indepth_page.py",
+    "docs/decisions/0157-donna-and-gordon-speak.md"
+  ],
+  "lessons": [
+    {"text": "A slice that adds a read or a post to indepth.js must also widen the lgFetch and postJSON pins in test_indepth_page.py, or the merged suite fails.",
+     "evidence": "The suite failed after the dashboard-peer-voice slice merged and passed once test_indepth_page.py allowed the voice read and the consent post.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_indepth_page.py", "estate/ops/static/views/indepth.js"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 2 of 7 of The Estate: Command, the landing page, built as slices, with every figure real or hidden.",
+  "changed": "Added estate/ops/command.py and GET /api/command (one key per panel, null when its source cannot be read, a room for every trace step computed on read), the Command page (views/command.js, command-estate.js, command.css) with the 3D Estate, Waiting for you, tokens and cost, the channel with routing reasons and the model that answered, and the right column. The Command tab and the empty address now open it; the old pages of the tab stay on the rail.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The page slice was refused on its first run because the route it reads was not wired yet, and its work was lost; wiring and committing the route first let the second run merge. The page has not been opened in a browser.",
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/command.py", "estate/ops/static/views/command.js", "estate/ops/static/views/command-estate.js", "evals/deterministic/test_command_wiring.py", "docs/decisions/0088-estate-command.md"],
+  "lessons": [
+    {"text": "Wire and commit a new dashboard route with its pin before the slice whose script fetches it, or the reviewer refuses the slice for a path no route answers.",
+     "evidence": "The command-page slice was refused citing test_every_api_path_the_frontend_calls_has_a_route, then merged on a second run after the route was committed.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_dashboard_routes.py", "estate/runtime/tree.py"]}
+  ]
+}

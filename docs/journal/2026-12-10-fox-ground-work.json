@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "asked": "Phase 1 of the approved Fox plan: make Fox the only way to build by removing /workshop and delegate_task, take a baseline of workshop turns, stamp agent on every trace event, build the restart supervisor as files only, and check state.db for WAL. First, let the name alone ('Lucius how are you') reach Fox while 'Foxes eat grapes' stays with Alfred.",
+  "changed": "agents.address takes Fox or Lucius as a whole first word with an optional comma, colon or spaced dash. delegate_task and its pi helpers are removed, with the approvals and interchange tables and the docs. The code-work offer and make propose now point at /fox. Manifest lines carry agent. agent_lock is a FlaggedLock that writes a busy flag while held, and each piece of call speech touches a call flag. scripts/supervisor.py, a launchd plist template and an install script restart the dashboard only when no flag is live, and roll back by a detached checkout on a failed smoke check. docs/reports/fox-baseline.md holds the prompt measurements. Decision 0072.",
+  "outcome": "Committed on the branch, waiting for review. The supervisor is not installed.",
+  "hard": "The bare /workshop door could not be removed: section 5 of the protected test_workshop.py pins it, so an eval holds the list of starters at that one door and a strict xfail marks the removal still owed. The traces and runner logs sit outside the workshop copy, so the baseline has prompt sizes from the code but no per-turn steps, minutes or output tokens. .env.example is protected, so its delegate lines are left for the owner. The workshop cannot delete files, so test_delegate.py now pins the removal instead.",
+  "after": {"passed": 3186, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/agents.py", "estate/runtime/busy.py", "estate/tools/experimental.py",
+                 "estate/ops/tracing.py", "estate/runtime/workshop_offer.py", "scripts/supervisor.py",
+                 "evals/deterministic/test_supervisor.py", "evals/deterministic/test_fox.py",
+                 "docs/decisions/0072-fox-ground-work.md", "docs/reports/fox-baseline.md"],
+  "lessons": []
+}

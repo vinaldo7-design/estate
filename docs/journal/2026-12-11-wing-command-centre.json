@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for each room's command centre to be built from the approved designs, the Manor and the Wing in this thread.",
+  "changed": "Built by Claude Code, not Fox (decision 0202). The Wing's centre on the shared shell: the chat with Fox at 42%, and a workbench with Job, Board, Diff and Recipes tabs drawn with the Builds page's own panels and data; 'show me 11' in the chat opens job 11; Fox's scope in the Call frame.",
+  "outcome": "Draft PR on branch claude/centre-wing, stacked on the Manor's, waiting for the owner's ship.",
+  "branch": "claude/centre-wing",
+  "relates_to": ["estate/ops/centre_wing.py", "estate/ops/static/views/centre-wing.js", "estate/ops/static/views/centre-wing.css", "evals/deterministic/test_centre_wing.py", "docs/decisions/0202-wing-command-centre.md"]
+}

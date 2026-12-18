@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-15",
+  "asked": "Donna's approval cards showed on Alfred's page, not hers, and the second part of her text was shown first, so the texts went out in reverse order. Then: she would not start research asked for in his own words, and she did not know her texts had been sent.",
+  "changed": "Server side: approvals.decide and approvals.hold refuse to approve or edit a send_imessage while an earlier part (queued in the same turn and conversation, to the same person) is still pending. Declining an earlier part frees the later one. Phone: phPending sorts oldest first and leaves out Donna's texts. Her page draws them under 'Her texts for your Approve', in order and labelled part n of m, with the same approve and decline acts as Alfred's card. Her switch badge counts them, and her page reloads approvals when it loads. Her talk turn now carries look_into (oracle/talk.py), which files and starts the same 'now' request that 'Donna, look into' does. The talk note tells her to use it and never to ask him to rephrase. Her desk gains 'Your texts, newest first': her last six send_imessage cards, each as sent, declined, withdrawn or waiting, read from approvals.db. look_into takes text_to. When he wants the findings sent, _research runs a follow-up once the request is filed: a talk turn of hers (talk.FOLLOW) that drafts the texts from her report, each queued on a card for his Approve. Nothing follows a request that is not filed.",
+  "outcome": "Evals test_a_later_part_cannot_be_sent_before_an_earlier_one and test_her_texts_wait_on_her_page_oldest_first_and_off_alfreds_card. Also test_she_files_research_asked_in_his_own_words and test_her_desk_says_which_of_her_texts_were_sent. Also test_research_he_wants_sent_is_texted_once_filed and test_no_follow_up_when_the_research_is_not_filed.",
+  "hard": "Node is not on this Mac, so the phone change is pinned by string evals and has not been drawn in a browser or on an iPhone. The follow-up talk turn runs on the research thread, using the app's client and tracer while another turn may be running. It has only run in the evals with respond stubbed.",
+  "relates_to": [
+    "estate/runtime/approvals.py",
+    "estate/runtime/redraft.py",
+    "estate/ops/static/phone/phone.js",
+    "estate/ops/static/phone/donna.js"
+  ],
+  "lessons": []
+}

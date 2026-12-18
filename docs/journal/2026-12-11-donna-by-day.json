@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for Donna to research by day for any agent that asks, with a daily token cap, spend attributed to the asker, and no web tool left on Fox's turn.",
+  "changed": "Added the daytime runner for now requests and its cap, the asker field on usage rows, the ask and results tools for Gordon, and removed the web tools and researcher from Fox's turn.",
+  "outcome": "Committed on the job branch, waiting for review.",
+  "hard": "The env example file is protected in workshop mode, so the new setting must be added to it by hand.",
+  "before": {"passed": 4761, "failed": 1},
+  "after": {"passed": 4773, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-37",
+  "relates_to": ["estate/runtime/oracle/day.py", "estate/runtime/fox.py", "docs/decisions/0160-donna-by-day.md"],
+  "lessons": [
+    {"text": "docs/status.md is capped at 120 lines, so add new text to an existing paragraph or trim one.",
+     "evidence": "test_status_is_short_and_dated failed at 122 lines in this session's make eval.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["docs/status.md", "evals/deterministic/test_rulebook.py"]}
+  ]
+}

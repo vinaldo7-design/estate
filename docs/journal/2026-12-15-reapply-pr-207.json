@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner asked for job 79's bundled PR to be rebuilt on today's trunk as a fresh PR, since it no longer merged cleanly.",
+  "changed": "Job 79's branch tip carried over by hand onto trunk 7a425494. The phone script keeps trunk's newer approvals filtering, ordering and the researcher's sheet refresh, with the builds sheet beside them. The fd-leak test keeps trunk's cases and adds decision 0249's; its fake Fox build takes trunk's new session_id argument. Decision 0265 records the reapply.",
+  "outcome": "Full deterministic suite: 5403 passed, 0 failed. One new PR supersedes the three older ones, which stay open.",
+  "hard": "Beyond the two files that conflicted, trunk had added a session_id argument to the Fox build function (decision 0224), which broke the Fox lane case in the fd-leak test until the fake took it. The ship guard also refused a first wording that echoed the request too closely. Gordon's first check found trunk's real-limit raise_limit case replaced by 201's fake-limit version; it is now restored word for word beside the fake ones.",
+  "after": {"passed": 5403, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-89",
+  "commit": "",
+  "relates_to": [
+    "estate/ops/static/phone/phone.js",
+    "evals/deterministic/test_fd_leak.py",
+    "docs/decisions/0265-reapply-pr-207.md"
+  ],
+  "lessons": []
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12",
+  "asked": "The Estate page looked nothing like the approved mockup; rebuild it from the mockup's own holo.js and fix the chat sheet.",
+  "changed": "Added phone/holo.js (the mockup's renderer, colours from tokens, split into steps), removed estate.js's box drawing, plain-English labels, a conversational-only collapsed chat, a solid chat sheet, name and time above the text, hidden Call for All four, an inline tab badge, a per-agent model chip sent to /phone/api/chat, one reply line per agent with done-more handling, and test_phone_estate_rebuild.py.",
+  "outcome": "Committed and pushed on the holo branch; screenshots compared with the mockup; node-gated checks run in CI only.",
+  "hard": "holo.js draws in one 170-line function and uses literal colours; both rules of the repo had to be met without changing the geometry. The disc fits only by dropping the mockup's zoom, so the estate is smaller than in the mockup.",
+  "branch": "claude/project-thread-soctk6-holo",
+  "relates_to": [
+    "estate/ops/static/phone/holo.js",
+    "estate/ops/static/phone/estate.js",
+    "estate/ops/static/phone/estate_chat.js",
+    "estate/ops/phone.py",
+    "docs/decisions/0161-phone-estate-page.md",
+    "evals/deterministic/test_phone_estate_rebuild.py"
+  ],
+  "lessons": [
+    {
+      "text": "When a spec supplies code, lift it verbatim and adapt only what must change; a reimplementation drifts from the approved look.",
+      "evidence": "The first build reimplemented the renderer and the owner's screenshot showed plain boxes; reusing holo.js gave the walled estate.",
+      "source": "owner_words",
+      "confidence": 0.8,
+      "relates_to": [
+        "estate/ops/static/phone/holo.js"
+      ]
+    },
+    {
+      "text": "Pin what a screenshot found with a static check as well, since the node-gated checks skip on machines without node.",
+      "evidence": "test_phone_estate_rebuild.py holds static pins for each chat fix; its node checks run in CI.",
+      "source": "test_result",
+      "confidence": 0.6,
+      "relates_to": [
+        "evals/deterministic/test_phone_estate_rebuild.py"
+      ]
+    }
+  ]
+}

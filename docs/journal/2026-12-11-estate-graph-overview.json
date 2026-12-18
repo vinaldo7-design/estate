@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 5 of 7 of The Estate: the Graph page (the wiring diagram with today's counts and memory health) and the Overview page (the room list and the large 3D Estate), built as slices, every figure real or hidden, old pages kept reachable.",
+  "changed": "Added estate/ops/wiring.py with GET /api/wiring and estate/ops/rooms.py with GET /api/rooms (read-only, nothing new stored; visits and time per room are counted from the trace with command.room_of), the Graph page (views/wiring.js, wiring.css) at #graph and the Overview page (views/rooms.js, rooms-estate.js, rooms.css) at #overview. The pages that had those addresses are Workflows at #workflows and Harness at #harness, both on the rail.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The two data slices were built apart and counted jobs today, asks and merges in slightly different ways; the Overview now takes those counts from the Graph's own function, and an eval pins that they agree. One slice's own sample check matched a comment by accident and was loosened. The reviewer found the picked room's highlight was outranked by a plainer button rule, which no text check had seen. Neither page has been opened in a browser.",
+  "before": {"passed": 3622, "failed": 5},
+  "after": {"passed": 3681, "failed": 5},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/wiring.py", "estate/ops/rooms.py", "estate/ops/static/views/wiring.js", "estate/ops/static/views/rooms.js", "estate/ops/static/views/rooms-estate.js", "evals/deterministic/test_graph_overview_wiring.py", "docs/decisions/0091-estate-graph-overview.md"],
+  "lessons": [
+    {"text": "When two slices each count the same figure, name one function as its owner in the briefs, or the pages will disagree on what today's jobs, asks and merges are.",
+     "evidence": "The rooms-data and wiring-data slices of step 5 merged with three different definitions; test_the_two_pages_agree_on_the_figures_they_share passes only after rooms.py was changed to call wiring._counts.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/rooms.py", "estate/ops/wiring.py", "evals/deterministic/test_graph_overview_wiring.py"]}
+  ]
+}

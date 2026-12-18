@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "asked": "Gordon's review of the permission-probe pull request: the daily probe ran inside the first write, after approval, so the call's first ask of the day said nothing; the launch plus the 15 s probe could pass 25 s; the dashboard probe only printed to stdout; a 15 s budget against a 7.8 s read may give a false prompt; and the CI check skills-and-evals failed.",
+  "changed": "apple.py: watch_prompts probes each app at start, again when the date changes and again each minute while a prompt waits; known_prompts lists today's lines; permission_probe counts the launch against its 15 s budget; _write keeps the launch, any probe and the write within one 25 s budget. dashboard.py: the start-up thread runs watch_prompts, and GET /api/estate carries today's lines as notices. views/estate.js draws each notice in the top bar. Decision 0276 updated.",
+  "outcome": "make eval: 5528 passed, 0 failed; make lint clean. A cold app launch inside a write now counts against the same 25 s. The CI failure did not reproduce locally: its node tests skip here, so they were checked by reading only.",
+  "files": ["estate/tools/apple.py", "estate/ops/dashboard.py", "estate/ops/static/views/estate.js", "evals/deterministic/test_call_voice_and_apple_prompt.py", "docs/decisions/0276-voice-never-waits-and-apple-permission-probe.md"],
+  "hard": "Gordon's first point held: the probe ran inside the write, after approval. Probing only at start would still go stale in a dashboard that runs for days, so the watch probes again when the date changes. The CI failure could not be seen from here, with no CI log and no node.",
+  "retro": "The first rework test was written through a wrapper that does not exist, and was rewritten before the run. test_applescript_cold_start caught a probe _osa call that did not name its app.",
+  "lessons": [],
+  "before": {"passed": 5523, "failed": 0},
+  "after": {"passed": 5528, "failed": 0}
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked for the phone app's Estate page, design B: a turning hologram of the house as the first tab, with live grounds, roaming agents, the group chat and plain-English approvals.",
+  "changed": "Added /phone/api/estate (estate/ops/phone_estate.py), the #ph-est layer and Estate tab in the phone app, estate_chat.js for the chat drawer and approval cards, and estate.js for the hologram: rooms, routes, labels that never overlap, grounds read from their sources, and agents summoned by real work. Decision 0161 records the design.",
+  "outcome": "Committed on the workshop branch, to go to a pull request that waits for the owner's ship.",
+  "hard": "Node is not on the workshop PATH, so the six node-run hologram evals skip here; their logic was checked by hand and they run wherever node is installed.",
+  "branch": "claude/project-thread-yhmc9f-job-39",
+  "relates_to": [
+    "estate/ops/static/phone/estate.js",
+    "estate/ops/phone_estate.py",
+    "evals/deterministic/test_phone_estate_holo.py",
+    "evals/deterministic/test_phone_estate_page.py",
+    "docs/decisions/0161-phone-estate-page.md"
+  ]
+}

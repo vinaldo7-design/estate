@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner reported two bugs in the live phone app: on an iPhone a call stays on Listening and no voice request reaches the Mac, and there is no visible way to type.",
+  "changed": "phCallOpen now asks for the mic first and makes the AudioContext only after the stream arrives, then awaits resume(). Added phCtxState (onstatechange, which shows the wake caption if the context is still not running after 500 ms), phWatch (a 2.5 s watchdog for no or only silent chunks, re-armed on unmute), phResume (a tap on the core resumes the context) and a Hearing you label. Added a Type to Alfred line with Send on standby that opens the text chat through phSend, and a labelled Type button on the call screen. Added decision 0029 and updated decision 0028 and PORT_LOG.",
+  "outcome": "Committed on the branch, waiting for review. make eval passed with 2702 tests. Not run on an iPhone: the JavaScript has not been executed in this session.",
+  "hard": "iOS can leave an interrupted context's resume() pending until a tap, so a handler that waits for it never shows the caption. The reviewer caught this; phCtxState now checks the state after a timeout and does not wait for the promise.",
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/ops/static/phone/phone.css",
+                 "estate/ops/static/phone/index.html", "evals/deterministic/test_phone.py",
+                 "docs/decisions/0029-phone-ios-mic-and-typing.md"],
+  "lessons": [
+    {"text": "A decision record needs the headings Chosen, Why and Second choice; a Spec heading fails test_self_skills.",
+     "evidence": "make eval failed test_every_decision_in_the_repo_says_what_why_and_what_came_second on 0029 until Spec became Chosen.",
+     "source": "test_result", "confidence": 0.9,
+     "relates_to": ["docs/decisions/", "evals/deterministic/test_self_skills.py"]}
+  ]
+}

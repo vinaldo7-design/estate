@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 4 of 5 of the Estate's in-depth pages: Alfred's page, the Manor's ledger, read-only from what the Estate keeps, with real settings in place of the mockup's figures; and renamed Donna's room the Library and Fox's former Library the Reference room.",
+  "changed": "Added estate/ops/indepth_manor.py, the Manor's sheet and centrepiece scripts and styles, their evals, and the library rename, built as four slices; wired the manor branch into indepth._filled, the ?pick= route in the dashboard and the scripts in index.html; updated status, architecture, PORT_LOG and decisions 0145 and 0155.",
+  "outcome": "Committed on the job branch and shipped as a draft pull request, waiting for the blind review and the owner's ship.",
+  "hard": "Two slices and the rename needed a model step-up, and the shell's empty-home eval had to learn the Manor's own gap lines once the room was wired.",
+  "before": {"passed": 4623, "failed": 1},
+  "after": {"passed": 4648, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-28",
+  "relates_to": [
+    "estate/ops/indepth_manor.py",
+    "estate/ops/indepth.py",
+    "estate/ops/dashboard.py",
+    "evals/deterministic/test_indepth_data.py",
+    "evals/deterministic/test_indepth_wiring.py",
+    "docs/decisions/0155-estate-in-depth-manor.md"
+  ],
+  "lessons": [
+    {"text": "When a new in-depth room is wired into indepth._filled, add its NO_STORE and ALWAYS_GAPS to _own_gaps in test_indepth_data.py in the same change.",
+     "evidence": "test_indepth_data failed on the empty-home frame for the manor until _own_gaps learned it, in this job's make eval-changed.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_indepth_data.py"]}
+  ]
+}

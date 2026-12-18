@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "asked": "The owner asked for Fox v0, Phase 0 of the approved builder plan (decision 0070): an agent registry with profiles alfred and fox, a lean Fox turn behind the workshop hook, /fox and name routing on the dashboard, and agent tags on the trace, leaving Alfred byte-identical.",
+  "changed": "Added estate/runtime/agents.py (profiles, folders, allowlist, routing rule), estate/runtime/fox.py (his prompt and turn), the shipped FOX.md persona, the dashboard door for typed messages, an agent field on every trace line and usage row, Fox chat rows kept out of Alfred's memory and window, and a symbols limit on the code map so his prompt fits 6,000 tokens. Deterministic evals pin routing, privacy, size, refusals and Alfred's config hash; judge evals hold ten manner prompts and three golden coding tasks.",
+  "outcome": "Committed on the branch, waiting for blind review. The judge and golden-task evals have not been run.",
+  "hard": "Fox's first prompt measured 6,293 tokens on this repo, over the 6,000 target; cutting the code map to two names a module brought it to 5,790, which leaves little room as the map grows. The reviewer caught that the name rule also opened Fox to the phone door.",
+  "before": {"passed": 3185, "failed": 8},
+  "after": {"passed": 3155, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/agents.py", "estate/runtime/fox.py", "estate/ops/dashboard.py", "estate/ops/tracing.py", "evals/deterministic/test_fox.py", "evals/deterministic/test_alfred_unchanged_by_fox.py", "docs/decisions/0070-fox-v0.md"],
+  "lessons": [
+    {"text": "Pin a characterisation value on the unchanged code before the change, by running the new test once against the old commit.",
+     "evidence": "test_alfred_unchanged_by_fox failed with 419a999ce3cd on the unchanged code, which became the pin, and passed after the change.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_alfred_unchanged_by_fox.py"]},
+    {"text": "docs/status.md is capped at 120 lines, so new status goes into an existing paragraph rather than a new one.",
+     "evidence": "test_status_is_short_and_dated failed at 130 lines and passed once the paragraph was folded in.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["docs/status.md", "evals/deterministic/test_rulebook.py"]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-13",
+  "asked": "On the desktop Command page the Estate hologram was squashed as approval cards piled up in Waiting for you; keep the hologram its full size and let the waiting list scroll, and check the phone's Estate page too.",
+  "changed": "The hologram panel no longer shrinks in its column. Waiting for you takes the height left below it, down to about two cards, and its list scrolls inside it with the newest card on top. The phone's Estate page was checked and has no waiting list over its hologram, so it is unchanged.",
+  "outcome": "Committed with a deterministic eval; waiting for the owner's ship.",
+  "hard": "The canvas sets its own height from its width in JavaScript, so the fix had to move the give to the list rather than size the hologram in CSS. The screenshot check with 1 and 10 cards could not be run from the workshop, which has no browser.",
+  "branch": "claude/project-thread-yhmc9f-job-51",
+  "relates_to": ["estate/ops/static/views/command.css", "estate/ops/static/views/command.js", "evals/deterministic/test_command_holo_keeps_size.py", "docs/decisions/0228-hologram-keeps-its-size.md"],
+  "lessons": []
+}

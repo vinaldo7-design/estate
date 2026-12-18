@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for two leanness cleanups from the 2026-12-08 audit: workshop_stats reads the trace through the shared reader, and the unused langmem extra goes, with the store too if nothing imports it.",
+  "changed": "workshop_stats.read is now a thin call to observability.read_events, pinned by test_workshop_stats_reader.py. The langmem requirement left the arena extra, pinned by test_unused_extras.py; langmem_store.py stays because estate/memory/__init__.py imports it and it needs only langgraph. PORT_LOG and decision 0042 record both.",
+  "outcome": "Two commits on the branch, waiting for review. uv.lock is unchanged because the workshop cannot run uv; the owner runs uv lock after merging.",
+  "hard": "The shared reader waits for a line's newline, and a reflector eval wrote a trace without a final newline, so the first full run failed until that fixture ended its lines as the tracer does. The first decision record also lacked the Chosen, Why and Second choice headings.",
+  "before": {"passed": 2823, "failed": 0},
+  "after": {"passed": 2828, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "commit": "ca51e72",
+  "relates_to": ["estate/ops/workshop_stats.py", "estate/ops/observability.py", "pyproject.toml", "docs/PORT_LOG.md", "docs/decisions/0042-leanness-follow-up.md", "evals/deterministic/test_workshop_stats_reader.py", "evals/deterministic/test_unused_extras.py", "evals/deterministic/test_self_retro.py"],
+  "lessons": [
+    {"text": "Before swapping in the shared trace reader, check eval fixtures for traces written without a final newline, since the shared reader waits for it.",
+     "evidence": "make eval failed test_the_reflector_keeps_the_retro_from_the_trace until its fixture ended each line with a newline, fixed at commit ca51e72.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/observability.py", "evals/deterministic/test_self_retro.py"]}
+  ]
+}

@@ -1,0 +1,67 @@
+/* The Alfred page (views/alfred.js): Alfred's memory of his own code. Every
+   class starts with al-. A lesson's status is a stripe on its left edge and a
+   word, never a fill. Every value is a token from design/tokens.css. */
+
+.al-card{margin:var(--space-3) 0 0;padding:var(--space-3) var(--space-4);background:var(--plate-deep);
+         border-left:2px solid var(--accent);font-family:var(--face-mono);font-size:var(--text-xs);
+         line-height:var(--leading-normal);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-ink)}
+
+/* One lesson: its sentence and status on the first row, then what backs it. */
+.al-lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--spacing) var(--space-3);align-items:start;
+           padding:var(--space-3) var(--space-4);border-left:4px solid var(--s);background:var(--plate)}
+.al-lesson.s-candidate{--s:var(--warn)}
+.al-lesson.s-confirmed,.al-lesson.s-promoted{--s:var(--ok)}
+.al-lesson.s-retired{--s:var(--blocked);background:none}
+.al-lesson.s-retired .al-lesson-text{color:var(--text-faint)}
+.al-lesson-text{font-size:var(--text-base);line-height:var(--leading-snug);overflow-wrap:anywhere}
+.al-meta,.al-wide{grid-column:1 / -1;font-size:var(--text-xs);color:var(--text-muted);line-height:var(--leading-snug);
+                  overflow-wrap:anywhere}
+.al-meta{font-family:var(--face-mono)}
+.al-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin:var(--spacing) 0 0}
+
+/* Repo paths a row is about. */
+.al-paths{display:flex;flex-wrap:wrap;gap:var(--spacing) var(--space-2)}
+.al-path{font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--text-muted);
+         border:var(--rule-width) solid var(--rule);padding:0 var(--spacing);overflow-wrap:anywhere}
+
+/* The scoreboard: one bar per eval run, oldest on the left, drawn from zero. */
+.al-trend{display:flex;align-items:flex-end;gap:calc(var(--spacing) * 0.5);height:96px;
+          border-bottom:var(--rule-width) solid var(--rule-hard)}
+.al-run{flex:1 1 0;max-width:22px;min-width:3px;height:calc((var(--p) + var(--f)) / var(--max) * 100%);
+        background:linear-gradient(to top,var(--chart-2) calc(var(--p) / (var(--p) + var(--f)) * 100%),var(--bad) 0)}
+.al-run:last-child{background:linear-gradient(to top,var(--chart-1) calc(var(--p) / (var(--p) + var(--f)) * 100%),var(--bad) 0)}
+.al-trend-axis{display:flex;justify-content:space-between;gap:var(--space-3);margin:var(--spacing) 0 0;
+               font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--text-faint)}
+.al-failing{display:flex;flex-wrap:wrap;gap:var(--spacing) var(--space-2);align-items:center;margin:var(--space-3) 0 0;
+            font-size:var(--text-xs)}
+
+/* A journal entry, a decision or a self-skill. */
+.al-entry{display:flex;flex-direction:column;gap:var(--space-3)}
+.al-entry-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--spacing) var(--space-3)}
+.al-entry-head b{font-size:var(--text-base);font-weight:var(--font-weight-medium)}
+.al-entry .lg-kv dd{font-family:var(--face-sans);font-size:var(--text-sm);line-height:var(--leading-snug)}
+.al-prose{font-size:var(--text-sm);line-height:var(--leading-normal);max-width:var(--measure);overflow-wrap:anywhere}
+.al-more summary{cursor:pointer;font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);
+                 text-transform:uppercase;color:var(--text-muted)}
+.al-more[open] summary{margin:0 0 var(--space-2)}
+.al-steps{margin:0;padding:0 0 0 var(--space-6);font-size:var(--text-sm);line-height:var(--leading-normal)}
+
+/* The self-memory cluster on the Graph page. A node's kind is its column and
+   its outline; a lesson is the round one. A candidate lesson is dim. */
+.al-g-wrap{overflow-x:auto}
+.al-g{display:block}
+.al-g text{font-family:var(--face-mono);font-size:var(--text-2xs);fill:var(--text-ink);dominant-baseline:central;user-select:none}
+.al-g .al-g-col{fill:var(--text-faint);text-transform:uppercase;letter-spacing:var(--tracking-label)}
+.al-g-node rect{fill:var(--surface-paper);stroke:var(--rule-hard);stroke-width:1}
+.al-g-node.k-decision rect{stroke:var(--accent);stroke-width:1.6}
+.al-g-node.k-lesson rect{stroke:var(--ok)}
+.al-g-node.k-skill rect{stroke:var(--text-ink);stroke-dasharray:1 3}
+.al-g-node.k-test rect{fill:none}
+.al-g-node.is-candidate{opacity:.45}
+.al-g-node.is-candidate rect{stroke:var(--warn)}
+.al-g-node.is-missing rect{stroke:var(--blocked);stroke-dasharray:4 3}
+.al-g-node.is-missing text{fill:var(--text-faint)}
+.al-g-edge{fill:none;stroke:var(--text-faint);stroke-width:1.1}
+.al-g-edge.k-cites{stroke:var(--accent);stroke-opacity:.6}
+.al-g-edge.k-covers{stroke-dasharray:3 4;stroke-opacity:.7}
+.al-g-edge.is-dim{opacity:.3}

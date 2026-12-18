@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "asked": "After PR 209 went live, the owner asked Donna to text his sister only the restaurant findings (request 9). She said she could not see request 9's contents and that her notes on request 11 stopped part way.",
+  "changed": "peers._donna_desk showed one report, the newest filed, cut at REPORT_CHARS = 2,400. Request 11's report is 4,816 characters and request 9's 4,443, so 9 was never on her desk and 11 was cut. The desk now shows her three newest filed reports (DESK_REPORTS), each up to 6,000 characters, inside the same data blocks. Out-of-budget requests are listed but their empty reports are not shown.",
+  "outcome": "Eval test_her_newest_filed_reports_are_on_her_desk_whole. Rendered against the live store, the desk holds requests 11, 9 and 6 in full, about 20,000 characters in all.",
+  "hard": "PR 209 fixed which requests she could see but kept the old one-report, 2,400-character view, so the first real use still failed. The sizes of real reports should have been checked then.",
+  "relates_to": [
+    "estate/runtime/peers.py",
+    "evals/deterministic/test_peers.py"
+  ],
+  "lessons": [
+    {
+      "text": "Check a context window's cut against the real sizes in the store, not only against test fixtures.",
+      "evidence": "Donna's desk on 15 Dec",
+      "source": "test_result",
+      "confidence": 0.8
+    }
+  ]
+}

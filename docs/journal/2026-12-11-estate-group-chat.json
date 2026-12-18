@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked to toggle between all four agents and set each one's model on the dashboard, and for the Command chat to become a group chat where he sees the agents talk to each other.",
+  "changed": "A new talk_models module keeps each agent's talk model in <home>/agents/talk_models.json, set by POST /api/talk-model on the owner's click and read by Alfred's plan-route chat turn, Fox's talk turn and the peers' turns; Fox's build routing never reads it. A new groupchat module reads hand-offs, trace sparks, Fox's reports, Gordon's review verdicts and Donna's briefs, proposals and requests, read-only, and command.channel merges them with the owner's lines in time order. The Command composer gained a four-agent switcher, a model list with a note that build routing is unchanged, folded agent-to-agent lines and an only-to-me filter.",
+  "outcome": "Built as three slices (talk-models on Sonnet, groupchat on Opus, composer on Sonnet), each merged first time; committed on the branch with decision 0158, waiting for the blind review and the owner's ship.",
+  "hard": "Each slice's reviewer saw the other slices missing from its tree and flagged them; the merged tree had all three and the suite passed apart from the known rename failure.",
+  "before": {"passed": 4701, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-35",
+  "relates_to": [
+    "estate/runtime/talk_models.py",
+    "estate/ops/groupchat.py",
+    "estate/ops/command.py",
+    "estate/ops/dashboard.py",
+    "estate/runtime/fox.py",
+    "estate/runtime/peers.py",
+    "estate/ops/static/views/command.js",
+    "estate/ops/static/views/command.css",
+    "evals/deterministic/test_talk_models.py",
+    "evals/deterministic/test_groupchat.py",
+    "evals/deterministic/test_command_groupchat_page.py",
+    "docs/decisions/0158-estate-group-chat.md"
+  ],
+  "lessons": []
+}

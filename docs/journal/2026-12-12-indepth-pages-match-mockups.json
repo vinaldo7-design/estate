@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner said the In depth pages looked nothing like the mockups (Alfred-4, Fox-4, Selina-4, Gordon-4) and asked for them to match closely.",
+  "changed": "All four In depth pages: the page title bar and the chat dock are hidden as on the command centres (centre.css), the page runs edge to edge on the room's ground, sections are dark with the room's accent brackets, and the type is at the mockups' scale (indepth.css). Vitals tiles sit in one row with a short bold label and one figure on one line; indFigure in indepth.js writes 382,902 as 383k, keeps %, s, min and the dollar sign, and drops unit words the label already says. Alfred's turns are drawn one lane a channel under an hour axis (idmTurns, idmAxis), as Alfred-4 draws them. Gordon's timeline labels every two hours up to a day and a half, else once a day, so the labels no longer pile on each other over an eight-day window (idpTicks); his charge sheet keeps short columns on one line.",
+  "outcome": "On PR 153 with the plain-English merge cards, for the owner's ship. Not yet matched: the mockups' head line, quick strip and big Call button on In depth, Fox's blueprint sheet frame and job titles in his Gantt, and Donna's and Gordon's richer charge sheets.",
+  "hard": "The page evals check that every field is drawn through a room helper and that indepth.css only names id- classes, so the tile rules live in each room's stylesheet and the shell rules beside the command centre's in centre.css.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/ops/static/views/indepth.js",
+    "estate/ops/static/views/indepth.css",
+    "estate/ops/static/views/indepth-manor.js",
+    "estate/ops/static/views/indepth-precinct.js",
+    "estate/ops/static/views/centre.css"
+  ],
+  "lessons": [
+    {
+      "text": "A grid of 12 to 14 vitals tiles at 1440 px leaves about 90 px a tile, so the figure must be compact (383k) and on one line, or it wraps out of the tile.",
+      "evidence": "Tokens 382,902 and 'API-equivalent dollars' broke their tiles before indFigure.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": [
+        "estate/ops/static/views/indepth.js"
+      ]
+    }
+  ]
+}

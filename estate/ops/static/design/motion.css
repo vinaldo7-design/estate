@@ -1,0 +1,42 @@
+/* Sonar motion (decision 0024). Three movements and no others:
+     a sweep        one 6s pass of light across a live thing, on a loop,
+                    but only while a turn is in progress: main.js sets
+                    body.working from the server's own flag (decision 0027),
+                    so with nothing running the page sits still
+     brackets in    the corner brackets of a panel you can act on draw in
+                    when the page changes (main.js sets body.page-in)
+     number flash   a number that changed since the last draw lights once
+                    (main.js sonarMark adds .num-flash)
+   Every time is a --motion-* token, and all three stop under
+   prefers-reduced-motion. Loaded after style.css.
+   The header's pill (.live-pill) is the one .live that is always on the
+   page, and a badge-live can stay drawn after its turn, so those two wait
+   for body.working. Every other .live, and a filled .arch-status, exists
+   only while a script says something runs (a graph run), so they sweep as before.
+   test_idle_overview.py fails any infinite animation outside body.working. */
+
+@keyframes sonar-sweep{from{background-position:-100% 0}to{background-position:200% 0}}
+body.working .badge-live,
+body.working .live-pill:not(.paused),
+.live:not(.paused):not(.live-pill),
+.arch-status:not(:empty){
+  background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 18%,transparent),transparent);
+  background-size:50% 100%;background-repeat:no-repeat;
+  animation:sonar-sweep var(--motion-sweep) linear infinite}
+
+@keyframes sonar-frame-in{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+body.page-in .card:has(> .card-head .card-action)::after,
+body.page-in .ap-req::after{animation:sonar-frame-in var(--motion-slow) var(--motion-out) both}
+
+@keyframes sonar-flash{from{color:var(--accent-fg);fill:var(--accent-fg)}}
+.num-flash{animation:sonar-flash var(--motion-flash) var(--motion-ease)}
+
+@media (prefers-reduced-motion:reduce){
+  body.working .badge-live,
+  body.working .live-pill:not(.paused),
+  .live:not(.paused):not(.live-pill),
+  .arch-status:not(:empty),
+  body.page-in .card:has(> .card-head .card-action)::after,
+  body.page-in .ap-req::after,
+  .num-flash{animation:none}
+}

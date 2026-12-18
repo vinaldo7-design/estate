@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-18",
+  "asked": "Overnight, a CI test failed on about half the runs and sent three of Fox's PRs back to him or to the owner as stuck.",
+  "changed": "test_a_failed_opus_build_fails_and_waits_never_stepping_to_fable asserts only on the fake calls for its own message, so a job left over from the test before cannot add a call; the gotcha is written down.",
+  "outcome": "Fixed by the thread directly, as small test plumbing.",
+  "relates_to": ["evals/deterministic/test_two_lanes.py", "docs/context/gotchas.md"]
+}

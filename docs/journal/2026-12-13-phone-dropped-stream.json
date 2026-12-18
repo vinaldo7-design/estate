@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "asked": "The phone said 'Could not reach the Mac: Load failed' twice around midnight; Alfred had also said good night unprompted and told a friend to check opening hours herself.",
+  "changed": "When the phone's chat stream drops, it now reads the answer from the Mac's chat log for up to a minute instead of showing the error. Alfred's style rule now forbids good-night sign-offs and tells him to look facts up himself. A queued write names the phone card as well as the dashboard.",
+  "outcome": "Merged and live after a restart.",
+  "hard": "Nothing on the Mac was down: the dashboard, Tailscale and the phone door all answered, and both turns ran in full in the traces. Only the streamed answer was cut on the way back to the phone, so the fix is on the phone side. The style rule had to fit the always-loaded token ceiling, so it was shortened.",
+  "branch": "claude/project-thread-soctk6-reach",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/runtime/style.py", "estate/runtime/approvals.py", "evals/deterministic/test_phone_dropped_stream.py"],
+  "lessons": [
+    {
+      "text": "A 'could not reach' error on a streamed request does not mean the request failed: check the server's traces before blaming the network, and recover from the server's log.",
+      "evidence": "Traces showed turns t_b4c5 and t_bdd8 ending normally while the phone showed Load failed.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": ["estate/ops/static/phone/phone.js"]
+    }
+  ]
+}

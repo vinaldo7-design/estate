@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "asked": "Calls went silent: the dashboard leaked file descriptors until Errno 24. Count fds cheaply, warn past 70% of the soft limit, fix the leaks on hot paths, raise the soft limit at start and add a growth eval.",
+  "changed": "New estate/ops/fds.py counts /dev/fd, warns past 70% and raises the soft limit to min(hard, 4096) when the dashboard starts; the Studio stats show the count. dashboard.py closes its sqlite connections in collect, tools_info, run_query, chat_state, the session list and history, and memory_action; a failed browser_agent.rebuild closes its connection (the old agent's is left open, as a call gate may still read it); services.is_up closes a caught HTTPError; ship.py wraps its connects in closing. test_fd_leak.py runs each hot path in a loop and asserts growth stays within a small constant.",
+  "outcome": "Committed on the branch and opened as a pull request, waiting for review.",
+  "hard": "Existing tests read the source of dashboard.collect, so the close went in a functools.wraps decorator that keeps the body visible to inspect.getsource.",
+  "branch": "claude/project-thread-yhmc9f-job-70",
+  "relates_to": ["estate/ops/fds.py", "estate/ops/dashboard.py", "estate/ops/browser_agent.py", "estate/services.py", "estate/runtime/ship.py", "estate/ops/command.py", "evals/deterministic/test_fd_leak.py", "docs/decisions/0246-fd-leak-gauge-and-fixes.md"],
+  "lessons": []
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrades, turn 4 of 11: tools. An error lint, paging for list tools under 2000 characters, schema cost on the Tools page with a description cap, policy rules in approvals.db, Rule of Two taint, and five task evals for each of five tools.",
+  "changed": "estate/tools/errors.py lints tool errors and 18 strings were reworded; estate/tools/paging.py pages list_events, search_web, list_mail and manage_memory search; Tool.cost() feeds the Tools page and descriptions are capped at 400 characters; approvals.db gains a rules table edited on the Approvals page; the gate keeps the turn's taint and queues outbound tools after an untrusted read, and the receipt names it; 25 whole-turn tool task evals.",
+  "outcome": "Committed on the branch in six feature commits plus one of review fixes and docs, waiting for review. The reviewer found the taint too narrow (MCP tools, persona writes) and a double record on the plan route; both fixed with evals.",
+  "hard": "The retrieval gate's own model call takes the first scripted answer, so a whole-turn test whose script lacks it runs the wrong calls and looks like a gate bug; the per-tool evals answer side calls from a client that checks whether tools were offered.",
+  "before": {"passed": 2232, "failed": 0},
+  "after": {"passed": 2289, "failed": 0},
+  "measurements": {
+    "error_lint": {"before": "17 of 20 tool errors and 1 of 9 refusals named no next step", "after": "20 of 20 and 10 of 10"},
+    "paging_chars": {"before": {"list_events": 2565, "search_web": 2268, "list_mail": 7870}, "after": "each under 2000, asserted"},
+    "descriptions_over_400": {"before": 2, "after": 0},
+    "rule_cases": {"before": 0, "after": 7},
+    "taint_cases": {"before": 0, "after": 6},
+    "tool_task_evals": {"before": 0, "after": 25}
+  },
+  "branch": "alfred/scoreboard",
+  "commit": "3c12754",
+  "relates_to": [
+    "estate/tools/errors.py",
+    "estate/tools/paging.py",
+    "estate/tools/registry.py",
+    "estate/runtime/approvals.py",
+    "estate/ops/receipt.py",
+    "estate/ops/static/views/approvals.js",
+    "docs/decisions/0015-tool-upgrades.md"
+  ],
+  "lessons": [
+    {"text": "In a whole-turn eval, answer model calls that offer no tools with the retrieval gate's JSON, because the gate's side call takes the first scripted answer.",
+     "evidence": "test_a_real_turn_that_searched_queues_its_message failed with the message written to the outbox until the script began with the gate's answer, and the 25 tool task evals passed first time with a client that answers side calls separately.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["evals/helpers.py", "estate/memory/retrieval_gate.py"]}
+  ]
+}

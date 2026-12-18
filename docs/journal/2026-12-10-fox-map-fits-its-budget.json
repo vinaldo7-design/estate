@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "asked": "A blind review of the Fox v0 commit asked for two changes: Fox's form of address for the owner in FOX.md with a judge check, and a prompt budget that holds by construction as the code map grows.",
+  "changed": "FOX.md now sets the owner's formal address, a rare first name in close moments, and never Alfred's form; a judge test checks it. code_map.compact takes a token budget: names go first, then the least central modules, with a line saying how many were left out. fox.system_prompt passes the room left under PROMPT_TOKENS. The workshop's own map is unchanged. Decision 0071.",
+  "outcome": "Committed on the branch, waiting for review.",
+  "hard": "Fox cannot read self.db, so the left-out line points him at Glob, Grep and Read instead. An existing FOX.md in his folder is kept as the owner's copy, so the new address rule reaches only a fresh copy. The judge test was not run here. A first journal file was named with the owner's surname and refused by the import; the workshop cannot delete files, so it is left untracked for the owner to remove.",
+  "after": {"passed": 3159, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/runtime/code_map.py", "estate/runtime/fox.py",
+                 "estate/runtime/personas/FOX.md", "evals/deterministic/test_fox.py",
+                 "evals/judge/test_fox_manner.py",
+                 "docs/decisions/0071-fox-map-fits-by-construction.md"],
+  "lessons": []
+}

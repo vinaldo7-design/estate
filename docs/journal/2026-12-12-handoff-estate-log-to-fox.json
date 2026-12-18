@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked Claude Code to spec the Estate log (one shared blackboard and append-only event log for every agent) and hand it to Fox, with the earlier ask to record job titles, Alfred's route per turn, Gordon's open and closed checks and Donna's stage times.",
+  "changed": "Written by Claude Code, not Fox. Nothing built: two briefs were sent to Fox through the dashboard's chat as jobs 40 (the Estate log) and 41 (the four records). They were the first two jobs to build side by side, each in its own worktree, after decision 0211 went live.",
+  "outcome": "Both jobs building on Opus with Sonnet slices; Fable off; no time pressure.",
+  "relates_to": ["docs/decisions/0211-fox-builds-several-jobs-at-once.md", "estate/runtime/yard.py"]
+}

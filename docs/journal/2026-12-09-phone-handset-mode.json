@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for a handset mode on the phone app's call: play-and-record while the mic is open, the mic kept open with echo cancellation while Alfred speaks, barge-in when his voice rises clearly above the echo level for a short window, a Speaker / Handset toggle remembered on the phone with Speaker as the default, constants at the top of phone.js, and evals for the toggle, the session type and the barge-in decision as a pure function.",
+  "changed": "phone.js gains PH_ROUTE_STORE and four PH_BARGE_ constants with a comment, phRoute / phRouteView / phSetRoute for the toggle, and phBargeStep (pure) with phBargeChunk. In Handset phRelease does nothing, and phChunk sends chunks heard while Alfred holds the floor to phBargeChunk, which calls phInterrupt and keeps the triggering chunks as the start of the sentence. Speaker's path is unchanged. index.html and phone.css add the toggle. Decision 0047 records it as untested on a real iPhone.",
+  "outcome": "Committed on the branch, not pushed. make eval passed. Untested on a real iPhone; the node evals skip in the workshop, and the browser e2e evals ran and passed in headless Chromium with a fake audio session and mic.",
+  "files": ["estate/ops/static/phone/phone.js", "estate/ops/static/phone/index.html", "estate/ops/static/phone/phone.css", "evals/deterministic/test_phone_handset.py", "evals/deterministic/test_phone.py", "evals/e2e/test_dashboard.py", "docs/decisions/0047-phone-handset-mode.md", "docs/status.md"],
+  "hard": "Keeping Speaker exactly as it was while adding a second path through phChunk, and choosing an echo rule that errs towards not cutting Alfred off: the echo level is learned from each reply's loudest early chunk and only rises.",
+  "retro": "The reviewer found a real bug: the echo-learning window started when Alfred took the floor, so it could run out on room silence while the WAV was still on its way, and his echo could then cut him off. Learning now starts when a line plays, pinned in node and in the browser. Node is missing in the workshop, so the JavaScript evals skip again. This time the Playwright e2e suite ran (Chromium is installed), and evaluating the page's own pure function there gave a real run of the barge-in decision. An existing eval in test_phone.py pinned the exact text of phChunk's half-duplex branch and needed updating.",
+  "lessons": [
+    {"text": "When node is missing, run a phone or dashboard JavaScript function in the Playwright e2e page with page.evaluate: the e2e suite runs in the workshop and node evals skip.",
+     "evidence": "test_phone_handset.py's 10 node tests skipped while evals/e2e/test_dashboard.py's barge-in test ran and passed in this change.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["evals/e2e/test_dashboard.py", "evals/deterministic/test_phone_handset.py"]}
+  ],
+  "before": {"passed": 2928, "failed": 0},
+  "after": {"passed": 2935, "failed": 0}
+}

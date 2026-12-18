@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner asked that agents' texts introduce themselves naturally, with no fixed name prefix, and that one gate refuse a text whose opening does not name its writer.",
+  "changed": "Removed the prefix; added estate/tools/intro.py with once() to cut a doubled introduction and intro_problem() to refuse a text that does not name Alfred, Lucius or Fox, or Donna in its first two sentences; wired both into the imessage gate; updated the texting skill, Donna's texting skill, the docs and the evals that pinned the prefix.",
+  "outcome": "Committed on the branch and sent for review. estate/runtime/texting.py was held by another job and was not touched; its docstring still describes the prefix.",
+  "hard": "imessage.py passed the 800-line cap, so the introduction rules moved to their own module.",
+  "before": {"passed": 5384, "failed": 1},
+  "after": {"passed": 5363, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-87",
+  "relates_to": ["estate/tools/intro.py", "estate/tools/imessage.py", "skills/texting/SKILL.md", "docs/decisions/0262-texts-introduce-themselves.md"],
+  "lessons": [
+    {"text": "Check a file's line count before adding to it; a file past 800 lines fails test_size_limits, so split it first.",
+     "evidence": "test_size_limits failed on imessage.py at 817 lines and passed after the intro code moved to intro.py.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_size_limits.py"]}
+  ]
+}

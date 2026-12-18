@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 3 of 7 of The Estate: Traces, with every loop of a turn, every piece of context with its source and cached flag, and worker steps under their job's turn, built as slices, every figure real or hidden.",
+  "changed": "Added estate/ops/logbook.py and GET /api/logbook (one key per panel, null when its source cannot be read; loops, tokens and times read from the trace, context from the manifest of the turn's last loop call, worker lines joined to their job's turn) and the Traces page (views/logbook.js, logbook.css). The Traces tab now opens it; the old pages of the tab stay on the rail.",
+  "outcome": "Committed on the branch, not pushed, waiting for the owner.",
+  "hard": "The data slice merged with a test file in which only the named test ran: a helper's first parameter was called kind and the lines passed kind= as well, so ten tests raised TypeError. The slice's own test passed, so the tree took it; the full suite caught it. The page has not been opened in a browser.",
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/logbook.py", "estate/ops/static/views/logbook.js", "evals/deterministic/test_logbook_data.py", "evals/deterministic/test_logbook_wiring.py", "docs/decisions/0089-estate-traces.md"],
+  "lessons": [
+    {"text": "A slice's done check should run its whole test file, not one named test: name the file's broadest test and tell the worker to run the file, then run make eval-changed straight after the merge.",
+     "evidence": "The logbook-data slice merged while ten of the thirteen tests in test_logbook_data.py raised TypeError; the suite after the merges failed on them.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/tree.py", "evals/deterministic/test_logbook_data.py"]}
+  ]
+}

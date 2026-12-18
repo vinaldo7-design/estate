@@ -1,0 +1,175 @@
+/* The Estate: the shell (decision 0086, step 1 of 7).
+
+   The dashboard is being rebuilt as The Estate, one page per step. This file
+   is the shell: the Estate's tokens, the ground, and the top bar that sits on
+   every page (the name, seven tabs, each agent's state, the clock).
+
+   Every colour literal and every raw size is in the one :root block below.
+   One colour family: pale ice on near-black. Alfred is white and Fox is the
+   darker blue. No green, amber, yellow or purple, and no light theme. Red is
+   the two location dots only, and they arrive with the 3D Estate in step 2.
+
+   evals/deterministic/test_estate_shell.py pins the values. */
+
+/* Orbitron and Exo 2, latin, weights 400 to 600; SIL OFL 1.1, licences beside them (decision 0086). */
+@font-face{font-family:"Orbitron";font-weight:400 600;font-display:swap;src:url("/static/design/fonts/orbitron.woff2") format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:400 600;font-display:swap;src:url("/static/design/fonts/exo-2.woff2") format("woff2")}
+
+
+:root{
+  /* the spec's table */
+  --estate-ground-colour:#01060a;
+  --estate-ink:#e8f8ff;
+  --estate-muted:#93b6c6;
+  --estate-dim:#5a7f90;
+  --estate-line:#aee9ff;
+  --estate-highlight:#d9f6ff;
+  --estate-alfred:#ffffff;
+  --estate-fox:#3d8bff;
+  --estate-donna:#ff3b6b;
+  --estate-gordon:#b9c4cf;
+  --estate-dot:#ff3b30;
+  --estate-dot-ring:#ffffff;
+  --estate-on-fill:#01060c;
+  --estate-glow:rgba(70,160,215,.11);
+  --estate-edge-glow:rgba(70,160,215,.10);
+  --estate-grid:color-mix(in srgb,var(--estate-line) 4%,transparent);
+  --estate-grid-step:44px;
+  --estate-ground:
+    linear-gradient(var(--estate-grid) 1px,transparent 1px) 0 0/100% var(--estate-grid-step),
+    linear-gradient(90deg,var(--estate-grid) 1px,transparent 1px) 0 0/var(--estate-grid-step) 100%,
+    radial-gradient(1200px 520px at 50% 50%,var(--estate-glow),transparent 70%),
+    linear-gradient(180deg,var(--estate-edge-glow),transparent 18%,transparent 82%,var(--estate-edge-glow)),
+    var(--estate-ground-colour);
+  /* rules: the ice line, thinned */
+  --estate-rule:color-mix(in srgb,var(--estate-line) 20%,transparent);
+  --estate-rule-soft:color-mix(in srgb,var(--estate-line) 10%,transparent);
+  --estate-sheen:color-mix(in srgb,var(--estate-alfred) 4%,transparent);
+  --estate-halo:color-mix(in srgb,var(--estate-highlight) 85%,transparent);
+  /* faces: Orbitron for titles, numerals and agent names, Exo 2 for the rest.
+     The files are not bundled yet (decision 0086), so each falls back to a
+     face that is. */
+  --estate-face-display:"Orbitron",var(--face-display);
+  --estate-face-text:"Exo 2",var(--face-sans);
+  /* the board: designed at 1440 x 900. --estate-px is one design pixel, so
+     the shell scales down to a 13-inch laptop and never grows past its design. */
+  --estate-board-w:1440;
+  --estate-board-h:900;
+  --estate-px:max(0.8px,min(1px,calc(100vw / var(--estate-board-w))));
+  --estate-top-h:calc(52 * var(--estate-px));
+  --estate-z-top:25;   /* over the page and the dock, under a scrim, a dialog and a menu */
+  --estate-motion:.2s;
+}
+
+/* ---- the ground, and room for the bar ------------------------------------ */
+body{background:var(--estate-ground);background-attachment:fixed;padding-top:var(--estate-top-h)}
+@media (min-width:768px){
+  body > .rail,body > main,body > .resizer,body > #dock{height:calc(100vh - var(--estate-top-h))}
+}
+
+/* Command (decision 0088) has the channel, so the chat dock steps aside there.
+   It is hidden, not removed: the channel sends through it. */
+body[data-page="command"] > #dock,body[data-page="command"] > .resizer{display:none}
+
+/* ---- the top bar ---------------------------------------------------------- */
+.est-top{position:fixed;top:0;left:0;right:0;height:var(--estate-top-h);z-index:var(--estate-z-top);
+  display:flex;align-items:center;gap:calc(20 * var(--estate-px));
+  padding:0 calc(22 * var(--estate-px)) 0 calc(30 * var(--estate-px));
+  border-bottom:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),var(--estate-ground-colour);
+  color:var(--estate-ink);font-family:var(--estate-face-text);font-weight:500;
+  font-size:calc(15 * var(--estate-px));line-height:1.35;white-space:nowrap}
+.est-top [hidden]{display:none}
+.est-mark{font-family:var(--estate-face-display);font-weight:600;font-size:calc(15 * var(--estate-px));
+  line-height:1;letter-spacing:.26em;text-shadow:0 0 calc(18 * var(--estate-px)) var(--estate-halo)}
+
+.est-mark,.est-clock{flex-shrink:0}
+/* In a window too narrow for seven tabs the row scrolls sideways, so the
+   last tab can still be reached. */
+.est-tabs{display:flex;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.est-tabs a{flex-shrink:0}
+.est-tabs a{position:relative;display:flex;align-items:center;padding:0 calc(11 * var(--estate-px));
+  color:var(--estate-muted);text-decoration:none;transition:color var(--estate-motion) ease}
+.est-tabs a:hover{color:var(--estate-ink)}
+.est-tabs a[aria-current]{color:var(--estate-alfred);text-shadow:0 0 calc(12 * var(--estate-px)) var(--estate-halo)}
+.est-tabs a[aria-current]::after{content:"";position:absolute;left:calc(10 * var(--estate-px));
+  right:calc(10 * var(--estate-px));bottom:0;height:2px;background:var(--estate-highlight);
+  box-shadow:0 0 calc(12 * var(--estate-px)) var(--estate-highlight)}
+/* Keyboard focus: a white outline, drawn inside the bar so the page's top
+   edge does not clip it. */
+.est-top a:focus-visible{outline:2px solid var(--estate-alfred);outline-offset:calc(-6 * var(--estate-px))}
+body.first-run .est-tabs{visibility:hidden}
+
+/* The four rooms (decision 0145), after the tabs. Each link has its icon
+   disc; the open room takes its agent's colour, from design/room-tokens.css.
+   The agents' box gives way first in a narrow window, then this row scrolls. */
+.est-rooms{display:flex;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none;
+  border-left:1px solid var(--estate-rule);font-size:calc(13 * var(--estate-px))}
+.est-rooms a{flex-shrink:0;display:flex;align-items:center;gap:calc(7 * var(--estate-px));
+  padding:0 calc(9 * var(--estate-px));color:var(--estate-muted);text-decoration:none;
+  transition:color var(--estate-motion) ease,background-color var(--estate-motion) ease}
+.est-rooms a:hover{color:var(--estate-ink)}
+.est-disc{flex-shrink:0;width:calc(22 * var(--estate-px));height:calc(22 * var(--estate-px))}
+.est-disc-ground,.est-disc-hole{fill:var(--room-disc-ground)}
+.est-disc-ground{stroke:var(--room-disc-line)}
+.est-rooms a[data-room="manor"] .est-disc-mark{fill:var(--room-disc-manor)}
+.est-rooms a[data-room="wing"] .est-disc-mark{fill:var(--room-disc-wing)}
+.est-rooms a[data-room="library"] .est-disc-mark{fill:var(--room-disc-library)}
+.est-rooms a[data-room="precinct"] .est-disc-mark{fill:var(--room-disc-precinct)}
+.est-rooms a[aria-current]{color:var(--room-white);font-weight:600}
+.est-rooms a[data-room="manor"][aria-current]{background:var(--room-manor-fill);box-shadow:inset 0 -2px 0 var(--room-manor-accent)}
+.est-rooms a[data-room="wing"][aria-current]{background:var(--room-wing-fill)}
+.est-rooms a[data-room="library"][aria-current]{background:var(--room-library-fill)}
+.est-rooms a[data-room="precinct"][aria-current]{background:linear-gradient(var(--room-precinct-fill-from),var(--room-precinct-fill-to))}
+.est-top .est-agents{flex-shrink:9}
+/* the four rooms keep their whole names; the agents' box gives way first */
+.est-top .est-rooms{flex-shrink:0}
+body.first-run .est-rooms{visibility:hidden}
+
+/* each agent's state, with the model that really served him beside it */
+.est-agents{margin-left:auto;min-width:0;overflow:hidden;display:flex;align-items:center;
+  gap:calc(14 * var(--estate-px));color:var(--estate-muted);font-size:calc(13 * var(--estate-px))}
+.est-agent{--c:var(--estate-alfred)}
+.est-agent[data-agent="fox"]{--c:var(--estate-fox)}
+.est-agent[data-agent="oracle"]{--c:var(--estate-donna)}
+.est-agent[data-agent="gordon"]{--c:var(--estate-gordon)}
+/* four agents share the bar: Donna and Gordon show their state only, and the
+   tabs never give way to the agents */
+.est-agent[data-agent="oracle"] .est-model,.est-agent[data-agent="gordon"] .est-model{display:none}
+.est-tabs{flex-shrink:0}
+.est-agent b{font-weight:600;color:var(--c);text-shadow:0 0 calc(10 * var(--estate-px)) var(--c)}
+.est-model{font-style:normal;font-size:calc(11.5 * var(--estate-px));line-height:1;letter-spacing:.04em;
+  color:var(--estate-line);border:1px solid var(--estate-rule-soft);
+  padding:calc(2 * var(--estate-px)) calc(6 * var(--estate-px)) calc(3 * var(--estate-px));
+  margin-left:calc(6 * var(--estate-px))}
+
+.est-clock{font-family:var(--estate-face-display);font-weight:500;font-size:calc(17 * var(--estate-px));
+  line-height:1;letter-spacing:.08em;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 calc(14 * var(--estate-px)) var(--estate-halo)}
+.est-agents[hidden] + .est-clock{margin-left:auto}
+/* a Mac permission prompt the probe found (decision 0276) */
+.est-notice{color:var(--estate-fox);border:1px solid var(--c, var(--estate-rule-soft));
+  padding:calc(2 * var(--estate-px)) calc(6 * var(--estate-px));white-space:nowrap}
+
+/* ---- the old pages, under their tab ---------------------------------------
+   Until a tab's own page is built, the rail lists the old pages that belong
+   to it (each rail link names its tab in data-tab), and nothing else. */
+body[data-tab] .rail .r-grp{display:none}
+body[data-tab="command"] .rail > a:not([data-tab="command"]),
+body[data-tab="builds"] .rail > a:not([data-tab="builds"]),
+body[data-tab="traces"] .rail > a:not([data-tab="traces"]),
+body[data-tab="memory"] .rail > a:not([data-tab="memory"]),
+body[data-tab="overview"] .rail > a:not([data-tab="overview"]),
+body[data-tab="graph"] .rail > a:not([data-tab="graph"]),
+body[data-tab="settings"] .rail > a:not([data-tab="settings"]){display:none}
+
+/* The left rail is gone from the Estate (Mr Nair, 2026-12-11): the top bar's
+   seven tabs are the navigation. Each old page still opens by its address. */
+body[data-tab] > .rail{display:none}
+
+/* The Estate is dark only: theme.js is locked and its button is not shown. */
+#theme-toggle{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  .est-top,.est-top *{animation:none !important;transition:none !important}
+}

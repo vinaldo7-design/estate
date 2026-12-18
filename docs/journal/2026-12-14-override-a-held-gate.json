@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "asked": "The owner could not approve a merge card Gordon held for his look: every override was refused.",
+  "changed": "ship.py treats a held gate (look or signoff) like a block in overridable, not_ready and merge, through one _owner_may_override check; a parametrised eval covers both gates with review pending and changes.",
+  "outcome": "Committed on the branch and opened as a pull request, waiting for review.",
+  "hard": "The held card on PR 197 had review 'changes', not 'pending', so the old pending-only path refused it.",
+  "branch": "claude/project-thread-yhmc9f-job-69",
+  "relates_to": ["estate/runtime/ship.py", "evals/deterministic/test_gordon_gate_modes.py", "docs/decisions/0245-override-a-held-gate.md"],
+  "lessons": []
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for steps D and F of the self-memory: a reflector that proposes candidate lessons after each workshop turn by plain rules, and a curator that fades old candidates, folds duplicates and lists promotion proposals, with decision 0004 first.",
+  "changed": "Added estate/runtime/reflector.py, which reads a workshop turn back with workshop_stats.summarize plus the eval runs during it and proposes lessons for many full evals, red then green, step cap and no commit; Alfred._reflect calls it after turn_end and logs any failure. Added estate/runtime/curator.py and make curate. selfmem gained a reason column, add_evidence for one-line evidence that accumulates, and a reason on set_lesson_status. The Alfred page shows evidence line by line and the reason a lesson moved. Decision 0004, two eval files, and docs.",
+  "outcome": "Committed on the branch, waiting for review. make eval: 1955 passed, 0 failed, 209 skipped.",
+  "hard": "Evidence was a single text field, so counting three pieces of evidence needed add_evidence without changing what add_lesson does on a repeat. The reviewer caught that a retired lesson would have been given new evidence, and that eval_runs keeps seconds while the trace keeps milliseconds. No /curate chat command or curator button: commands.py only discovers graph workflows, and a new POST route would change the pinned route list. The JavaScript change was not run in a browser.",
+  "after": {"passed": 1955, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["docs/decisions/0004-reflector-and-curator.md", "estate/runtime/reflector.py", "estate/runtime/curator.py", "estate/runtime/selfmem.py", "estate/app.py", "evals/deterministic/test_reflector.py", "evals/deterministic/test_curator.py"],
+  "lessons": [
+    {"text": "Hand the reviewer the whole diff before a multi-file commit, since it finds edge cases the new evals did not cover.",
+     "evidence": "The reviewer found the retired-lesson and second-precision cases after make eval was already green at 1953 passed; two new evals pin them.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["evals/deterministic/test_reflector.py"]}
+  ]
+}

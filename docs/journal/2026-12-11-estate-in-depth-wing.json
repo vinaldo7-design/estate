@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for step 3 of 5 of the Estate's in-depth pages, the Wing's drawing set for Fox, read-only from what the Estate keeps, with the latest job's build tree as the centrepiece and a picker for other jobs, built as slices with the build tree.",
+  "changed": "estate/ops/indepth_wing.py fills the seven sections from the job board and its slices, the usage ledger, the traces, the merge cards, the inspector's verdicts, the recipes and the audits, all opened read-only. estate/ops/indepth.py hands the wing to it with a pick. The dashboard answers GET /api/indepth/wing?pick=<job>. Four new view files draw the Wing, and the room tokens gained a strong line and a well for the wing. Decision 0154, status, architecture, the views README and the port log were updated.",
+  "outcome": "Three slices merged; two of them first returned because the workers' worktrees had no mockup and were relaunched with the look described in words. The reviewer found figures that read zero where nothing was recorded (no slices table, when a job was sent back), and those now read none with a gap line. The page has run only in the evals, never in a browser or against the live store.",
+  "hard": "Worker worktrees do not carry the workshop input folder, so a slice brief that points at a mockup there fails; the look has to be written into the brief.",
+  "before": {"passed": 4602, "failed": 1},
+  "branch": "claude/project-thread-yhmc9f-job-27",
+  "relates_to": [
+    "docs/decisions/0154-estate-in-depth-wing.md",
+    "estate/ops/indepth_wing.py",
+    "estate/ops/indepth.py"
+  ],
+  "lessons": [
+    {
+      "text": "A build_slices brief must carry any mockup's look in words, because a worker's worktree has no .workshop-input folder.",
+      "evidence": "The wing-sheet and wing-works slices returned for want of the mockup and merged once relaunched with descriptive briefs.",
+      "source": "test_result",
+      "confidence": 0.7,
+      "relates_to": ["estate/runtime/tree.py"]
+    }
+  ]
+}

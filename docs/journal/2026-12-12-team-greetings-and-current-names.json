@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner said hello to the whole team and got an approval request to Fox instead of four replies; Alfred also used old agent names and did not know Donna and Gordon were agents.",
+  "changed": "A greeting to the team (to: all, or naming the team) now runs four tool-free talk turns, Alfred, Fox, Donna and Gordon, each streamed as its own agent. The old names Oracle, Selina and Lucius were swept from every prompt and tool description, and Alfred's roster now lists all four agents.",
+  "outcome": "Committed on the branch with deterministic evals, not yet merged.",
+  "hard": "Fox's prompt may not carry Alfred's tools, so the roster had to name Donna and Gordon without adding any tool of Alfred's to his copy.",
+  "relates_to": ["estate/runtime/greeting.py", "estate/runtime/roster.py", "evals/deterministic/test_team_greetings.py", "docs/decisions/0216-team-greetings-and-current-names.md"],
+  "lessons": [
+    {"text": "Decide small talk to the whole team in code, with a word list, not in the loop that drafts approvals.",
+     "evidence": "test_team_greetings shows four agents answering with no tool call or approval event.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["evals/deterministic/test_team_greetings.py"]},
+    {"text": "Scan the built prompts and tool schemas for old names, not only the files.",
+     "evidence": "The scan found the old names in tool descriptions that no file grep had flagged.",
+     "source": "owner_words", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_team_greetings.py"]}
+  ]
+}

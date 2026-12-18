@@ -1,0 +1,64 @@
+/* The Estate in depth: each room's colours (decision 0145, step 1 of 5).
+
+   The Manor is green, the Wing blue, the Library ruby and the Precinct silver.
+   They are not in estate.css because its eval allows only greys and blues.
+
+   This file is tokens only: the typefaces, then every colour literal in the one
+   :root block below. evals/deterministic/test_room_tokens.py pins the values. */
+
+/* Michroma, Chakra Petch and Share Tech Mono; licences beside them (decision 0083 bundled them). */
+@font-face{font-family:"Michroma";font-style:normal;font-weight:400;font-display:swap;src:url("/static/design/fonts/michroma-400.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:300;font-display:swap;src:url("/static/design/fonts/chakra-petch-300.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:400;font-display:swap;src:url("/static/design/fonts/chakra-petch-400.woff2") format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:600;font-display:swap;src:url("/static/design/fonts/chakra-petch-600.woff2") format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/static/design/fonts/share-tech-mono-400.woff2") format("woff2")}
+
+:root{
+  /* faces */
+  --room-face-display:"Michroma",var(--estate-face-display);
+  --room-face-text:"Chakra Petch",var(--estate-face-text);
+  --room-face-mono:"Share Tech Mono",ui-monospace,monospace;
+  --room-white:#ffffff;
+  /* the Manor */
+  --room-manor-ground:#04150c;
+  --room-manor-accent:#38f28c;
+  --room-manor-fill:#13894a;
+  --room-manor-tag:#0f7a40;
+  --room-manor-ink:#e9fff3;
+  --room-manor-muted:#8fbfa3;
+  --room-manor-line:rgba(56,242,140,.28);
+  /* the Wing */
+  --room-wing-ground:#0b1a2c;
+  --room-wing-accent:#3d8bff;
+  --room-wing-fill:#2a78c8;
+  --room-wing-ink:#eef6fc;
+  --room-wing-muted:#9db4cc;
+  --room-wing-line:rgba(61,139,255,.32);
+  --room-wing-line-strong:#6aa8ff;
+  --room-wing-well:#10243c;
+  /* the Library */
+  --room-library-ground:#2b0612;
+  --room-library-accent:#ff5d7a;
+  --room-library-fill:#b4123a;
+  --room-library-ink:#fff0f2;
+  --room-library-muted:#d9a3ae;
+  --room-library-line:rgba(255,93,122,.32);
+  /* the Precinct */
+  --room-precinct-ground:#1d2024;
+  --room-precinct-accent:#c9ced4;
+  --room-precinct-fill:#59616c;
+  --room-precinct-fill-from:#7f8893;
+  --room-precinct-fill-to:#59616c;
+  --room-precinct-ink:#f2f4f6;
+  --room-precinct-muted:#a9b0b8;
+  --room-precinct-line:#4f5154;
+  --room-precinct-line-strong:#9aa0a7;
+  --room-precinct-well:#3c3f43;
+  /* the icon discs in the top bar */
+  --room-disc-ground:#2a2e33;
+  --room-disc-line:#5a5e63;
+  --room-disc-manor:#ffffff;
+  --room-disc-wing:#3d8bff;
+  --room-disc-library:#d23a63;
+  --room-disc-precinct:#c9ced4;
+}

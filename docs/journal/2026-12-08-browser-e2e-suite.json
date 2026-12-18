@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for the full test battery to be run and fixed (unit, integration and end-to-end), and for a new evals/e2e suite that drives the real dashboard in headless Chromium through Playwright with a temp home and a fake model, kept in a dev-only [e2e] extra and run by make e2e, plus installing Playwright's own headless Chromium.",
+  "changed": "evals/e2e/conftest.py serves dashboard.Handler from a ThreadingHTTPServer on a free loopback port with a temp ALFRED_HOME, sets the browser gateway's shared agent to an Alfred on a rule-based FakeModel (streams REPLY in words, asks for create_event on breakfast, lunch or dinner, answers a JSON no to tool-less calls), and refuses every non-loopback socket.connect for the session. evals/e2e/test_dashboard.py: three browser-free checks (static files, chat stream, approve once through the routes) and nine Playwright checks (overview, every sidebar view, Inbox, Nudges and Self-memory, chat streaming, Approve runs once, Decline never runs, the phone app refuses without a key). make_alfred takes a conn. pyproject gains the [e2e] extra, the Makefile make e2e, and test_e2e_setup.py pins that Playwright stays out of the default dependencies and the fast suite.",
+  "outcome": "make eval: 2547 passed, 0 failed (2544 before, nothing failing, so nothing to fix). make lint clean. make e2e: 3 passed, 9 skipped with a sentence, because the workshop command guard refused uv and Playwright and its Chromium could not be installed.",
+  "hard": "A fake-client Alfred keeps an empty settings.model, which chat_stream's _switched reads as a route switch, so the dashboard rebuilt the agent on a real Anthropic client after the first turn. The no-network guard turned that into APIConnectionError in the second chat test.",
+  "before": {"passed": 2544, "failed": 0, "e2e_tests": 0, "browser_tests_run": 0},
+  "after": {"passed": 2547, "failed": 0, "e2e_tests": 12, "e2e_passing_without_browser": 3, "browser_tests_run": 0, "browser_tests_skipped_with_sentence": 9},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["evals/e2e/conftest.py", "evals/e2e/test_dashboard.py", "evals/helpers.py", "evals/deterministic/test_e2e_setup.py", "pyproject.toml", "Makefile", "docs/decisions/0023-browser-e2e-suite.md"],
+  "lessons": [
+    {"text": "An Alfred built on a fake client for the dashboard needs its model ids filled in with models_for, or chat_stream rebuilds it on a real client after the first turn.",
+     "evidence": "The second e2e chat test failed with APIConnectionError from the no-network guard; setting settings.model and small_model through models_for made all three browser-free tests pass.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/ops/dashboard.py", "evals/e2e/conftest.py"]}
+  ]
+}

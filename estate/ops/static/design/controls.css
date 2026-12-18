@@ -1,0 +1,52 @@
+/* Shared behaviour for native controls, matched by their data-slot attribute
+   (js/ui.js sets it). Shape, focus ring, pressed and disabled states.
+   Every value is a token from tokens.css. */
+
+/* shape */
+[data-slot="button"], [data-slot="input"], [data-slot="textarea"],
+[data-slot="select-trigger"], [data-slot="checkbox"], [data-slot="toggle"],
+[data-slot="toggle-group-item"], [data-slot="tabs-trigger"] { border-radius: var(--radius); }
+[data-slot="radio-group-item"], [data-slot="avatar"] { border-radius: var(--shape-circle); }
+[data-slot="switch"] { border-radius: var(--shape-pill); }
+[data-slot="badge"] { border-radius: var(--shape-chip); }
+
+/* colour changes ease; nothing moves */
+[data-slot="button"], [data-slot="input"], [data-slot="textarea"],
+[data-slot="select-trigger"], [data-slot="checkbox"], [data-slot="radio-group-item"],
+[data-slot="switch"], [data-slot="toggle"], [data-slot="toggle-group-item"],
+[data-slot="tabs-trigger"], [data-slot="badge"] {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+
+/* keyboard focus */
+[data-slot="button"]:focus-visible, [data-slot="input"]:focus-visible,
+[data-slot="textarea"]:focus-visible, [data-slot="select-trigger"]:focus-visible,
+[data-slot="checkbox"]:focus-visible, [data-slot="radio-group-item"]:focus-visible,
+[data-slot="switch"]:focus-visible, [data-slot="toggle"]:focus-visible,
+[data-slot="toggle-group-item"]:focus-visible, [data-slot="tabs-trigger"]:focus-visible,
+[data-slot="badge"]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* pressed */
+[data-slot="button"]:active:not(:disabled), [data-slot="toggle"]:active:not(:disabled),
+[data-slot="toggle-group-item"]:active:not(:disabled),
+[data-slot="tabs-trigger"]:active:not(:disabled) { background-color: var(--surface-sunk); }
+
+/* disabled is a colour, not an opacity */
+[data-slot="button"]:disabled, [data-slot="input"]:disabled, [data-slot="textarea"]:disabled,
+[data-slot="select-trigger"]:disabled, [data-slot="checkbox"]:disabled,
+[data-slot="radio-group-item"]:disabled, [data-slot="switch"]:disabled,
+[data-slot="toggle"]:disabled, [data-slot="toggle-group-item"]:disabled,
+[data-slot="tabs-trigger"]:disabled, [data-slot="button"][data-disabled],
+[data-slot="tabs-trigger"][aria-disabled="true"] {
+  color: var(--disabled-fg);
+  border-color: var(--disabled-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot] { transition-duration: 0s !important; }
+}

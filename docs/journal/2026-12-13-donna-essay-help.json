@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner gave Donna a new job in his interview: helping him write his Substack essays.",
+  "changed": "One line in Donna's persona (ORACLE.md): she finds and checks sources, pressure-tests the argument and suggests structure, ghost-writes only when asked, and checks every quote word for word. The shipped Donna persona's hash joins OLD_DEFAULTS so an unedited copy is refreshed. A new eval pins the line, the 500-token cap and the refresh; architecture.md says the same.",
+  "outcome": "Committed on the branch, waiting for review.",
+  "hard": "A roster clause listing the job moved the pin on Alfred's and Fox's prompt text, so it was dropped and the job lives in her persona alone.",
+  "relates_to": [
+    "estate/runtime/personas/ORACLE.md",
+    "estate/runtime/agents.py",
+    "evals/deterministic/test_donna_essays.py",
+    "docs/decisions/0222-donna-essay-help.md"
+  ],
+  "lessons": [
+    {"text": "The roster text is part of Alfred's and Fox's prompts and is pinned in test_oracle_profile.py, so one agent's new job goes in her own persona unless the brief asks to change theirs.",
+     "evidence": "make eval-changed failed test_fox_and_alfred_prompt_text_is_unchanged_by_the_oracle when a roster clause was added.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/runtime/roster.py", "evals/deterministic/test_oracle_profile.py"]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrade 7 of 11, working memory: a cache-stable prompt order, per-block token caps shown on Cost by block, an always-loaded lint, and spotlighting of mail, web and GitHub results.",
+  "changed": "Session.build_system now puts SOUL.md, the model line and the rules first, then skills, memory, the brain block and the clock last; the brain block is a prompt part, not appended in app.py. session.BUDGETS caps soul, skills, memory and brain in tokens, cutting from the middle with a marker; manifests carry budgets per loop call and ledger.cost_blocks and the Cost by block page show cap against use. session.ALWAYS_LOADED_TOKENS (3300) is held by an eval. registry.spotlight boxes Gmail, web search and GitHub results; paging.page takes a source so the footer sits outside the box; tool notes keep a short tag instead of the markers.",
+  "outcome": "Five commits on alfred/scoreboard, waiting for review. make eval: 2366 passed, 0 failed.",
+  "hard": "The first eval-changed run did not select the manifest schema test that pinned the old order, so it failed only on the next run. The reviewer found that a tail cut drops the brain block's instructions and SOUL.md's newest preferences, and that five brackets beat the marker defuser; both were fixed before the last commit.",
+  "before": {"passed": 2349, "failed": 0, "stable_prefix_chars": 1608, "stable_prefix_share": 0.745, "stable_by_design_chars": 1566, "always_loaded_worst_tokens": 40000, "spotlighted_sources": 0},
+  "after": {"passed": 2366, "failed": 0, "stable_prefix_chars": 2141, "stable_prefix_share": 0.992, "stable_by_design_chars": 1945, "always_loaded_worst_tokens": 3146, "spotlighted_sources": 3},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/runtime/session.py", "estate/app.py", "estate/ops/manifest.py", "estate/ops/ledger.py", "estate/ops/static/views/cost-blocks.js", "estate/tools/registry.py", "estate/tools/paging.py", "estate/memory/tool_note.py", "docs/decisions/0018-working-memory-assembly.md"],
+  "lessons": [
+    {"text": "After reordering prompt parts, grep the evals for the old rule order: eval-changed picks tests by file, not by the order they pin.",
+     "evidence": "test_manifest_schema.py failed one run after the reorder commit, which eval-changed had passed.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["evals/deterministic/test_manifest_schema.py", "scripts/eval_changed.py"]},
+    {"text": "When capping a prompt block, cut the middle: instructions and the newest additions tend to sit at the end.",
+     "evidence": "The reviewer found the tail cut dropped brain.context's closing instructions; test_block_budgets.py now pins both ends.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/runtime/session.py", "estate/memory/brain.py"]}
+  ]
+}

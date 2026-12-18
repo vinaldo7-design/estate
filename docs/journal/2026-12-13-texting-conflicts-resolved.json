@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner asked for the merge conflicts on the two stacked texting PRs (a text not a report, and the texting skill tuned) to be resolved onto the merged iMessage gate, keeping the gate and signature with the register rules in one module and one skill, rerunning the suite, and pushing without merging.",
+  "changed": "Both jobs were replayed as two commits on the workshop branch: imessage.refusal now checks no-send, the draft, an unnamed group, then the register, in one module; the texting skill keeps the gate's Lucius prefix, the my-pick rule and never send_message beside the register, bad and good pairs and group rules, trimmed to the 80-line cap. Decision 0241 records the resolution; the Alfred config pin moved twice.",
+  "outcome": "Full deterministic suite 5192 passed with only the pin failing before it was updated; touched tests 1163 passed after. The original job branches could not be pushed from the workshop, so the work went to the workshop branch. The reviewer flagged a loose prefix match in the group check, left as a follow-up.",
+  "hard": "The skill went one line over the lint's 80-line cap once both jobs' rules were in it.",
+  "before": {"passed": 5157, "failed": 0},
+  "relates_to": ["estate/tools/imessage.py", "skills/texting/SKILL.md", "estate/runtime/approvals.py", "docs/decisions/0241-texting-conflicts-resolved.md"],
+  "lessons": [],
+  "skills": []
+}

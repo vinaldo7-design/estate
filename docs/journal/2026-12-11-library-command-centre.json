@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for each agent's command centre; Claude builds the Library and the Precinct while another thread builds the Manor and the Wing, and passes the log to Fox.",
+  "changed": "Built by Claude Code, not Fox (decision 0205). The Library's command centre at #centre/library: the chat with Donna and a workbench with Brief, Requests, Shelf and Patterns, read-only from oracle.db and gordon.db (estate/ops/centre_library.py, views/centre-library.js and .css).",
+  "outcome": "PR on branch claude/centre-library, stacked on the Precinct's (claude/centre-precinct), waiting for the owner's ship.",
+  "branch": "claude/centre-library",
+  "relates_to": ["estate/ops/centre_library.py", "estate/ops/static/views/centre-library.js", "estate/ops/static/views/centre-library.css", "evals/deterministic/test_centre_library.py", "docs/decisions/0205-library-command-centre.md"],
+  "lessons": [
+    {"text": "A refused request's words must be withheld in the payload, not only hidden by the page.",
+     "evidence": "test_a_refused_request_shows_the_reason_and_never_the_words checks the whole JSON for the words.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/centre_library.py"]}
+  ]
+}

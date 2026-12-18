@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked that the Memory page's trigger threshold tile show what the importance trigger waits for under the default, and keep the count figure for the count trigger.",
+  "changed": "The dashboard serves importance_threshold from consolidation.IMPORTANCE_THRESHOLD, the constant due() compares against. memConsolidation shows it as 'importance to reach' under the importance trigger and keeps consolidate_every*2 as 'trigger threshold' under the count trigger. test_overview_polish.py checks the served value equals the constant and that the page picks the tile by trigger.",
+  "outcome": "One commit on the branch, waiting for review.",
+  "hard": "Nothing much. The backstop (every N times BACKSTOP exchanges) is not shown, to keep the tile to one figure.",
+  "branch": "alfred/scoreboard",
+  "relates_to": [
+    "estate/ops/dashboard.py",
+    "estate/ops/static/js/views.js",
+    "evals/deterministic/test_overview_polish.py",
+    "docs/decisions/0024-sonar-redesign.md"
+  ]
+}

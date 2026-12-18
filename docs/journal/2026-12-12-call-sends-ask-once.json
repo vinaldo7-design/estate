@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner said Alfred repeated a drafted text many times and was slow on a call where he approved sending it, and asked that the draft be read once, asked once, and followed by a short Sent line only after the send is confirmed, with a blocked send failing fast.",
+  "changed": "Written by Claude Code, not Fox. A write queued by the turn just spoken is asked with the question alone; an older send is named by recipient, never its text. The call prompt says describe a draft in one sentence and never ask. A yes is answered by call.done_line from the real result. send_imessage gives up after 10 seconds, not 30. Every verdict joins Alfred's conversation from the never-consolidated source verdict, so he no longer asks again about a text already sent. Decision 0208.",
+  "outcome": "Deterministic suite green with 11 new cases in evals/deterministic/test_call_sends.py. Draft PR for the owner's ship.",
+  "branch": "claude/project-thread-soctk6",
+  "relates_to": ["docs/decisions/0208-call-sends-ask-once.md", "estate/gateway/call.py", "estate/ops/dashboard.py", "estate/tools/imessage.py", "evals/deterministic/test_call_sends.py"],
+  "lessons": [
+    {"text": "A verdict given outside a turn must be written into the agent's conversation, or the next turn trusts its own stale reply and asks again.",
+     "evidence": "Request 31 was approved and sent at 16:33 UTC; at 16:38 the reply still said the text had not gone and asked to send it.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/ops/dashboard.py"]},
+    {"text": "On a call, the ask for a yes must not re-read what the reply just described: speak the summary head only, or the question alone.",
+     "evidence": "The ask for request 31 read an email address and a hundred characters of the text after the reply had described it.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/gateway/call.py"]}
+  ]
+}

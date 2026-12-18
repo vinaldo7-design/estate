@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "asked": "The owner asked for reliability hardening from the 2026-12-08 audit: deterministic evals for the unpinned behaviours of the arenas, the release gate and the canary, a fix for any bug they expose, and a log line for every except-Exception-pass in alfred/.",
+  "changed": "Five new eval files (test_model_arena, test_judgment_arena_race, test_release_gate_edges, test_canary_edges, test_swallowed_failures) and new edge tests at the end of test_memory_arena. Six bugs the tests exposed are fixed: a judgment race with no judges crashed; a judge replying with JSON of the wrong shape failed its whole column; the release gate crashed on a gate_cases.json or a releases.jsonl line that is valid JSON but not an object; the canary stopped at the first unreadable fixture without naming it; the memory arena's probe picker crashed on a probe file holding a list. Silent catches in arena.compare_stream, GatewaySupervisor.shutdown, ZepFactStore._ensure_user and MCPBridge.close now log a warning. Decision 0043 records it.",
+  "outcome": "One commit on the branch, waiting for review. make eval went from 2828 to 2887 passed, 0 failing.",
+  "hard": "Valid JSON of the wrong shape was the common cause: most readers caught ValueError and nothing else, so a list or a null got past them. The reviewer found the first canary fix still let a fixture with the wrong field types crash the run, and that the Zep check matched '409' anywhere in the message text.",
+  "before": {"passed": 2828, "failed": 0},
+  "after": {"passed": 2887, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f",
+  "relates_to": ["estate/ops/arena.py", "estate/ops/judgment_arena.py", "estate/ops/memory_arena.py", "estate/ops/release_gate.py", "estate/ops/canary.py", "estate/gateway/supervisor.py", "estate/memory/semantic/zep_store.py", "estate/tools/mcp_client.py", "docs/decisions/0043-reliability-hardening.md"],
+  "lessons": [
+    {"text": "When a module reads a JSON file, test it with valid JSON of the wrong shape ([], a string, null), not only with broken JSON: catching ValueError does not cover a list where an object was expected.",
+     "evidence": "Six new tests failed for exactly this reason in release_gate, canary, judgment_arena and memory_arena before their fixes, and all passed after (make eval-changed, 2026-12-09).",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/release_gate.py", "estate/ops/canary.py", "estate/ops/judgment_arena.py", "estate/ops/memory_arena.py"]}
+  ]
+}

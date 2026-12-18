@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "asked": "The owner asked why the phone's Talk to button for Donna and Gordon opened typing instead of a call, whether each agent has its own persona live, why Tokens by hour was a white box, and to take the voice consent switch out because the speakers had already agreed.",
+  "changed": "Phone: the bar on Donna's and Gordon's page is Call Donna or Call Gordon (data-act call) with a Type square beside it; a call keeps the page's face and sends the agent the Mac knows (oracle, gordon) on every turn, spoken line and greeting via phCallVoice; Donna and Gordon answer with their own greetings (call.DONNA_GREETINGS, GORDON_GREETINGS). Personas: agents.OLD_DEFAULTS now lists the unedited 'You are Oracle' ORACLE.md, so Donna's copy in ~/.estate/agents/oracle refreshes to the Donna persona on its next read; Fox's and Gordon's copies already matched. Command page: Tokens by hour always shows the last 24 hours (command.hours), and merge requests read 'Fox, job N: your merge, PR M' (command.merge_line) there and on the Manor. .env.example regenerated for ORACLE_DAY_TOKENS, which had kept CI red since PR 149. Outside the repo, on the Studio: the voice extra was reinstalled into ~/code/estate/.venv (uv sync --frozen --inexact --extra voice plus the extras in use; deepeval removed again because its pytest hook broke make eval), which is why desktop Call never connected; and the consent markers RECORDED_WITH_CONSENT.txt were written for Donna and Gordon on the owner's word in the project chat, so both voices are ready and the consent button no longer shows.",
+  "outcome": "PR 150 on the owner's ship. The consent markers and the venv repair are live on the Studio already.",
+  "hard": "CI runs node checks that skip on the Studio (no node there): phCallSend now calls phCallVoice, and the eval that lifts phCallSend alone had to lift phCallVoice too.",
+  "branch": "claude/project-thread-vpon6c",
+  "relates_to": [
+    "estate/ops/static/phone/phone.js",
+    "estate/ops/static/phone/peers.js",
+    "estate/ops/static/phone/index.html",
+    "estate/gateway/call.py",
+    "estate/runtime/agents.py",
+    "estate/ops/command.py",
+    "evals/deterministic/test_phone_calls_every_agent.py"
+  ],
+  "lessons": [
+    {
+      "text": "Evals that run JS under node skip on the Studio, which has no node, so CI is the only place they run; lift every helper a lifted function calls.",
+      "evidence": "test_the_phone_call_speaks_the_first_sentence_as_it_streams passed locally (skipped) and failed in CI on PR 150.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": [
+        "evals/deterministic/test_faster_calls.py"
+      ]
+    },
+    {
+      "text": "A persona default that changes needs its old hash in agents.OLD_DEFAULTS, or the copy in the agent's folder keeps the old one for ever.",
+      "evidence": "~/.estate/agents/oracle/ORACLE.md was still 'You are Oracle' a day after the Donna rename.",
+      "source": "test_result",
+      "confidence": 0.8,
+      "relates_to": [
+        "estate/runtime/agents.py"
+      ]
+    }
+  ]
+}

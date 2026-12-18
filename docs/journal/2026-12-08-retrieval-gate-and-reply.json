@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrade 8 of 11, the retrieval gate and the reply: rules before the gate's model call, a one-hour gate cache, a labelled accuracy set shown on the Gate audit page, search_memory as a tool, time words as a date filter, a correction line for unbacked claims, short plain replies on voice and phone, a sources line, and history that keeps what a stopped stream delivered.",
+  "changed": "retrieval_gate.decide runs by_rule (courtesy words, slash commands), then a per-Memory cache keyed by the normalised message, then the model, and reports by rule, cache or model; LABELLED holds 50 labelled messages and rule_accuracy scores the rule path; date_window turns yesterday, last week, this month and 'in November' into ISO dates, and SqliteEpisodeStore.search takes since and until. ledger.gate_audit adds by-counts and gate_accuracy; the Gate audit page shows them. memory_admin.make_search_memory_tool reads facts and episodes. approvals.claims_note checks sent, booked, saved and deleted claims against the turn's tool calls. style.for_channel shapes voice and phone replies. app.respond captures the delivered stream text, names memory sources in meta, and shapes the reply for its channel after history is stored.",
+  "outcome": "Four commits on alfred/scoreboard, waiting for review. make eval: 2428 passed, 0 failed (2366 before).",
+  "hard": "Twelve older evals opened with 'hi', 'hello', 'one' or 'Evening, Alfred.' and scripted a gate reply; the rule now skips those, so the scripted reply became the answer. eval-changed found them a few at a time, and the full run found the last one. The reviewer found passive claims about someone else ('was sent to you by Sarah') drawing a false correction, 'since March' giving a one-month window, and non-ASCII text slipping past the courtesy rule; all three were fixed with eval cases before the last commit.",
+  "before": {"passed": 2366, "failed": 0, "gate_model_calls_on_labelled_50": 50, "repeat_message_gate_calls": 2, "labelled_gate_cases": 12, "last_week_search_in_window": 0, "last_week_search_off_window": 1, "unbacked_claims_flagged_of_6": 0, "voice_reply_chars": 2521, "phone_reply_chars": 2521},
+  "after": {"passed": 2428, "failed": 0, "gate_model_calls_on_labelled_50": 29, "rule_decided": 21, "rule_wrong": 0, "repeat_message_gate_calls": 1, "labelled_gate_cases": 50, "last_week_search_in_window": 1, "last_week_search_off_window": 0, "unbacked_claims_flagged_of_6": 6, "voice_reply_chars": 589, "phone_reply_chars": 1189},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/memory/retrieval_gate.py", "estate/memory/__init__.py", "estate/memory/episodic/store.py", "estate/tools/memory_admin.py", "estate/runtime/approvals.py", "estate/runtime/style.py", "estate/app.py", "estate/ops/ledger.py", "estate/ops/static/views/gate-audit.js", "docs/decisions/0019-retrieval-gate-and-reply.md"],
+  "lessons": [
+    {"text": "Before adding a rule that skips a model call, grep the evals for scripted turns that send the messages the rule now catches: their scripted replies shift by one.",
+     "evidence": "test_packaging, test_plan_route, test_stop_turn, test_turn_budget, test_route_switch, test_triage_workflow, test_corpus_switch and test_gateway_runner failed after the gate rules landed, each fixed by sending a message the model decides.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/memory/retrieval_gate.py", "evals/helpers.py"]}
+  ]
+}

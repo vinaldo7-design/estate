@@ -1,0 +1,47 @@
+/* The Approvals sheet on the phone (decision 0232): Fox's builds waiting for
+   Mr Nair, one full card each. Every colour is a phone.css token; this file
+   holds no colour literal. Gordon's word is told by shape as well as text:
+   Clear is solid, Concerns outlined, Blocked outlined and bold. */
+
+:root{--bd-big-h:56px;--bd-fs-title:20px;--bd-fs-text:17px;--bd-fs-word:15px;--bd-pad:14px}
+
+.ph-bd-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--ph-gap)}
+.ph-bd-item{border:var(--ph-hair) solid var(--ph-dim)}
+.ph-bd-open{display:flex;flex-direction:column;gap:4px;width:100%;padding:var(--bd-pad);background:none;border:0;
+  color:var(--ph-white);text-align:left;font:inherit}
+.ph-bd-meta{font-family:var(--face-mono);font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+
+.ph-bd-card{display:flex;flex-direction:column;gap:var(--ph-gap);padding-bottom:var(--bd-pad)}
+.ph-bd-back{align-self:flex-start}
+.ph-bd-title{font-family:var(--face-display);font-size:var(--bd-fs-title);color:var(--ph-white);margin:0}
+.ph-bd-part{border-top:var(--ph-hair) solid var(--ph-dim);padding-top:var(--bd-pad)}
+.ph-bd-part h3{margin:0 0 8px;font-family:var(--face-mono);font-size:var(--ph-fs-readout);color:var(--ph-dim);
+  letter-spacing:var(--ph-track-label);text-transform:uppercase}
+.ph-bd-who{margin-left:6px;color:var(--ph-acct)}
+.ph-bd-text{margin:0 0 8px;font-size:var(--bd-fs-text);line-height:1.45;color:var(--ph-white)}
+.ph-bd-head{margin:0 0 4px;font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+.ph-bd-steps{margin:0 0 8px;padding-left:22px;font-size:var(--bd-fs-text);line-height:1.45;color:var(--ph-white)}
+.ph-bd-line{margin:0 0 4px;font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+.ph-bd-wait{margin:0;font-style:italic;color:var(--ph-dim)}
+
+.ph-bd-word{display:inline-block;margin:0 0 8px;padding:4px 10px;font-family:var(--face-mono);font-size:var(--bd-fs-word);
+  color:var(--ph-white);box-shadow:inset 0 0 0 var(--ph-hair) var(--ph-acct)}
+.ph-bd-word[data-word="Clear"]{background:var(--ph-acct);color:var(--ph-on)}
+.ph-bd-word[data-word="Blocked"]{box-shadow:inset 0 0 0 var(--ph-brk-w) var(--ph-acct);font-weight:700}
+.ph-bd-head{margin:0 0 8px;font-size:var(--bd-fs-text);font-weight:700;color:var(--ph-white)}
+.ph-bd-why{margin:0 0 8px;padding-left:18px;font-size:var(--bd-fs-text);line-height:1.45;color:var(--ph-white)}
+.ph-bd-pipe{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;font-family:var(--face-mono);
+  font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+.ph-bd-pipe li{padding:2px 8px;box-shadow:inset 0 0 0 var(--ph-hair) var(--ph-dim)}
+.ph-bd-pipe li[data-state="done"]{color:var(--ph-white)}
+.ph-bd-pipe li[data-state="now"]{color:var(--ph-white);box-shadow:inset 0 0 0 var(--ph-brk-w) var(--ph-acct);font-weight:700}
+.ph-bd-full summary{cursor:pointer;color:var(--ph-acct);font-size:var(--ph-fs-readout)}
+.ph-bd-full ul{margin:8px 0 0;padding-left:18px;color:var(--ph-dim);font-size:var(--ph-fs-readout)}
+
+.ph-bd-facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-family:var(--face-mono);
+  font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+.ph-bd-facts dd{margin:0;color:var(--ph-white)}
+.ph-bd-facts a{color:var(--ph-acct)}
+
+.ph-bd-act{display:grid;grid-template-columns:1fr 1fr;gap:var(--ph-gap)}
+.ph-bd-big{min-height:var(--bd-big-h);font-size:var(--bd-fs-text)}

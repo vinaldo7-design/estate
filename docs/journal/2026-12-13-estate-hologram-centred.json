@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-13",
+  "asked": "On the phone's Estate tab the hologram sat low and off centre, with a wide empty band between the tabs and the estate.",
+  "changed": "The hologram's box now ends at the top of the closed chat sheet instead of running under it, and the drawing centres the ring in its box. The scale is unchanged, so the hologram keeps its size; an agent's label is clamped inside the canvas. The desktop Command panel shares the renderer and is now centred the same way.",
+  "outcome": "Committed with its evals and opened as a pull request that waits for the owner's ship. The node geometry checks skip in the workshop, and no screenshot was taken.",
+  "hard": "The phone script that sizes the drawing is held by another job, so the fix had to be made in the stylesheet and the shared renderer. Node is not installed in the workshop, so the new geometry checks skip here and were confirmed by hand arithmetic only; no screenshot could be taken.",
+  "branch": "claude/project-thread-yhmc9f-job-55",
+  "relates_to": ["estate/ops/static/phone/phone.css", "estate/ops/static/phone/holo.js", "evals/deterministic/test_phone_estate_fit.py", "evals/deterministic/test_phone_estate_rebuild.py", "docs/decisions/0231-estate-hologram-fits-the-visible-box.md"],
+  "lessons": []
+}

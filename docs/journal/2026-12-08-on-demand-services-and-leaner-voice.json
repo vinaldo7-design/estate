@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked to start heavy helper services only when needed, stop them when idle, keep the cheap ones up, and streamline the voice server, which held 3.4 GB idle, about 10 GB per reply and once 44 GB.",
+  "changed": "estate/services.py and estate/services.toml start the voice server and Crawl4AI on demand and stop them after 30 idle minutes when ALFRED_ON_DEMAND=on; the dashboard runs the idle check and warms the voice when the mic or the phone app opens. The cloned voice is requested streamed and the WAV parts are joined (join_wavs). scripts/voice_server.sh runs the server with --tts-max-batch-size 1. Evals in test_services.py and test_cloned_voice.py, decision 0034, integrations, status, gotchas, .env.example.",
+  "outcome": "Committed on the branch, waiting for review. Not yet running live: the dashboard and the voice server need a restart, which waits for the owner.",
+  "hard": "The 44 GB peak was not reproducible from one request. It came from the server batching up to eight concurrent requests, combined with a whole-line decode that grows with the line's length.",
+  "before": {"passed": 2755, "failed": 0},
+  "after": {"passed": 2769, "failed": 0},
+  "branch": "claude/project-thread-sitz99",
+  "relates_to": ["estate/services.py", "estate/services.toml", "estate/gateway/voice.py", "estate/tools/read_page.py", "estate/ops/dashboard.py", "scripts/voice_server.sh", "evals/deterministic/test_services.py", "docs/decisions/0034-on-demand-services-and-a-leaner-voice.md"],
+  "lessons": [
+    {"text": "Measure an MLX server's peak with a burst of concurrent requests as well as one request; its default batching multiplies the transient memory.",
+     "evidence": "One medium line peaked near 8 GB; eight at once took the server to 25 GB.",
+     "source": "test_result", "confidence": 0.8}
+  ]
+}

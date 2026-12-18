@@ -1,0 +1,98 @@
+/* Donna's page on the phone (decision 0121): one scrolling column between the
+   fixed top and a fixed bar. Her colours are tokens in phone.css's :root; this
+   file holds no colour literal. Its own sizes are named once, below. The
+   column's shared rules (.ph-scr, .ph-peerbar, .sel-sh, .sel-kv, .sel-mt,
+   .sel-tag, .sel-mono, .sel-empty) serve Gordon's page too (gordon.css). */
+
+:root{
+  --sel-eye-max:360px;--sel-fs-svg:11px;--sel-fs-head:15px;--sel-fs-tag:11.5px;--sel-fs-item:16px;--sel-fs-num:13px;
+  --sel-thumb-w:44px;--sel-thumb-h:36px;--sel-icon:16px;--sel-chip-h:34px;--sel-bar:8px;--sel-tag-pad:7px;
+  --sel-track-head:.06em;--sel-halo:4px;--sel-dot:10px;--sel-badge:14px;--sel-fs-badge:10px}
+
+.ph-l-peer{flex:1;min-height:0}
+.ph-scr{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:var(--ph-gap-m)}
+.ph-scr::-webkit-scrollbar{display:none}
+/* Talk to Donna: filled, white on ruby. */
+.ph-l-peer .ph-callbar{background:var(--ph-acc);color:var(--ph-on);border-color:transparent;flex:none}
+.ph-l-peer .ph-callbar i{width:var(--sel-dot);height:var(--sel-dot);border:0;background:var(--ph-on);box-shadow:0 0 var(--ph-glow) var(--ph-on)}
+.ph-l-peer .ph-callbar i::after{content:none}
+/* Their pages draw no core; their call screen does (decision 0210). */
+body[data-agent="donna"]:not([data-s="call"]) .ph-canvas,body[data-agent="gordon"]:not([data-s="call"]) .ph-canvas{display:none}
+/* A count beside a name in the switch: Gordon's failures, her requests waiting on his answer. */
+.ph-seg button{display:inline-flex;align-items:center;justify-content:center;gap:var(--ph-gap-s);padding-inline:var(--ph-gap-s)}
+.ph-seg-n{display:inline-grid;place-items:center;min-width:var(--sel-badge);height:var(--sel-badge);
+  padding:0 var(--ph-gap-s);border:var(--ph-hair) solid currentColor;font-family:var(--face-mono);font-size:var(--sel-fs-badge);line-height:1}
+.ph-peerbar{display:flex;gap:var(--ph-gap);flex:none}
+.ph-peerbar .ph-callbar{flex:1}
+/* Type beside Call: a square, as on the call screen */
+.ph-peerbar .ph-peer-type{flex:0 0 var(--ph-ctl)}
+.ph-l-peer .ph-peer-jump{flex:0 0 auto;padding:0 var(--ph-seg-pad);background:none;color:var(--ph-ink);border:var(--ph-hair) solid var(--ph-rule);
+  font-size:var(--ph-fs-body);letter-spacing:var(--sel-track-head)}
+
+.sel-sh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--ph-gap);margin:var(--ph-gap-l) 0 var(--ph-gap);
+  font-family:var(--face-mono);font-size:var(--sel-fs-num);color:var(--ph-dim)}
+.sel-sh:first-child{margin-top:var(--ph-ring-in)}
+.sel-sh b{font-family:var(--face-sans);font-weight:600;font-size:var(--sel-fs-head);letter-spacing:var(--sel-track-head);
+  text-transform:uppercase;color:var(--ph-ink)}
+.sel-mono{font-family:var(--face-mono);font-size:var(--sel-fs-num);color:var(--ph-dim)}
+.sel-empty{font-size:var(--ph-fs-body);color:var(--ph-dim);padding:var(--ph-gap-m) 0}
+
+/* The cat's eye. Every stroke and fill reads a token. */
+.sel-eye{display:block;width:100%;max-width:var(--sel-eye-max);margin:0 auto}
+.sel-eye text{font-family:var(--face-mono);font-size:var(--sel-fs-svg);fill:var(--ph-dim);paint-order:stroke;stroke:var(--ph-ground);
+  stroke-width:var(--sel-halo)}
+.sel-eye text.sel-on{fill:var(--ph-white)}
+.sel-lid{fill:var(--ph-s-lid)}
+.sel-rim{fill:none;stroke:var(--ph-acct);stroke-width:2}
+.sel-iris-in{stop-color:var(--ph-acct);stop-opacity:.5}
+.sel-iris-out{stop-color:var(--ph-acct);stop-opacity:.06}
+.sel-f{stroke:var(--ph-acct);stroke-width:1;opacity:.42}
+.sel-f.sel-on{stroke:var(--ph-s-bright);stroke-width:1.5;opacity:1}
+.sel-arc{fill:none;stroke:var(--ph-acct);stroke-width:1;opacity:.5}
+.sel-arc.sel-on{stroke:var(--ph-white);stroke-width:3;opacity:1}
+.sel-pupil{fill:var(--ph-black)}
+
+/* Chips, tags, items. */
+.sel-chips{display:flex;gap:var(--ph-ring-in);overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--ph-pad) * -1);padding:0 var(--ph-pad)}
+.sel-chips::-webkit-scrollbar{display:none}
+.sel-chips button{flex:none;min-height:var(--sel-chip-h);padding:0 var(--ph-cell);white-space:nowrap;border:var(--ph-hair) solid var(--ph-rule);
+  font-family:var(--face-sans);font-weight:500;font-size:var(--sel-fs-num);color:var(--ph-dim)}
+.sel-chips button[aria-pressed="true"]{background:var(--ph-acc);color:var(--ph-on);border-color:transparent}
+.sel-chips b{font-family:var(--face-mono);font-weight:400;font-size:var(--ph-fs-note);margin-left:var(--ph-ring-in)}
+.sel-tag{font-family:var(--face-sans);font-weight:600;font-size:var(--sel-fs-tag);letter-spacing:var(--sel-track-head);white-space:nowrap;
+  padding:var(--ph-gap-s) var(--sel-tag-pad);color:var(--ph-on);background:var(--ph-acc)}
+.sel-tag.sel-o{background:none;color:var(--ph-acct);box-shadow:inset 0 0 0 var(--ph-hair) var(--ph-acct)}
+.sel-tag.sel-q{background:none;color:var(--ph-dim);box-shadow:inset 0 0 0 var(--ph-hair) var(--ph-rule)}
+.sel-it{padding:var(--ph-gap-m) 0;border-top:var(--ph-hair) solid var(--ph-rule)}
+.sel-it-m,.sel-it-f{display:flex;justify-content:space-between;align-items:center;gap:var(--ph-gap)}
+.sel-it-f{margin-top:var(--ph-gap)}
+.sel-it-t{font-weight:600;font-size:var(--sel-fs-item);line-height:1.3;margin-top:var(--sel-tag-pad);overflow-wrap:anywhere}
+.sel-it-d{font-size:var(--ph-fs-body);color:var(--ph-dim);margin-top:var(--ph-wipe-h);overflow-wrap:anywhere}
+.sel-th{display:flex;gap:var(--ph-ring-in)}
+.sel-th button{width:var(--sel-thumb-w);height:var(--sel-thumb-h);display:grid;place-items:center;border:var(--ph-hair) solid var(--ph-rule);color:var(--ph-dim)}
+.sel-th button[aria-pressed="true"]{background:var(--ph-acc);color:var(--ph-on);border-color:transparent}
+.sel-th svg{width:var(--sel-icon);height:var(--sel-icon);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.sel-th .sel-dn svg{transform:rotate(180deg)}
+.sel-more{width:100%;min-height:var(--ph-tap);border-top:var(--ph-hair) solid var(--ph-rule);font-family:var(--face-mono);
+  font-size:var(--sel-fs-num);color:var(--ph-acct)}
+
+/* Asked of her. */
+.sel-rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--ph-ring-in) var(--ph-cell);align-items:start;padding:var(--ph-cell) 0;
+  border-top:var(--ph-hair) solid var(--ph-rule)}
+.sel-rq-q{font-weight:500;font-size:var(--sel-fs-head);line-height:1.3;overflow-wrap:anywhere}
+.sel-rq-w{grid-column:1 / -1;overflow-wrap:anywhere}
+.sel-rq .ph-b,.sel-rq form{grid-column:1 / -1}
+.sel-rq .ph-b{flex:none;justify-self:start}
+
+/* The run. */
+.sel-kv{display:grid;grid-template-columns:1fr auto;gap:var(--ph-gap-s) var(--ph-cell);font-size:var(--ph-fs-body)}
+.sel-kv span:nth-child(even){font-family:var(--face-mono);font-size:var(--sel-fs-num);color:var(--ph-dim);text-align:right}
+.sel-mt{height:var(--sel-bar);margin-top:var(--ph-gap);position:relative;background:color-mix(in srgb, var(--ph-acct) 14%, transparent)}
+.sel-mt i{position:absolute;inset:0 auto 0 0;background:var(--ph-acct)}
+
+/* A filed report, over the page. */
+.sel-report{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--ph-fs-body);line-height:1.5;color:var(--ph-ink);margin:0;font-family:var(--face-sans)}
+
+/* The typed line's way back: Alfred and Fox draw a small core here on the canvas; these two pages show a plain mark. */
+body[data-agent="donna"] .ph-back,body[data-agent="gordon"] .ph-back{border:var(--ph-hair) solid var(--ph-rule);display:grid;place-items:center}
+body[data-agent="donna"] .ph-back::before,body[data-agent="gordon"] .ph-back::before{content:"\2039";font-size:var(--ph-fs-tx);color:var(--ph-acct);line-height:1}

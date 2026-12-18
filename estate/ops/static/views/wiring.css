@@ -1,0 +1,142 @@
+/* The Estate, step 5 of 7: the Graph page (decision 0091). views/wiring.js
+   draws it; every class starts with wr-.
+
+   One colour family, from design/estate.css: pale ice on near-black. Alfred's
+   wing is white, Fox's wing the darker blue, and the shared parts the ice
+   line. Square panels with corner ticks. The board is 1440 x 900: a flexible
+   column and one of 340 design pixels, and --estate-px scales them down to a
+   13-inch laptop.
+
+   The dashboard's type, spacing and face tokens are set again inside the page,
+   in design pixels, as views/buildboard.css does, so the rules below keep to
+   the shared tokens (evals/deterministic/test_design_system.py) and still
+   scale with the board. Inside the diagram they are set once more in the
+   viewBox's own units, since the SVG scales itself.
+   evals/deterministic/test_wiring_page.py pins this file. */
+
+.wr-page{
+  --face-display:var(--estate-face-display);
+  --face-sans:var(--estate-face-text);
+  --text-2xs:calc(10 * var(--estate-px));
+  --text-xs:calc(11.5 * var(--estate-px));
+  --text-sm:calc(13 * var(--estate-px));
+  --text-base:calc(15 * var(--estate-px));
+  --text-lg:calc(20 * var(--estate-px));
+  --text-xl:calc(28 * var(--estate-px));
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --space-8:calc(32 * var(--estate-px));
+  /* the page head and #view's padding above the board, so the board ends at the window's foot */
+  --wr-chrome:calc(96 * var(--estate-px));
+  --wr-tick:calc(10 * var(--estate-px));
+  --wr-c:var(--estate-line);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) calc(340 * var(--estate-px));
+  grid-template-rows:auto minmax(0,1fr);
+  gap:var(--space-4);
+  height:calc(100vh - var(--estate-top-h) - var(--wr-chrome));
+  min-height:calc(560 * var(--estate-px));
+  overflow:hidden;
+  color:var(--estate-ink);
+  font-family:var(--face-sans);
+  font-size:var(--text-sm);
+  line-height:var(--leading-snug);
+}
+.wr-page [hidden]{display:none}
+
+.wr-fail{grid-column:1 / -1;margin:0;color:var(--estate-muted)}
+
+/* ---- the two columns, each scrolling on its own ---------------------------- */
+.wr-col{grid-row:2;display:flex;flex-direction:column;gap:var(--space-3);min-height:0;min-width:0;
+  overflow-y:auto;scrollbar-width:thin}
+
+/* ---- a panel: square, a hairline, two corner ticks -------------------------- */
+.wr-mod{position:relative;flex-shrink:0;padding:var(--space-3) var(--space-4);
+  border:1px solid var(--estate-rule);
+  background:linear-gradient(180deg,var(--estate-sheen),transparent),
+    color-mix(in srgb,var(--estate-ground-colour) 82%,transparent)}
+.wr-mod::before,.wr-mod::after{content:"";position:absolute;width:var(--wr-tick);height:var(--wr-tick);
+  border:0 solid var(--estate-line);pointer-events:none}
+.wr-mod::before{top:calc(-1 * var(--estate-px));left:calc(-1 * var(--estate-px));border-top-width:1px;border-left-width:1px}
+.wr-mod::after{bottom:calc(-1 * var(--estate-px));right:calc(-1 * var(--estate-px));border-bottom-width:1px;border-right-width:1px}
+.wr-map{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+
+.wr-mh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin:0 0 var(--space-2)}
+.wr-title{margin:0;font-family:var(--face-display);font-size:var(--text-xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;line-height:1;color:var(--estate-ink)}
+.wr-side-note{color:var(--estate-muted);font-size:var(--text-xs);text-align:right;min-width:0}
+.wr-cap{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.wr-sub{color:var(--estate-dim);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wr-num{font-family:var(--face-display);font-weight:var(--font-weight-medium);font-variant-numeric:tabular-nums;
+  color:var(--estate-ink)}
+
+/* keyboard focus: the Estate's highlight, 2px */
+.wr-page :focus-visible,.wr-svg:focus-visible{outline:2px solid var(--estate-highlight);outline-offset:calc(2 * var(--estate-px))}
+
+/* ---- the diagram ---------------------------------------------------------------
+   The SVG's text is sized in viewBox units: the drawing scales as a whole. */
+.wr-svg{
+  --text-2xs:10px;
+  --text-xs:11.5px;
+  --text-sm:13px;
+  --text-base:15px;
+  display:block;flex:0 0 auto;width:100%;min-height:0;height:auto;
+  font-family:var(--face-sans);font-size:var(--text-xs);overflow:visible}
+.wr-svg .wr-alfred{--wr-c:var(--estate-alfred)}
+.wr-svg .wr-fox{--wr-c:var(--estate-fox)}
+.wr-svg .wr-ice{--wr-c:var(--estate-line)}
+.wr-svg .wr-donna{--wr-c:var(--estate-donna)}
+.wr-svg .wr-gordon{--wr-c:var(--estate-gordon)}
+
+.wr-svg .wr-rect{fill:var(--estate-ground-colour);stroke:var(--estate-rule);stroke-width:1}
+.wr-svg .wr-box .wr-rect{stroke:color-mix(in srgb,var(--wr-c) 45%,transparent)}
+.wr-svg .wr-frame .wr-rect{fill:none;stroke:color-mix(in srgb,var(--wr-c) 30%,transparent);stroke-dasharray:6 5}
+.wr-svg .wr-cell .wr-rect{fill:var(--estate-sheen);stroke:var(--estate-rule-soft)}
+.wr-svg .wr-tick{fill:none;stroke:var(--wr-c);stroke-width:1.5}
+
+.wr-svg text{fill:var(--estate-ink)}
+.wr-svg .wr-h{font-family:var(--face-display);font-size:var(--text-sm);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-display);fill:var(--wr-c)}
+.wr-svg .wr-d{font-size:var(--text-2xs);fill:var(--estate-muted)}
+.wr-svg .wr-n{font-family:var(--face-display);font-size:var(--text-base);font-weight:var(--font-weight-medium);
+  font-variant-numeric:tabular-nums;fill:var(--estate-ink)}
+.wr-svg .wr-wing{font-family:var(--face-display);font-size:var(--text-2xs);font-weight:var(--font-weight-medium);
+  letter-spacing:var(--tracking-label);text-transform:uppercase;fill:var(--wr-c)}
+.wr-svg .wr-lab{font-size:var(--text-xs);fill:var(--wr-c)}
+
+/* the lines move the way data moves */
+.wr-svg .wr-ln{fill:none;stroke:var(--wr-c);stroke-width:1.5;stroke-dasharray:6 6;
+  animation:wr-flow var(--motion-sweep) linear infinite}
+.wr-svg .wr-mk path{fill:var(--wr-c)}
+@keyframes wr-flow{to{stroke-dashoffset:-96}}
+
+/* ---- the right column ------------------------------------------------------- */
+.wr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.wr-ro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  gap:var(--space-2);padding:var(--spacing) 0;border-bottom:1px solid var(--estate-rule-soft)}
+.wr-k{color:var(--estate-muted);font-size:var(--text-xs);letter-spacing:var(--tracking-display)}
+.wr-v{color:var(--estate-ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+
+.wr-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);margin:0 0 var(--space-2)}
+.wr-stat{display:flex;flex-direction:column;gap:calc(var(--spacing) * 0.5);min-width:0}
+.wr-stat .wr-num{font-size:var(--text-xl);line-height:1}
+
+/* the memory check: one bar, looked in ice and skipped the bare rule */
+.wr-split{display:block;height:calc(10 * var(--estate-px));background:var(--estate-rule-soft)}
+.wr-looked{display:block;height:100%;width:var(--w);background:var(--estate-line);
+  transition:width var(--motion-slow) var(--motion-ease)}
+.wr-split-key{display:flex;justify-content:space-between;gap:var(--space-2);margin:var(--space-2) 0 0}
+
+.wr-walls{gap:var(--space-2);counter-reset:wr-wall}
+.wr-wall{position:relative;padding:0 0 0 var(--space-6);color:var(--estate-ink);font-size:var(--text-xs);
+  counter-increment:wr-wall}
+.wr-wall::before{content:counter(wr-wall);position:absolute;left:0;top:0;font-family:var(--face-display);
+  color:var(--estate-line);font-size:var(--text-xs)}
+
+/* ---- reduced motion: nothing moves ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .wr-page,.wr-page *,.wr-page *::before,.wr-page *::after{animation:none !important;transition:none !important}
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for component upgrade 11 of 11, tools for the owner and the workshop: an alfred doctor command, an alfred backup command that never changes the home and leaves secrets out, a Workshop stats page with a steps-per-minute trend line, and a plan usage meter against ALFRED_DAILY_TOKENS with a nudge.",
+  "changed": "estate/ops/upkeep.py is new: doctor runs one check per line (provider and key, secret names from the integrations registry that hold a value, PRAGMA integrity_check per SQLite file opened read-only, free disk, the dashboard port, the workshop worktree's branch and cleanliness), each failing line with a fix, exit 1 on failure; backup writes ~/.alfred-backups/alfred-<time>.tar.gz (mode 600) with databases copied through Connection.backup from a read-only connection, and leaves .env, credentials, token files and mcp-auth/ out unless --with-secrets. workshop_stats.payload adds steps per minute to the table rows, served at /api/workshop-stats and drawn by views/workshop-stats.js (#workshop). pricing.daily_tokens sums today's in, out and cached tokens on the local day from the training record, receipts filling in for unrecorded turns; the overview stat band shows it against ALFRED_DAILY_TOKENS and the tokens_over scheduler built-in nudges once a day past it.",
+  "outcome": "Five commits on alfred/scoreboard, waiting for review. make eval: 2544 passed, 0 failed (2522 before). The reviewer found cache reads counted twice on the plan route, the nudge reading the UTC day, mcp.json copied by a default backup, the archive briefly readable before its chmod, a non-numeric PORT crashing the doctor, and an unguarded meter in the dashboard payload; all were fixed with evals before the last commit.",
+  "hard": "A backup that reads a live WAL database cannot leave every file byte-identical: SQLite's -shm lock index changes on any read, the dashboard's included. The database and its WAL are unchanged, and the eval compares those. The rail test pins the link count, so a new page also changes test_design_system.py.",
+  "before": {"passed": 2522, "failed": 0, "doctor_checks_in_one_command": 0, "backup_command": false, "wal_rows_kept_by_a_raw_copy": "0/50", "secret_files_in_a_raw_copy": "6/6", "workshop_stats_dashboard_views": 0, "daily_token_figure": false},
+  "after": {"passed": 2544, "failed": 0, "doctor_checks_in_one_command": 6, "backup_command": true, "wal_rows_kept_by_backup": "50/50", "secret_files_in_backup": "0/6", "workshop_stats_dashboard_views": 1, "daily_token_figure": true},
+  "branch": "alfred/scoreboard",
+  "relates_to": ["estate/ops/upkeep.py", "estate/__main__.py", "estate/ops/workshop_stats.py", "estate/ops/static/views/workshop-stats.js", "estate/ops/pricing.py", "estate/runtime/scheduler.py", "estate/ops/dashboard.py", "docs/decisions/0022-owner-tools-and-workshop.md"],
+  "lessons": [
+    {"text": "A test that a read never changes a SQLite home must leave the -shm file out of its comparison: any reader updates it, and it holds no rows.",
+     "evidence": "test_backup.py failed on state.db-shm alone while state.db and state.db-wal were unchanged; excluding -shm made it pass.",
+     "source": "test_result", "confidence": 0.6,
+     "relates_to": ["estate/ops/upkeep.py", "evals/deterministic/test_backup.py"]}
+  ]
+}

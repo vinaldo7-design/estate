@@ -1,0 +1,70 @@
+/* Gordon's page on the phone (decision 0124): silver and white on gunmetal.
+   His colours are tokens in phone.css's :root; this file holds no colour
+   literal. The column's shared rules are in donna.css. A verdict is told by
+   shape, never by colour: solid is a pass, outlined with a cross is a fail,
+   hatched is "can't tell". */
+
+:root{
+  --gor-sight-max:360px;--gor-fs-svg:11px;--gor-fs-count:36px;--gor-fs-big:30px;--gor-mark:16px;--gor-mark-s:11px;--gor-mark-col:22px;
+  --gor-hatch:2px;--gor-hatch-gap:5px;--gor-agent-col:64px;--gor-num-col:52px;--gor-trend-h:56px}
+
+/* Every fill is the silver gradient with a light top edge, and white text on it. */
+body[data-agent="gordon"] .ph-seg button[aria-pressed="true"],body[data-agent="gordon"] .ph-fill,
+body[data-agent="gordon"] .ph-peerbar .ph-callbar:not(.ph-peer-jump),body[data-agent="gordon"] .sel-tag:not(.sel-o):not(.sel-q){
+  background:linear-gradient(var(--ph-g-top), var(--ph-g-bot));box-shadow:inset 0 var(--ph-hair) 0 var(--ph-g-edge);color:var(--ph-on)}
+body[data-agent="gordon"] .sel-sh b{font-weight:700;letter-spacing:var(--ph-track-label)}
+
+/* The sight. */
+.gor-sight{display:block;width:100%;max-width:var(--gor-sight-max);margin:0 auto}
+.gor-sight text{font-family:var(--face-mono);font-size:var(--gor-fs-svg);fill:var(--ph-dim)}
+.gor-sight text.gor-on{fill:var(--ph-white)}
+.gor-sight .gor-count{font-family:var(--face-display);font-size:var(--gor-fs-count);fill:var(--ph-white)}
+.gor-seg{stroke:var(--ph-acct);stroke-width:1.5;fill:none}
+.gor-seg.gor-pass{fill:var(--ph-acct)}
+.gor-seg.gor-cannot_tell{fill:url(#gor-ht)}
+.gor-x,.gor-tick{stroke:var(--ph-acct);stroke-width:1.5;fill:none}
+.gor-ht{fill:var(--ph-acct)}
+
+/* The three marks, the same in every list. */
+.gor-gl{width:var(--gor-mark);height:var(--gor-mark);flex:none;display:inline-block;vertical-align:-2px}
+.gor-gl.gor-pass{background:var(--ph-acct)}
+.gor-gl.gor-fail{box-shadow:inset 0 0 0 var(--ph-brk-w) var(--ph-acct);
+  background:linear-gradient(45deg, transparent 44%, var(--ph-acct) 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, var(--ph-acct) 44% 56%, transparent 56%)}
+.gor-gl.gor-cannot_tell{box-shadow:inset 0 0 0 var(--ph-hair) var(--ph-acct);
+  background:repeating-linear-gradient(45deg, var(--ph-acct) 0 var(--gor-hatch), transparent var(--gor-hatch) var(--gor-hatch-gap))}
+.gor-key{display:flex;gap:var(--ph-seg-pad);flex-wrap:wrap;margin-top:var(--ph-gap);font-family:var(--face-mono);font-size:var(--ph-fs-readout);color:var(--ph-dim)}
+.gor-key span{display:flex;gap:var(--ph-ring-in);align-items:center}
+.gor-key .gor-gl{width:var(--gor-mark-s);height:var(--gor-mark-s)}
+
+/* A verdict row: the mark, the name, the word, then the reason. */
+.gor-vd{display:grid;grid-template-columns:var(--gor-mark-col) minmax(0,1fr) auto;gap:var(--ph-gap-s) var(--ph-cell);align-items:center;
+  padding:var(--ph-cell) 0;border-top:var(--ph-hair) solid var(--ph-rule);width:100%;text-align:left}
+.gor-vd-n{font-weight:500;font-size:var(--sel-fs-head);line-height:1.3;overflow-wrap:anywhere}
+.gor-vd-r{grid-column:2 / -1;font-size:var(--ph-fs-body);line-height:1.35;color:var(--ph-dim);overflow-wrap:anywhere}
+.gor-lines{grid-column:1 / -1;padding-left:var(--gor-mark-col)}
+.gor-lines .gor-vd{padding:var(--ph-ring-in) 0;border-top:0}
+.gor-lines .gor-vd-n{font-size:var(--ph-fs-body)}
+
+/* The trend: a column an inspection. */
+.gor-trend{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--ph-gap);align-items:end;height:var(--gor-trend-h)}
+.gor-trend div{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;gap:var(--ph-gap-s)}
+.gor-trend b{display:flex;align-items:flex-end;border-bottom:var(--ph-hair) solid var(--ph-acct)}
+.gor-trend i{display:block;width:100%;background:var(--ph-acct)}
+.gor-trend span{font-family:var(--face-mono);font-size:var(--ph-fs-readout);color:var(--ph-dim);text-align:center}
+
+.gor-changed{margin-top:var(--ph-cell)}
+.gor-open{margin-top:var(--ph-cell)}
+
+/* The week's three counters. */
+.gor-cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--ph-gap)}
+.gor-cnt div{border:var(--ph-hair) solid var(--ph-rule);padding:var(--ph-cell) var(--ph-cell) var(--ph-gap)}
+.gor-cnt b{display:block;font-family:var(--face-display);font-weight:400;font-size:var(--gor-fs-big);line-height:1;color:var(--ph-white)}
+.gor-cnt span{display:flex;gap:var(--ph-ring-in);align-items:center;margin-top:var(--ph-gap);font-weight:600;font-size:var(--ph-fs-note);
+  letter-spacing:var(--ph-track-tag);text-transform:uppercase;color:var(--ph-dim)}
+
+/* Spend today: a bar an agent. */
+.gor-spend{display:grid;grid-template-columns:var(--gor-agent-col) 1fr var(--gor-num-col);gap:var(--ph-gap);align-items:center;
+  font-size:var(--ph-fs-body);margin-top:var(--ph-ring-in)}
+.gor-spend .sel-mt{margin-top:0}
+.gor-spend .sel-mono{text-align:right}

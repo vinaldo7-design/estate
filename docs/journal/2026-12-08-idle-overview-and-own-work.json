@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner reported two bugs: the overview's live pill and gate badge looped with no turn running, and asked in chat what Alfred had built last night, Alfred answered that he had no record.",
+  "changed": "The sweep and pulse loops on the header pill (now .live-pill) and badge-live run only under body.working, which main.js and diagram.js set from a new server flag, working, in /api/data and every events poll: true while agent_lock is held or today's trace has a fresh open turn. A new read-only tool, own_work, reads the journal table of self.db in sqlite read-only mode, journal files not yet imported and the decision records, filtered by the gate's time words (last night added as yesterday and today), grouped by date, paged with offset. search_memory's empty answer points at it. Decision 0027, test_idle_overview.py, test_own_work_tool.py and one e2e check.",
+  "outcome": "Two commits on the branch, waiting for review.",
+  "hard": "The first sweep fix scoped every .live to body.working, which would have stopped a Compare terminal's sweep, since those runs may not take the agent lock; the reviewer caught it, and the permanent header pill got its own class. The first own_work opened SelfMemory per call, which writes to self.db and reads the owner's facts in its privacy check; the reviewer caught that too.",
+  "before": {"passed": 2609, "failed": 1},
+  "after": {"passed": 2624, "failed": 0},
+  "branch": "alfred/scoreboard",
+  "relates_to": [
+    "estate/ops/dashboard.py",
+    "estate/ops/static/design/motion.css",
+    "estate/ops/static/js/main.js",
+    "estate/tools/own_work.py",
+    "estate/memory/retrieval_gate.py",
+    "evals/deterministic/test_idle_overview.py",
+    "evals/deterministic/test_own_work_tool.py",
+    "docs/decisions/0027-own-work-and-idle-overview.md"
+  ],
+  "lessons": [
+    {"text": "A tool that reads self-memory opens self.db read-only with sqlite, never through SelfMemory, whose open writes and reads the owner's facts.",
+     "evidence": "The reviewer found it before the commit, and test_it_reads_self_db_read_only_and_never_the_owners_facts now pins it.",
+     "source": "test_result", "confidence": 0.7,
+     "relates_to": ["estate/tools/own_work.py", "estate/runtime/selfmem.py"]}
+  ]
+}

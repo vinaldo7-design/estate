@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for a clearer voice on iPhone calls: while Alfred holds the floor, release the mic and play him as normal media audio, since iOS keeps its voice-processing call path while the mic is captured whatever the session type says.",
+  "changed": "phone.js: phRelease stops the mic tracks, disconnects the source and sets the audio session to playback once at the start of each reply (the greeting keeps the mic). phFloorBack reopens after the PH_TAIL_MS tail, phInterrupt at once inside the tap; phReopen sets play-and-record before getUserMedia(PH_MIC), connects a new source to the same node and context, and on failure shows the PH_WAKE hint, which phResume retries inside a tap. phWatch skips a released mic; phCallEnd tolerates one. All behind PH_RELEASE_MIC. Five static evals, decision 0033, status.",
+  "outcome": "Committed on the branch, waiting for review. Not tried on a real iPhone.",
+  "hard": "Whether iOS suspends the AudioContext when the mic reopens outside a tap cannot be checked offline; the existing phCtxState path and the wake hint are the fallback, and PH_RELEASE_MIC is the off switch.",
+  "before": {"passed": 2732, "failed": 0},
+  "after": {"passed": 2737, "failed": 0},
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": ["estate/ops/static/phone/phone.js", "evals/deterministic/test_phone.py", "docs/decisions/0033-phone-call-plays-him-as-media.md", "docs/status.md"],
+  "lessons": []
+}

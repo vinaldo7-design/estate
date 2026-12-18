@@ -1,0 +1,168 @@
+/* Each room's command centre: the shell (decision 0200). views/centre.js
+   draws it; every class starts with ctr-.
+
+   The board is 1440 x 900 and --estate-px scales it to a 13-inch laptop. Each
+   room's colours are the room tokens of design/room-tokens.css, set once below
+   as --ctr-* so the rules after them name no room. A room's own sheet
+   (centre-manor.css, centre-wing.css, ...) lays out its body. */
+
+.ctr{
+  --face-display:var(--room-face-display);
+  --face-sans:var(--room-face-text);
+  --face-mono:var(--room-face-mono);
+  /* the mockups' scale (alfred-ui/agent-command-centres): 16 px text, 44 px names */
+  --text-2xs:calc(12 * var(--estate-px));
+  --text-xs:calc(13 * var(--estate-px));
+  --text-sm:calc(14 * var(--estate-px));
+  --text-base:calc(16 * var(--estate-px));
+  --text-lg:calc(18 * var(--estate-px));
+  --text-xl:calc(26 * var(--estate-px));
+  --text-2xl:calc(40 * var(--estate-px));
+  /* the mockups' wide spacing for labels and names */
+  --tracking-label:.16em;
+  --tracking-display:.2em;
+  --spacing:calc(4 * var(--estate-px));
+  --space-2:calc(8 * var(--estate-px));
+  --space-3:calc(12 * var(--estate-px));
+  --space-4:calc(16 * var(--estate-px));
+  --space-6:calc(24 * var(--estate-px));
+  --ctr-ctl:calc(44 * var(--estate-px));        /* a control's height */
+  --ctr-chrome:0px;                              /* main's bottom padding is taken off below */
+  --ctr-tick:calc(14 * var(--estate-px));
+  position:relative;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr);
+  gap:var(--space-3);
+  height:calc(100vh - var(--estate-top-h) - var(--ctr-chrome));
+  min-height:calc(600 * var(--estate-px));
+  overflow:hidden;
+  color:var(--ctr-ink);
+  background:var(--ctr-ground);
+  margin:0 calc(var(--space-6) * -1);
+  padding:var(--space-3) var(--space-6) var(--space-4);
+  font-family:var(--face-sans);
+  font-size:var(--text-base);
+  line-height:var(--leading-snug);
+}
+.ctr[data-room="manor"]{--ctr-ground:var(--room-manor-ground);--ctr-accent:var(--room-manor-accent);--ctr-fill:var(--room-manor-fill);
+  --ctr-ink:var(--room-manor-ink);--ctr-muted:var(--room-manor-muted);--ctr-line:var(--room-manor-line);--ctr-well:var(--room-manor-ground)}
+.ctr[data-room="wing"]{--ctr-ground:var(--room-wing-ground);--ctr-accent:var(--room-wing-accent);--ctr-fill:var(--room-wing-fill);
+  --ctr-ink:var(--room-wing-ink);--ctr-muted:var(--room-wing-muted);--ctr-line:var(--room-wing-line);--ctr-well:var(--room-wing-well)}
+.ctr[data-room="library"]{--ctr-ground:var(--room-library-ground);--ctr-accent:var(--room-library-accent);--ctr-fill:var(--room-library-fill);
+  --ctr-ink:var(--room-library-ink);--ctr-muted:var(--room-library-muted);--ctr-line:var(--room-library-line);--ctr-well:var(--room-library-ground)}
+.ctr[data-room="precinct"]{--ctr-ground:var(--room-precinct-ground);--ctr-accent:var(--room-precinct-accent);--ctr-fill:var(--room-precinct-fill);
+  --ctr-ink:var(--room-precinct-ink);--ctr-muted:var(--room-precinct-muted);--ctr-line:var(--room-precinct-line);--ctr-well:var(--room-precinct-well)}
+.ctr [hidden]{display:none}
+
+/* the chat dock and the page title: this page has its own head and its own chat */
+/* the In depth pages (indepth.css) share this frame: no page title, no chat dock */
+body[data-page="centre"] > #dock,body[data-page="centre"] > .resizer,
+body[data-page="indepth"] > #dock,body[data-page="indepth"] > .resizer{display:none}
+body[data-page="centre"] .pagehead,body[data-page="indepth"] .pagehead{display:none}
+body[data-page="centre"] main,body[data-page="indepth"] main{padding-bottom:0}
+
+/* ---- the head: the agent's name large, his line under it, In depth and Call ---------------- */
+.ctr-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6)}
+.ctr-id{display:flex;align-items:center;flex-wrap:wrap;gap:var(--spacing) var(--space-4);min-width:0}
+.ctr-orb{display:none}
+.ctr[data-room="manor"] .ctr-orb{display:block;flex-shrink:0;width:calc(28 * var(--estate-px));height:calc(28 * var(--estate-px));
+  border-radius:var(--shape-circle);border:1px solid var(--ctr-line);
+  background:radial-gradient(circle,var(--room-white) 0 12%,var(--ctr-accent) 22%,var(--ctr-fill) 40%,transparent 62%);
+  filter:drop-shadow(0 0 calc(10 * var(--estate-px)) var(--ctr-fill))}
+.ctr-who{margin:0;font-family:var(--face-display);font-size:var(--text-2xl);font-weight:400;line-height:1;letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--ctr-ink)}
+.ctr-room{font-family:var(--face-mono);font-size:var(--text-sm);letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--ctr-accent)}
+.ctr-line{flex-basis:100%;margin:0;color:var(--ctr-ink);opacity:.86;font-size:var(--text-base)}
+.ctr-acts{display:flex;align-items:stretch;gap:var(--space-3);flex-shrink:0}
+.ctr-here,.ctr-depth{display:inline-flex;align-items:center;padding:0 var(--space-4);min-height:var(--ctr-ctl);font-family:var(--face-sans);font-size:var(--text-base);
+  font-weight:var(--font-weight-bold);color:var(--ctr-ink);text-decoration:none;border:1px solid var(--ctr-line)}
+.ctr-here{background:var(--ctr-well);border-color:var(--ctr-accent);border-bottom-width:2px}
+.ctr-depth{color:var(--ctr-muted)}
+.ctr-depth:hover,.ctr-depth:focus-visible{color:var(--ctr-accent);border-color:var(--ctr-accent)}
+.ctr-fail{margin:0;color:var(--ctr-muted)}
+.ctr-body{min-height:0;display:grid;gap:var(--space-3)}
+
+/* ---- buttons ----------------------------------------------------------------------- */
+.ctr-bt{font-family:var(--face-sans);font-size:var(--text-base);font-weight:var(--font-weight-bold);color:var(--ctr-ink);background:transparent;
+  border:1px solid var(--ctr-line);min-height:var(--ctr-ctl);padding:0 var(--space-4);cursor:pointer}
+.ctr-bt:hover,.ctr-bt:focus-visible{border-color:var(--ctr-accent);color:var(--ctr-accent)}
+.ctr-bt:disabled,.ctr-send[aria-disabled="true"]{background:transparent;border-color:var(--ctr-line);color:var(--ctr-muted);cursor:default}
+/* Call in the head: the mockups' bracketed button, a ring before the name */
+.ctr-call{position:relative;display:inline-flex;align-items:center;gap:var(--space-3);min-height:calc(52 * var(--estate-px));padding:0 var(--space-6);
+  font-family:var(--face-display);font-size:var(--text-lg);font-weight:400;letter-spacing:var(--tracking-display);text-transform:uppercase;
+  border-color:var(--ctr-accent);color:var(--ctr-ink)}
+.ctr-call::before,.ctr-call::after{content:"";position:absolute;width:var(--ctr-tick);height:var(--ctr-tick);border-color:var(--ctr-accent);border-style:solid}
+.ctr-call::before{top:calc(-5 * var(--estate-px));left:calc(-5 * var(--estate-px));border-width:2px 0 0 2px}
+.ctr-call::after{bottom:calc(-5 * var(--estate-px));right:calc(-5 * var(--estate-px));border-width:0 2px 2px 0}
+.ctr[data-room="precinct"] .ctr-call{background:linear-gradient(var(--room-precinct-fill-from),var(--room-precinct-fill-to));color:var(--room-white)}
+.ctr-ring{display:inline-block;flex-shrink:0;width:calc(18 * var(--estate-px));height:calc(18 * var(--estate-px));border-radius:var(--shape-circle);
+  border:2px solid var(--ctr-accent);background:radial-gradient(circle,var(--ctr-accent) 0 30%,transparent 34%)}
+.ctr[data-room="precinct"] .ctr-call .ctr-ring{border-color:var(--room-white);background:radial-gradient(circle,var(--room-white) 0 30%,transparent 34%)}
+.ctr-send{background:var(--ctr-fill);border-color:var(--ctr-fill);color:var(--room-white);padding:0 var(--space-6);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--space-2)),calc(100% - var(--space-2)) 100%,0 100%)}
+.ctr[data-room="precinct"] .ctr-send:not([aria-disabled="true"]){background:linear-gradient(var(--room-precinct-fill-from),var(--room-precinct-fill-to))}
+.ctr-call-small{display:inline-flex;align-items:center;justify-content:center;width:var(--ctr-ctl);padding:0}
+.ctr-end{background:var(--ctr-fill);border-color:var(--ctr-fill);color:var(--room-white)}
+
+/* ---- a panel: a hairline and two corner brackets ---------------------------------------- */
+.ctr-mod{position:relative;border:1px solid var(--ctr-line);padding:var(--space-3) var(--space-4);min-width:0}
+.ctr-mod::before,.ctr-mod::after,.ctr-chat::before,.ctr-chat::after{content:"";position:absolute;width:var(--ctr-tick);height:var(--ctr-tick);border-color:var(--ctr-accent);border-style:solid;pointer-events:none}
+.ctr-mod::before,.ctr-chat::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.ctr-mod::after,.ctr-chat::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.ctr-mod-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2);margin-bottom:var(--space-3)}
+.ctr-mod-title{margin:0;font-family:var(--face-mono);font-size:var(--text-sm);font-weight:400;letter-spacing:var(--tracking-display);text-transform:uppercase;color:var(--ctr-accent)}
+.ctr-mod-side{font-family:var(--face-mono);font-size:var(--text-2xs);color:var(--ctr-muted)}
+.ctr-none{color:var(--ctr-muted);font-style:italic}
+.ctr-empty{margin:0;color:var(--ctr-muted)}
+.ctr-cap{display:block;font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ctr-muted);margin-bottom:var(--space-2)}
+.ctr-scroll{overflow-y:auto;scrollbar-width:thin;min-height:0}
+
+/* ---- the chat column --------------------------------------------------------------------- */
+.ctr-chat{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--ctr-line);background:var(--ctr-ground)}
+.ctr-chat-head{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--ctr-line)}
+.ctr-chat-head .ctr-mod-head{margin:0;align-items:center}
+.ctr-chat-head .ctr-mod-title{font-family:var(--face-display);font-size:var(--text-lg);color:var(--ctr-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctr-log{flex:1;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.ctr-msg{max-width:92%}
+.ctr-msg.ctr-you{align-self:flex-end;text-align:right}
+.ctr-msg-meta{font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ctr-muted)}
+.ctr-msg-meta b{color:var(--ctr-accent);font-weight:400}
+.ctr-msg.ctr-you .ctr-msg-meta b{color:var(--ctr-ink)}
+.ctr-msg-text{margin:var(--spacing) 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--text-base);line-height:var(--leading-normal)}
+.ctr-msg.ctr-you .ctr-msg-text{display:inline-block;text-align:left;border:1px solid var(--ctr-accent);background:var(--ctr-ground);padding:var(--space-2) var(--space-4)}
+.ctr-live .ctr-msg-text{opacity:.8}
+.ctr-card{position:relative;border:1px solid var(--ctr-line);padding:var(--space-3) var(--space-4);max-width:92%}
+.ctr-card::before{content:"";position:absolute;top:-1px;left:-1px;width:var(--ctr-tick);height:var(--ctr-tick);border:solid var(--ctr-accent);border-width:2px 0 0 2px}
+.ctr-ask{border-top:1px solid var(--ctr-line);padding:var(--space-3) var(--space-4) var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}
+.ctr-quick{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)}
+.ctr-label{font-family:var(--face-mono);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ctr-muted)}
+.ctr-input{flex:1;min-width:0;font-family:var(--face-sans);font-size:var(--text-base);color:var(--ctr-ink);background:transparent;border:1px solid var(--ctr-line);
+  min-height:var(--ctr-ctl);padding:var(--space-2) var(--space-3);resize:none;box-sizing:border-box}
+.ctr-input::placeholder{color:var(--ctr-muted)}
+.ctr-input:focus-visible{outline:1px solid var(--ctr-accent)}
+.ctr-ask-row{display:flex;align-items:stretch;gap:var(--space-2)}
+.ctr-slashes{display:flex;gap:var(--space-2);flex-wrap:wrap;flex:1}
+.ctr-slash{font-family:var(--face-mono);font-size:var(--text-sm);color:var(--ctr-ink);background:transparent;border:1px solid var(--ctr-line);
+  min-height:calc(40 * var(--estate-px));padding:0 var(--space-3);cursor:pointer}
+.ctr-slash:hover,.ctr-slash:focus-visible{color:var(--ctr-accent);border-color:var(--ctr-accent)}
+.ctr-said{margin:0;color:var(--ctr-accent);font-size:var(--text-sm)}
+
+/* ---- when you press Call ------------------------------------------------------------------ */
+.ctr-callframe{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ctr-ground) 94%,transparent)}
+.ctr[data-cover="page"] .ctr-callframe{inset:0}
+.ctr-head{grid-row:1}.ctr-fail{grid-row:2}.ctr-body{grid-row:3;grid-column:1}
+/* "chat": the call takes the chat column's place (its width is the room's --ctr-cover-w) */
+.ctr[data-cover="chat"] .ctr-callframe{position:relative;grid-row:3;grid-column:1;width:var(--ctr-cover-w,42%);background:var(--ctr-ground)}
+.ctr.ctr-on-call[data-cover="chat"] .ctr-body > :not(.ctr-chat){opacity:.55}
+.ctr-call-card{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);width:min(100%,calc(520 * var(--estate-px)));max-height:100%;padding:var(--space-4)}
+.ctr-call-top{display:flex;justify-content:space-between;width:100%;font-family:var(--face-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.ctr-call-top b{color:var(--ctr-accent);font-weight:400}
+.ctr-call-state{color:var(--ctr-muted)}
+.ctr-call-art{width:calc(220 * var(--estate-px));height:calc(220 * var(--estate-px))}
+.ctr-call-art svg{width:100%;height:100%;display:block}
+.ctr-call-tx{width:100%;max-height:calc(220 * var(--estate-px));border:1px solid var(--ctr-line);padding:var(--space-3)}
+.ctr-tx{margin-bottom:var(--space-2)}
+.ctr-tx b{font-family:var(--face-mono);font-size:var(--text-2xs);font-weight:400;letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--ctr-accent)}
+.ctr-tx.ctr-you b{color:var(--ctr-ink)}
+.ctr-tx p{margin:0}
+.ctr-call-btns{display:flex;gap:var(--space-2)}
+@media (prefers-reduced-motion: reduce){.ctr-call-art *{animation:none !important}}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for two one-line follow-ups to the overview polish: the Memory page should name the consolidation trigger that runs, and the stat tile's new title option should be escaped.",
+  "changed": "memConsolidation in views.js reads consolidate_trigger, as the overview's Consolidation box does, and says 'every N exchanges' only under the count trigger; uiStatBand passes title through esc(). Two static checks in test_overview_polish.py pin each, and the Node render of the tile now loads util.js for esc.",
+  "outcome": "One commit on the branch, waiting for review.",
+  "hard": "Node is not installed on this machine, so the rendered stat-band check still skips here; the static checks carry the proof locally.",
+  "branch": "alfred/scoreboard",
+  "relates_to": [
+    "estate/ops/static/js/views.js",
+    "estate/ops/static/js/ui.js",
+    "evals/deterministic/test_overview_polish.py",
+    "docs/decisions/0024-sonar-redesign.md"
+  ]
+}

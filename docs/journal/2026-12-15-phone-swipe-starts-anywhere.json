@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "asked": "The owner could not swipe a waiting card right to approve on the phone; the card never moved sideways.",
+  "changed": "phone.js: phSwipeStart no longer ignores a drag that begins on a button; phSwipeAxis locks sideways at 1.2 times wider than tall after 12 px (was twice, after 10 px); the card follows the finger before the lock and sets data-lean past half of PH_SWIPE; a capture-phase phSwipeClick drops the one click after a sideways swipe, so a tap is still a tap. phone.css draws data-lean on .ph-card and .ph-file. New eval test_phone_swipe_anywhere.py; test_phone_home_never_traps.py updated for the relaxed ratio. Decision 0261.",
+  "outcome": "Committed on the branch, waiting for review.",
+  "hard": "The node-run swipe tests skip when node is not on the PATH, so in this worktree they were traced by hand and by the reviewer rather than executed. Not tried on a real iPhone.",
+  "after": {"passed": 5356, "failed": 0},
+  "branch": "claude/project-thread-yhmc9f-job-85",
+  "relates_to": ["estate/ops/static/phone/phone.js", "estate/ops/static/phone/phone.css", "evals/deterministic/test_phone_swipe_anywhere.py", "docs/decisions/0261-phone-swipe-starts-anywhere.md"],
+  "lessons": []
+}

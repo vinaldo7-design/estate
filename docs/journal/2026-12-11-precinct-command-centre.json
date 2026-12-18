@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "asked": "The owner asked for each agent's command centre; Claude builds the Library and the Precinct while another thread builds the Manor and the Wing, and passes the log to Fox.",
+  "changed": "Built by Claude Code, not Fox (decisions 0206, 0207). The Precinct's command centre at #centre/precinct: the chat with Gordon and a workbench with Case, Charge sheet, Drills and Ladder, read-only from gordon.db and approvals.db (estate/ops/centre_precinct.py, views/centre-precinct.js and .css). The call can reach Donna and Gordon (js/call.js).",
+  "outcome": "PR on branch claude/centre-precinct, based on the shared shell (claude/centre-manor), waiting for the owner's ship.",
+  "branch": "claude/centre-precinct",
+  "relates_to": ["estate/ops/centre_precinct.py", "estate/ops/static/views/centre-precinct.js", "estate/ops/static/views/centre-precinct.css", "estate/ops/static/js/call.js", "evals/deterministic/test_centre_precinct.py", "docs/decisions/0206-call-donna-and-gordon.md", "docs/decisions/0207-precinct-command-centre.md"],
+  "lessons": [
+    {"text": "A review's rows end with its 'overall' row, so group a review's newest run by the rows since the previous 'overall', not from it.",
+     "evidence": "The first version reset on 'overall' and dropped every Done-means line; test_a_review_case_carries_its_lines_flags_and_receipts caught it.",
+     "source": "test_result", "confidence": 0.9,
+     "relates_to": ["estate/ops/centre_precinct.py"]}
+  ]
+}

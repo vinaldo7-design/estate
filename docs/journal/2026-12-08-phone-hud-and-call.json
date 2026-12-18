@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "asked": "The owner asked for the phone app redrawn in the approved red HUD look, with a hands-free call with Alfred as its first page, swipeable case-file approvals, and the log.",
+  "changed": "Rewrote static/phone (index.html, phone.css, phone.js): a radial voice core built in phone.js with four data-state states, a CALL ALFRED button, a hands-free call ported from the dashboard's call.js, a numbered step rail, spoken captions, an approval card, mute, end call and keyboard, case-file cards with swipe and button fallbacks, and the log. Added /phone/api/voice, /voice/speak, /call/narrate and /call/verdict in phone.py and the phone block of dashboard.py, wrapping the dashboard's own call code behind the phone key, and served the fonts under /phone/fonts/.",
+  "outcome": "Committed on the branch, waiting for review. Not opened in a browser or on a phone.",
+  "hard": "The brief asked for call turns on the voice channel, but door.TRUST gives voice the Mac's trust, so a phone key could have claimed it. The reviewer caught it before commit; the turn stays source phone, and a phone-voice source is left as a follow-up.",
+  "branch": "claude/project-thread-ifybti",
+  "relates_to": ["estate/ops/phone.py", "estate/ops/static/phone/phone.js", "estate/ops/static/phone/phone.css",
+                 "estate/ops/static/phone/index.html", "evals/deterministic/test_phone.py",
+                 "docs/decisions/0028-phone-hud-and-call.md"],
+  "lessons": [
+    {"text": "Before passing a client-chosen channel name to chat_stream, check door.TRUST: a channel name carries a trust level.",
+     "evidence": "The reviewer found phone channel voice mapped to owner-mac; test_a_call_turn_keeps_the_phones_trust now pins it.",
+     "source": "test_result", "confidence": 0.8,
+     "relates_to": ["estate/gateway/door.py", "estate/ops/phone.py"]}
+  ]
+}

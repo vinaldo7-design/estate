@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "asked": "The owner asked that the texting skill be checked against published agent texting skills: the recipient on every card, one text per person, group threads only when named, asking when no message is given, and no textspeak.",
+  "changed": "The texting skill gained steps for one main point, short active sentences, no textspeak, groups and several people, and three new edge rows. imessage.refusal now refuses a send to a group chat id unless the owner's message names the group, and the approval card names the contact and number, or the group, for every agent. Three trigger cases, a deterministic eval and decision 0239. Rebased onto the merged iMessage gate by decision 0241.",
+  "outcome": "Committed on the job branch, waiting for review. The reviewer found a to-beside-chat_id bypass and a two-way prefix match; both fixed with tests.",
+  "hard": "Telling a group from one person in it without reading handles: only the group's own title counts, so 'text Sam' never names a group Sam is in.",
+  "before": {"passed": 5124, "failed": 0},
+  "relates_to": ["skills/texting/SKILL.md", "estate/tools/imessage.py", "estate/runtime/approvals.py", "evals/deterministic/test_texting_groups.py", "docs/decisions/0239-texting-skill-tuned.md"],
+  "lessons": [],
+  "skills": []
+}

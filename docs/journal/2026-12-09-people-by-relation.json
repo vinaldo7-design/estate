@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "asked": "Fix the People page: a read-only run on the owner's real store found no people, because his fact subjects name family by relation (the owner's mother, father, parents, and things of theirs) rather than by name. Make a subject of the owner's possessive and a relation word a card named by the relation, merge mother spellings and father spellings, give parents its own card linked to both, add a longer phrase that mentions such a relation to the relation's card, and pin each real subject the owner listed as a fixture.",
+  "changed": "people.py gained relation_of (a relation word that is the whole subject, owned by the owner's possessive or 'my', or possessive after a small word with no other owner) and a kin path in book() tried before the name rule, with KIN, KIN_CANON and KIN_LINKS; promise parties resolve the same way; cards carry a linked list; the owner's names now include master plus surname and match a name of any length before a relation. people.js shows See also. Decision 0057, a note in 0055, status and the views README.",
+  "outcome": "make eval passed and make lint passed. Committed on the branch, not pushed.",
+  "files": ["estate/memory/people.py", "estate/ops/static/views/people.js", "estate/ops/static/views/README.md", "evals/deterministic/test_people.py", "docs/decisions/0057-people-by-relation.md", "docs/decisions/0055-people-book.md", "docs/status.md"],
+  "hard": "Choosing when a possessive relation in a longer phrase is the owner's: too loose and a project manager's report becomes a Manager card, too tight and the real subject about a connection issue with a mother's phone is lost.",
+  "retro": "Tests were written first and seen to fail. The reviewer found that an unowned possessive relation after any noun counted, so a project manager's report or the doctor's office made a card; it now has to open the subject or follow a small word, pinned by a test. Nothing ran against real data; the owner's real subjects are fixtures in the eval.",
+  "lessons": [],
+  "before": {"passed": 2915, "failed": 0},
+  "after": {"passed": 2926, "failed": 0}
+}
