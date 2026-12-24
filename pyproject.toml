@@ -6,9 +6,9 @@ name = "estate"
 dynamic = ["version"]
 description = "Estate, a minimal, transparent, local-first house of agents: harness + loop + memory + eval, in code you can read in an afternoon."
 readme = "README.md"
-# Code is MIT; the bundled fonts are SIL OFL 1.1.
-license = "MIT AND OFL-1.1"
-license-files = ["LICENSE", "estate/ops/static/fonts/OFL-*.txt"]
+# Ours is all rights reserved; parts from other projects stay MIT, the fonts SIL OFL 1.1.
+license = "LicenseRef-Proprietary AND MIT AND OFL-1.1"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES", "estate/ops/static/design/fonts/*.LICENSE.txt"]
 authors = [{ name = "Vinay Nair" }]
 requires-python = ">=3.11"
 keywords = ["ai-agent", "llm", "agent-framework", "local-first", "llmops", "memory", "eval"]

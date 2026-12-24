@@ -57,4 +57,7 @@ using it there until the folder is moved:
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Derived from [waku-agent](https://github.com/ShenSeanChen/waku-agent) by Sean Chen.
+All rights reserved, see [LICENSE](LICENSE). The Estate started from
+[waku-agent](https://github.com/ShenSeanChen/waku-agent) by Sean Chen: the parts that come
+from it stay under the MIT licence. That notice, and those for the fonts and icons, are in
+[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
