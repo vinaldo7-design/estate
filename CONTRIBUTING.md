@@ -65,8 +65,7 @@ Before you write code, find two things:
 
 We welcome growth; we decline **complexity that muddies the core**: frameworks that hide the
 loop, changes that bloat the default path for everyone, or features that can't be read and
-tested on their own. When we say no, we'll explain why — and forking is always fair game
-(that's what MIT is for).
+tested on their own. When we say no, we'll explain why.
 
 Concretely, these get declined **even when the code is good**:
 
@@ -95,4 +94,4 @@ installs alfred has to carry.
 
 ## Community
 
-By contributing you agree your work is licensed under the repo's MIT license.
+This repository is all rights reserved (see [LICENSE](LICENSE)), so ask before sending a change.

@@ -13,8 +13,7 @@ answer them.
 - **Explain the why.** "This won't work" is useless; "this crashes because the
   SQLite connection is bound to the thread that opened it" teaches something.
 - **A rejected PR is not a rejected person.** If we decline a change, we say
-  what would have made it land — and forking is always fair game, that's what
-  MIT is for.
+  what would have made it land.
 - **No harassment, personal attacks, or demeaning comments** about anyone's
   experience level, background, identity, or English. Plenty of contributors
   here aren't writing in their first language.

@@ -13,13 +13,13 @@ a third-party CDN at runtime.
   Copyright (c) 2023 LobeHub.
 
 - `typesafe.svg` is a neutral glyph drawn for this repository (a list with a
-  check, for "Jev decides what to keep"), MIT like the rest of `estate/`. It is
+  check, for "Jev decides what to keep"), from waku-agent, MIT. It is
   not TypeSafe's mark, which no icon set above carries.
 - `treg.svg` is a neutral glyph drawn for this repository (a globe, for "live
-  data from the web"), MIT like the rest of `estate/`. It is not treg's mark.
+  data from the web"), from waku-agent, MIT. It is not treg's mark.
 - `approvals.svg` is a neutral glyph drawn for this repository (a shield with a
-  check, for "every write waits for your yes"), MIT like the rest of `estate/`.
+  check, for "every write waits for your yes"), the Estate's own, see LICENSE.
 - `ladder.svg` is a neutral glyph drawn for this repository (a ladder, for the
-  permission ladder's rungs), MIT like the rest of `estate/`.
+  permission ladder's rungs), the Estate's own, see LICENSE.
 
 Brand names and marks remain the property of their respective owners.

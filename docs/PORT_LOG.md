@@ -1545,3 +1545,12 @@ Decision 0160.
 | Merge card args | → gain `summary` (the PR body) | the paragraph is written from the summary, never from nothing |
 | New | `estate/runtime/send_it.py` and a branch in `approvals.Gate._decide`: the owner's own plain "send it", right after the agent's reply showed him a text (a card it named, or the draft quoted exactly), sends that text when the agent repeats it byte for byte, with no second card, recorded as approved with his words (decision 0263) | the owner, 15 Dec: approving a card for a text he has just told the agent to send is duplicated work |
 | `test_a_blocked_card_refuses_with_gordons_reason_in_one_line` | → `test_a_stuck_card_ships_on_the_owners_word_in_one_line` | decision 0247 made the owner's approve always merge; the old test pinned the rule it replaced and kept the trunk red |
+
+## Licence changed (2026-12-24)
+
+| What | Old → new | Why |
+|---|---|---|
+| LICENSE | MIT, two copyright lines → all rights reserved, Vinay Nair alone | the owner's choice for their own work (2026-12-24) |
+| New | `THIRD_PARTY_NOTICES` holds waku-agent's MIT text unaltered, with the font and icon notices | MIT asks that its notice stay with the code |
+| `scripts/demo_seed.py`, `docs/tour.md` | the upstream author's demo facts, handle and two friends' names → made-up ones (Orla, Pell, Fernleaf Gardens) | no real person's data in the repo |
+| `pyproject.toml` | licence `MIT AND OFL-1.1` → `LicenseRef-Proprietary AND MIT AND OFL-1.1`; `license-files` → the real font folder | the old font path matched nothing |
